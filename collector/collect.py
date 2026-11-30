@@ -544,10 +544,13 @@ def merge_into(store, new):
         hit = next((r for r in near if same_event(r, rec)), None)
         if hit:
             merged = merge(hit, rec)
-            idx = store.index(hit)
+            idx = next(i for i, r in enumerate(store) if r is hit)
             store[idx] = merged
-            lst = by_date[hit["date"]]
-            lst[lst.index(hit)] = merged
+            for k, lst in by_date.items():  # drop the old entry by identity, wherever it is filed
+                if any(r is hit for r in lst):
+                    by_date[k] = [r for r in lst if r is not hit]
+                    break
+            by_date.setdefault(merged["date"], []).append(merged)
         else:
             store.append(rec)
             by_date.setdefault(rec["date"], []).append(rec)

@@ -21,6 +21,15 @@ def rec(i, date, headline, ph=True, country="Philippines"):
 
 
 class DedupeTests(unittest.TestCase):
+    def test_merge_into_when_new_report_is_earlier_and_twice(self):
+        # Regression (run #14): an earlier-dated duplicate changed the stored record's date during merge.
+        store = [rec(1, "2026-07-20", "Laos police seize 521kg of methamphetamine from private jet bound for Manila carrying Filipino passenger")]
+        new = [rec(2, "2026-07-05", "Filipino Arrested in Laos as Authorities Seize 521kg of Suspected Shabu"),
+               rec(3, "2026-07-03", "PDEA links 521-kg Laos meth seizure to Filipino syndicate")]
+        C.merge_into(store, new)
+        self.assertEqual(len(store), 1)
+        self.assertEqual(store[0]["date"], "2026-07-03")
+
     def test_laos_case_from_three_angles(self):
         recs = [rec(1, "2026-10-11", "Filipino Arrested in Laos as Authorities Seize 521kg of Suspected Shabu"),
                 rec(2, "2026-10-10", "Filipino suspected of booking jet linked to 521-kg meth seizure in Laos"),
