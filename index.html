@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RMO OSINT Seizure Portal — Overview</title>
-  <meta name="description" content="Open-source register of seizures in the Philippines, from the Philippines and worldwide, collected twice daily from reputable sources." />
+  <meta name="description" content="Open-source register of seizures in the Philippines and worldwide, collected twice daily from reputable sources." />
   <link rel="stylesheet" href="./assets/portal.css?v=15" />
   <script src="./assets/portal.js?v=15"></script>
   <style>
-    .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
+    .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
     @media (max-width: 1100px) { .sections { grid-template-columns: 1fr; } }
     .sec { background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--boc-blue); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
     .sec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -51,11 +51,11 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="eyebrow"><span class="live-dot"></span>Overview · 100% open-source · updated daily at 12:00 AM &amp; 12:00 PM</div>
-      <h1>Seizures in the Philippines, from the Philippines and worldwide</h1>
+      <h1>Seizures in the Philippines and worldwide</h1>
       <p>
-        A summary of public seizure reports from reputable sources in three sections: <strong>Philippine Seizures</strong>
-        (made in the Philippines by any agency), <strong>Seizures from the Philippines</strong> (made abroad of goods that originated
-        from the Philippines) and <strong>World Seizures</strong> (every seizure in every country, the Philippines included). Only seizures linked to <strong>customs administration and international illicit trade</strong> are included (smuggling, imports and exports, ports, airports, borders, interceptions at sea and cross-border trafficking), for all commodities. Every record links to its original report.
+        A summary of public seizure reports from reputable sources in two sections: <strong>Philippine Seizures</strong>
+        (made in the Philippines by any agency) and <strong>World Seizures</strong> (every seizure in every country, the Philippines included;
+        seizures abroad with a Philippine link are marked). Only seizures linked to <strong>customs administration and international illicit trade</strong> are included (smuggling, imports and exports, ports, airports, borders, interceptions at sea and cross-border trafficking), for all commodities. Every record links to its original report.
       </p>
       <div class="update-strip">
         <span>Last updated: <b id="u-last">—</b></span>
@@ -67,20 +67,18 @@
   </section>
 
   <main class="container">
-    <section class="kpi-grid five">
+    <section class="kpi-grid">
       <div class="kpi"><div class="kpi-label">Philippine Seizures</div><div class="kpi-value" id="k-ph">—</div><div class="kpi-sub" id="k-ph-sub">Last 3 years</div></div>
       <div class="kpi"><div class="kpi-label">BOC involved</div><div class="kpi-value" id="k-boc">—</div><div class="kpi-sub" id="k-boc-sub">Of Philippine Seizures</div></div>
-      <div class="kpi"><div class="kpi-label">Seizures from the Philippines</div><div class="kpi-value" id="k-from">—</div><div class="kpi-sub" id="k-from-sub">Seized abroad, Philippine origin</div></div>
       <div class="kpi"><div class="kpi-label">World Seizures</div><div class="kpi-value" id="k-world">—</div><div class="kpi-sub" id="k-world-sub">Every country, incl. the Philippines</div></div>
       <div class="kpi"><div class="kpi-label">Sources monitored</div><div class="kpi-value" id="k-src">—</div><div class="kpi-sub" id="k-src-sub">Reputable sources</div></div>
     </section>
 
     <div class="activebar" style="position:static" id="week"></div>
 
-    <div class="section-label">The three sections</div>
+    <div class="section-label">The two sections</div>
     <section class="sections" id="sections">
       <article class="sec" id="sec-ph"></article>
-      <article class="sec sec-from" id="sec-from"></article>
       <article class="sec sec-world" id="sec-world"></article>
     </section>
 
@@ -94,7 +92,7 @@
       <div class="card">
         <div class="card-header"><div><h2 class="card-title">Open data</h2><p class="card-sub">Refreshed at every 00:00 and 12:00 PHT update</p></div></div>
         <ul class="dl-list">
-          <li><span><strong>Philippine Seizures + Seizures from the Philippines</strong><br><span class="sub">All records in the 3-year window</span></span><a class="btn btn-sm" href="./data/seizures.csv" download>CSV</a></li>
+          <li><span><strong>Philippine Seizures + PH-linked seizures abroad</strong><br><span class="sub">All records in the 3-year window</span></span><a class="btn btn-sm" href="./data/seizures.csv" download>CSV</a></li>
           <li><span><strong>World Seizures, latest month</strong><br><span class="sub" id="dl-world-sub">One file per month in /data/world</span></span><a class="btn btn-sm" id="dl-world" href="#" download>CSV</a></li>
           <li><span><strong>Source register</strong><br><span class="sub">Reputable sources and their status</span></span><a class="btn btn-sm" href="./data/sources.csv" download>CSV</a></li>
         </ul>
@@ -156,7 +154,6 @@
       const { meta, sources } = D;
       const all = D.rows.map(r => Object.assign(r, { scope: r.scope || ((r.link_type || '').startsWith('Foreign') ? 'From the Philippines' : 'Philippines') }));
       const ph = all.filter(r => r.scope === 'Philippines');
-      const from = all.filter(r => r.scope === 'From the Philippines');
       const wIdx = D.world.months || [];
       const recentM = new Set(wIdx.slice(0, 3).map(m => m.month).concat(months12(meta.last_updated).slice(-3)));
       const world = D.worldRows.concat(all.filter(r => recentM.has(r.month)));   // every seizure worldwide, last 3 months
@@ -172,8 +169,6 @@
       $('k-ph-sub').textContent = `Last 3 years · ${P.php(sum(ph, 'value_php'))} reported · ${ph.filter(r => r.date >= cutoff).length} in last 30 days`;
       $('k-boc').textContent = boc.toLocaleString();
       $('k-boc-sub').textContent = `${P.pct(boc, ph.length)} of Philippine Seizures`;
-      $('k-from').textContent = from.length.toLocaleString();
-      $('k-from-sub').textContent = from.length ? `Last 3 years · seized in ${new Set(from.map(r => r.seizure_country)).size} countries` : 'Seized abroad, Philippine origin';
       $('k-world').textContent = wTotal.toLocaleString();
       $('k-world-sub').textContent = `Last 3 years · ${P.usd(wValue)} reported · every country, incl. the Philippines`;
       $('k-src').textContent = sources.length.toLocaleString();
@@ -187,15 +182,6 @@
         lists: [list('Top commodities', count(ph, r => r.category)), list('Top BOC districts', count(ph, r => r.district ? shortDist(r.district) : ''))],
         latest: latest(ph),
       });
-      section($('sec-from'), {
-        title: 'Seizures from the Philippines', sub: 'Seized abroad, goods originating from the Philippines', tag: 'tag-from', tagText: 'Abroad',
-        href: './seizure-register/from-ph.html',
-        nums: [[from.length.toLocaleString(), 'seizures (3 years)'], [P.usd(sum(from, 'value_usd')), 'reported value'], [new Set(from.map(r => r.seizure_country)).size.toLocaleString(), 'countries']],
-        empty: from.length ? '' : 'No seizures of Philippine-origin goods abroad recorded yet. They are rarer than domestic seizures and are added as they are reported.',
-        spark: spark(from, meta.last_updated),
-        lists: [list('Top commodities', count(from, r => r.category)), list('Seized in', count(from, r => r.seizure_country))],
-        latest: latest(from),
-      });
       const wMonthCounts = Object.fromEntries(wIdx.map(m => [m.month, m.records]));
       for (const r of all) wMonthCounts[r.month] = (wMonthCounts[r.month] || 0) + 1;
       section($('sec-world'), {
@@ -208,7 +194,7 @@
         latest: latest(world.slice().sort((a, b) => b.date.localeCompare(a.date))),
       });
 
-      const tagOf = r => r.scope === 'Philippines' ? '<span class="tag tag-ph">PH</span>' : r.scope === 'From the Philippines' ? '<span class="tag tag-from">From PH</span>' : '<span class="tag tag-world">World</span>';
+      const tagOf = r => r.scope === 'Philippines' ? '<span class="tag tag-ph">PH</span>' : r.scope === 'From the Philippines' ? '<span class="tag tag-from">PH link</span>' : '<span class="tag tag-world">World</span>';
       const merged = all.concat(world).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
       $('latest').innerHTML = merged.map(r => `<li>
         <span class="when">${P.fmtDate(r.date)}</span>
@@ -221,7 +207,6 @@
       const wWeek = n7(D.worldRows) + n7(all);
       $('week').innerHTML = `<span class="count">Last 7 days</span>
         <a class="fchip" href="./seizure-register/">${n7(ph)} Philippine Seizures</a>
-        <a class="fchip" href="./seizure-register/from-ph.html">${n7(from)} Seizures from the Philippines</a>
         <a class="fchip" href="./seizure-register/world.html">${wWeek} World Seizures</a>
         <span class="none" style="margin-left:auto">Data window: ${P.fmtDate(meta.retention_from || '')} – today</span>`;
       $('rep-legend').innerHTML = P.repLegend();

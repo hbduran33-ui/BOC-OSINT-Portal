@@ -20,7 +20,6 @@
   const NAV = [
     ['overview', '', 'Overview', ''],
     ['ph', 'seizure-register/', 'Philippine Seizures', ''],
-    ['from', 'seizure-register/from-ph.html', 'Seizures from the Philippines', ''],
     ['world', 'seizure-register/world.html', 'World Seizures', ''],
     ['sources', 'source-register/', 'Sources', 'minor'],
   ];
