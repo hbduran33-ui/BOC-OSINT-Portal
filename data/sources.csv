@@ -1,68 +1,68 @@
 id,name,country,type,domain,feeds,status,articles_scanned,records,last_checked
-PH-GOV-01,Bureau of Customs (BOC),Philippines,Philippine government agency,customs.gov.ph,https://customs.gov.ph/feed/,Not yet checked,0,0,
-PH-GOV-02,Philippine Drug Enforcement Agency (PDEA),Philippines,Philippine government agency,pdea.gov.ph,,Not yet checked,0,0,
-PH-GOV-03,Philippine News Agency (PNA),Philippines,Philippine government agency,pna.gov.ph,,Not yet checked,0,0,
-PH-GOV-04,Presidential Communications Office (PCO),Philippines,Philippine government agency,pco.gov.ph,,Not yet checked,0,0,
-PH-GOV-05,Philippine Coast Guard (PCG),Philippines,Philippine government agency,coastguard.gov.ph,,Not yet checked,0,0,
-PH-GOV-06,Philippine National Police (PNP),Philippines,Philippine government agency,pnp.gov.ph,,Not yet checked,0,0,
-PH-GOV-07,Department of Agriculture (DA),Philippines,Philippine government agency,da.gov.ph,,Not yet checked,0,0,
-PH-GOV-08,Department of Finance (DOF),Philippines,Philippine government agency,dof.gov.ph,,Not yet checked,0,0,
-PH-GOV-09,National Bureau of Investigation (NBI),Philippines,Philippine government agency,nbi.gov.ph,,Not yet checked,0,0,
-PH-GOV-10,Philippine Navy,Philippines,Philippine government agency,navy.mil.ph,,Not yet checked,0,0,
-PH-GOV-11,Philippine Ports Authority (PPA),Philippines,Philippine government agency,ppa.com.ph,,Not yet checked,0,0,
-PH-GOV-12,Bureau of Fisheries and Aquatic Resources (BFAR),Philippines,Philippine government agency,bfar.da.gov.ph,,Not yet checked,0,0,
-PH-GOV-13,Department of Environment and Natural Resources (DENR),Philippines,Philippine government agency,denr.gov.ph,,Not yet checked,0,0,
-PH-MED-01,Philippine Daily Inquirer,Philippines,Philippine national media,inquirer.net,https://newsinfo.inquirer.net/feed,Not yet checked,0,5,
-PH-MED-02,The Philippine Star,Philippines,Philippine national media,philstar.com,https://www.philstar.com/rss/nation,Not yet checked,0,6,
-PH-MED-03,Manila Bulletin,Philippines,Philippine national media,mb.com.ph,,Not yet checked,0,12,
-PH-MED-04,GMA News,Philippines,Philippine national media,gmanetwork.com,https://data.gmanetwork.com/gno/rss/news/nation/feed.xml,Not yet checked,0,2,
-PH-MED-05,ABS-CBN News,Philippines,Philippine national media,abs-cbn.com,,Not yet checked,0,0,
-PH-MED-06,Rappler,Philippines,Philippine national media,rappler.com,https://www.rappler.com/feed/,Not yet checked,0,0,
-PH-MED-07,The Manila Times,Philippines,Philippine national media,manilatimes.net,https://www.manilatimes.net/news/feed/,Not yet checked,0,0,
-PH-MED-08,Daily Tribune,Philippines,Philippine national media,tribune.net.ph,,Not yet checked,0,19,
-PH-MED-09,SunStar,Philippines,Philippine national media,sunstar.com.ph,,Not yet checked,0,6,
-PH-MED-10,BusinessWorld,Philippines,Philippine national media,bworldonline.com,https://www.bworldonline.com/feed/,Not yet checked,0,0,
-PH-MED-11,BusinessMirror,Philippines,Philippine national media,businessmirror.com.ph,https://businessmirror.com.ph/feed/,Not yet checked,0,0,
-PH-MED-12,News5 / TV5,Philippines,Philippine national media,news.tv5.com.ph,,Not yet checked,0,0,
-PH-MED-13,MindaNews,Philippines,Philippine national media,mindanews.com,https://www.mindanews.com/feed/,Not yet checked,0,0,
-PH-MED-14,PortCalls Asia,Philippines,Specialist trade & maritime media,portcalls.com,https://portcalls.com/feed/,Not yet checked,0,3,
-INT-WIRE-01,Reuters,International,International news agency,reuters.com,,Not yet checked,0,0,
-INT-WIRE-02,Associated Press,International,International news agency,apnews.com,,Not yet checked,0,0,
-INT-WIRE-03,AFP via France 24,International,International news agency,france24.com,,Not yet checked,0,0,
-INT-WIRE-04,Bernama,Malaysia,International news agency,bernama.com,,Not yet checked,0,1,
-INT-WIRE-05,Kyodo News,Japan,International news agency,kyodonews.net,,Not yet checked,0,0,
-INT-WIRE-06,Yonhap News Agency,South Korea,International news agency,yna.co.kr,,Not yet checked,0,0,
-INT-WIRE-07,Focus Taiwan (CNA),Taiwan,International news agency,focustaiwan.tw,,Not yet checked,0,0,
-INT-MED-01,BBC News,United Kingdom,International media,bbc.com,,Not yet checked,0,0,
-INT-MED-02,Al Jazeera,Qatar,International media,aljazeera.com,,Not yet checked,0,0,
-INT-MED-03,South China Morning Post,Hong Kong,International media,scmp.com,,Not yet checked,0,0,
-INT-MED-04,The Straits Times,Singapore,International media,straitstimes.com,,Not yet checked,0,0,
-INT-MED-05,CNA (Channel NewsAsia),Singapore,International media,channelnewsasia.com,,Not yet checked,0,0,
-INT-MED-06,The Star (Malaysia),Malaysia,International media,thestar.com.my,,Not yet checked,0,1,
-INT-MED-07,New Straits Times,Malaysia,International media,nst.com.my,,Not yet checked,0,0,
-INT-MED-08,Bangkok Post,Thailand,International media,bangkokpost.com,,Not yet checked,0,0,
-INT-MED-09,VnExpress International,Vietnam,International media,vnexpress.net,,Not yet checked,0,0,
-INT-MED-10,The Japan Times,Japan,International media,japantimes.co.jp,,Not yet checked,0,0,
-INT-MED-11,The Korea Herald,South Korea,International media,koreaherald.com,,Not yet checked,0,0,
-INT-MED-12,ABC News (Australia),Australia,International media,abc.net.au,,Not yet checked,0,0,
-INT-MED-13,The Guardian,United Kingdom,International media,theguardian.com,,Not yet checked,0,0,
-INT-MED-14,The New York Times,United States,International media,nytimes.com,,Not yet checked,0,0,
-INT-MED-15,Arab News,Saudi Arabia,International media,arabnews.com,,Not yet checked,0,0,
-INT-MED-16,Arab News Pakistan,Pakistan,International media,arabnews.pk,,Not yet checked,0,1,
-INT-MED-17,Gulf News,United Arab Emirates,International media,gulfnews.com,,Not yet checked,0,0,
-INT-MED-18,Khaleej Times,United Arab Emirates,International media,khaleejtimes.com,,Not yet checked,0,0,
-INT-MED-19,The Jakarta Post,Indonesia,International media,thejakartapost.com,,Not yet checked,0,0,
-INT-MED-20,Taipei Times,Taiwan,International media,taipeitimes.com,,Not yet checked,0,0,
-INT-GOV-01,UN Office on Drugs and Crime (UNODC),International,Foreign government & international body,unodc.org,,Not yet checked,0,0,
-INT-GOV-02,World Customs Organization (WCO) news,International,Foreign government & international body,wcoomd.org,,Not yet checked,0,0,
-INT-GOV-03,INTERPOL,International,Foreign government & international body,interpol.int,,Not yet checked,0,0,
-INT-GOV-04,U.S. Customs and Border Protection,United States,Foreign government & international body,cbp.gov,,Not yet checked,0,0,
-INT-GOV-05,U.S. Department of Justice,United States,Foreign government & international body,justice.gov,,Not yet checked,0,0,
-INT-GOV-06,Australian Border Force,Australia,Foreign government & international body,abf.gov.au,,Not yet checked,0,0,
-INT-GOV-07,Australian Federal Police,Australia,Foreign government & international body,afp.gov.au,,Not yet checked,0,0,
-INT-GOV-08,Hong Kong SAR Government press releases (incl. Customs),Hong Kong,Foreign government & international body,info.gov.hk,,Not yet checked,0,0,
-INT-GOV-09,Royal Malaysian Customs Department,Malaysia,Foreign government & international body,customs.gov.my,,Not yet checked,0,0,
-INT-GOV-10,Central Narcotics Bureau (Singapore),Singapore,Foreign government & international body,cnb.gov.sg,,Not yet checked,0,0,
-INT-GOV-11,UK Government (Border Force),United Kingdom,Foreign government & international body,gov.uk,,Not yet checked,0,0,
-INT-GOV-12,New Zealand Customs Service,New Zealand,Foreign government & international body,customs.govt.nz,,Not yet checked,0,0,
-INT-GOV-13,Europol,International,Foreign government & international body,europol.europa.eu,,Not yet checked,0,0,
+PH-GOV-01,Bureau of Customs (BOC),Philippines,Philippine government agency,customs.gov.ph,https://customs.gov.ph/feed/,Live,0,0,2026-11-30T10:17+08:00
+PH-GOV-02,Philippine Drug Enforcement Agency (PDEA),Philippines,Philippine government agency,pdea.gov.ph,,Live,0,0,2026-11-30T10:17+08:00
+PH-GOV-03,Philippine News Agency (PNA),Philippines,Philippine government agency,pna.gov.ph,,Live,20,2,2026-11-30T10:17+08:00
+PH-GOV-04,Presidential Communications Office (PCO),Philippines,Philippine government agency,pco.gov.ph,,Live,0,0,2026-11-30T10:17+08:00
+PH-GOV-05,Philippine Coast Guard (PCG),Philippines,Philippine government agency,coastguard.gov.ph,,Live,0,0,2026-11-30T10:17+08:00
+PH-GOV-06,Philippine National Police (PNP),Philippines,Philippine government agency,pnp.gov.ph,,Live,0,0,2026-11-30T10:17+08:00
+PH-GOV-07,Department of Agriculture (DA),Philippines,Philippine government agency,da.gov.ph,,Live,1,0,2026-11-30T10:17+08:00
+PH-GOV-08,Department of Finance (DOF),Philippines,Philippine government agency,dof.gov.ph,,Live,0,0,2026-11-30T10:17+08:00
+PH-GOV-09,National Bureau of Investigation (NBI),Philippines,Philippine government agency,nbi.gov.ph,,Live,0,0,2026-11-30T10:17+08:00
+PH-GOV-10,Philippine Navy,Philippines,Philippine government agency,navy.mil.ph,,Live,0,0,2026-11-30T10:17+08:00
+PH-GOV-11,Philippine Ports Authority (PPA),Philippines,Philippine government agency,ppa.com.ph,,Live,0,0,2026-11-30T10:17+08:00
+PH-GOV-12,Bureau of Fisheries and Aquatic Resources (BFAR),Philippines,Philippine government agency,bfar.da.gov.ph,,Live,0,0,2026-11-30T10:17+08:00
+PH-GOV-13,Department of Environment and Natural Resources (DENR),Philippines,Philippine government agency,denr.gov.ph,,Live,0,0,2026-11-30T10:17+08:00
+PH-MED-01,Philippine Daily Inquirer,Philippines,Philippine national media,inquirer.net,https://newsinfo.inquirer.net/feed,Live (RSS),119,14,2026-11-30T10:17+08:00
+PH-MED-02,The Philippine Star,Philippines,Philippine national media,philstar.com,https://www.philstar.com/rss/nation,Live (RSS),63,6,2026-11-30T10:17+08:00
+PH-MED-03,Manila Bulletin,Philippines,Philippine national media,mb.com.ph,,Live,9,13,2026-11-30T10:17+08:00
+PH-MED-04,GMA News,Philippines,Philippine national media,gmanetwork.com,https://data.gmanetwork.com/gno/rss/news/nation/feed.xml,Live (RSS),27,3,2026-11-30T10:17+08:00
+PH-MED-05,ABS-CBN News,Philippines,Philippine national media,abs-cbn.com,,Live,26,1,2026-11-30T10:17+08:00
+PH-MED-06,Rappler,Philippines,Philippine national media,rappler.com,https://www.rappler.com/feed/,Live (RSS),15,0,2026-11-30T10:17+08:00
+PH-MED-07,The Manila Times,Philippines,Philippine national media,manilatimes.net,https://www.manilatimes.net/news/feed/,Live (RSS),89,6,2026-11-30T10:17+08:00
+PH-MED-08,Daily Tribune,Philippines,Philippine national media,tribune.net.ph,,Live,112,27,2026-11-30T10:17+08:00
+PH-MED-09,SunStar,Philippines,Philippine national media,sunstar.com.ph,,Live,5,6,2026-11-30T10:17+08:00
+PH-MED-10,BusinessWorld,Philippines,Philippine national media,bworldonline.com,https://www.bworldonline.com/feed/,Live (RSS),36,0,2026-11-30T10:17+08:00
+PH-MED-11,BusinessMirror,Philippines,Philippine national media,businessmirror.com.ph,https://businessmirror.com.ph/feed/,Live,77,0,2026-11-30T10:17+08:00
+PH-MED-12,News5 / TV5,Philippines,Philippine national media,news.tv5.com.ph,,Live,2,0,2026-11-30T10:17+08:00
+PH-MED-13,MindaNews,Philippines,Philippine national media,mindanews.com,https://www.mindanews.com/feed/,Live,0,0,2026-11-30T10:17+08:00
+PH-MED-14,PortCalls Asia,Philippines,Specialist trade & maritime media,portcalls.com,https://portcalls.com/feed/,Live (RSS),11,3,2026-11-30T10:17+08:00
+INT-WIRE-01,Reuters,International,International news agency,reuters.com,,Live,13,0,2026-11-30T10:17+08:00
+INT-WIRE-02,Associated Press,International,International news agency,apnews.com,,Live,100,0,2026-11-30T10:17+08:00
+INT-WIRE-03,AFP via France 24,International,International news agency,france24.com,,Blocked (429),0,0,2026-11-30T10:17+08:00
+INT-WIRE-04,Bernama,Malaysia,International news agency,bernama.com,,Live,11,1,2026-11-30T10:17+08:00
+INT-WIRE-05,Kyodo News,Japan,International news agency,kyodonews.net,,Live,0,0,2026-11-30T10:17+08:00
+INT-WIRE-06,Yonhap News Agency,South Korea,International news agency,yna.co.kr,,Live,1,0,2026-11-30T10:17+08:00
+INT-WIRE-07,Focus Taiwan (CNA),Taiwan,International news agency,focustaiwan.tw,,Live,0,0,2026-11-30T10:17+08:00
+INT-MED-01,BBC News,United Kingdom,International media,bbc.com,,Live,22,0,2026-11-30T10:17+08:00
+INT-MED-02,Al Jazeera,Qatar,International media,aljazeera.com,,Live,12,0,2026-11-30T10:17+08:00
+INT-MED-03,South China Morning Post,Hong Kong,International media,scmp.com,,Live,11,0,2026-11-30T10:17+08:00
+INT-MED-04,The Straits Times,Singapore,International media,straitstimes.com,,Live,45,0,2026-11-30T10:17+08:00
+INT-MED-05,CNA (Channel NewsAsia),Singapore,International media,channelnewsasia.com,,Live,14,0,2026-11-30T10:17+08:00
+INT-MED-06,The Star (Malaysia),Malaysia,International media,thestar.com.my,,Live,89,1,2026-11-30T10:17+08:00
+INT-MED-07,New Straits Times,Malaysia,International media,nst.com.my,,Live,100,0,2026-11-30T10:17+08:00
+INT-MED-08,Bangkok Post,Thailand,International media,bangkokpost.com,,Live,2,0,2026-11-30T10:17+08:00
+INT-MED-09,VnExpress International,Vietnam,International media,vnexpress.net,,Live,1,0,2026-11-30T10:17+08:00
+INT-MED-10,The Japan Times,Japan,International media,japantimes.co.jp,,Live,1,0,2026-11-30T10:17+08:00
+INT-MED-11,The Korea Herald,South Korea,International media,koreaherald.com,,Live,2,0,2026-11-30T10:17+08:00
+INT-MED-12,ABC News (Australia),Australia,International media,abc.net.au,,Blocked (429),0,0,2026-11-30T10:17+08:00
+INT-MED-13,The Guardian,United Kingdom,International media,theguardian.com,,Live,12,0,2026-11-30T10:17+08:00
+INT-MED-14,The New York Times,United States,International media,nytimes.com,,Live,14,0,2026-11-30T10:17+08:00
+INT-MED-15,Arab News,Saudi Arabia,International media,arabnews.com,,Live,32,0,2026-11-30T10:17+08:00
+INT-MED-16,Arab News Pakistan,Pakistan,International media,arabnews.pk,,Live,3,1,2026-11-30T10:17+08:00
+INT-MED-17,Gulf News,United Arab Emirates,International media,gulfnews.com,,Live,15,0,2026-11-30T10:17+08:00
+INT-MED-18,Khaleej Times,United Arab Emirates,International media,khaleejtimes.com,,Live,100,0,2026-11-30T10:17+08:00
+INT-MED-19,The Jakarta Post,Indonesia,International media,thejakartapost.com,,Live,18,0,2026-11-30T10:17+08:00
+INT-MED-20,Taipei Times,Taiwan,International media,taipeitimes.com,,Live,1,0,2026-11-30T10:17+08:00
+INT-GOV-01,UN Office on Drugs and Crime (UNODC),International,Foreign government & international body,unodc.org,,Live,3,0,2026-11-30T10:17+08:00
+INT-GOV-02,World Customs Organization (WCO) news,International,Foreign government & international body,wcoomd.org,,Live,0,0,2026-11-30T10:17+08:00
+INT-GOV-03,INTERPOL,International,Foreign government & international body,interpol.int,,Live,0,0,2026-11-30T10:17+08:00
+INT-GOV-04,U.S. Customs and Border Protection,United States,Foreign government & international body,cbp.gov,,Live,0,0,2026-11-30T10:17+08:00
+INT-GOV-05,U.S. Department of Justice,United States,Foreign government & international body,justice.gov,,Live,1,0,2026-11-30T10:17+08:00
+INT-GOV-06,Australian Border Force,Australia,Foreign government & international body,abf.gov.au,,Live,1,0,2026-11-30T10:17+08:00
+INT-GOV-07,Australian Federal Police,Australia,Foreign government & international body,afp.gov.au,,Live,5,0,2026-11-30T10:17+08:00
+INT-GOV-08,Hong Kong SAR Government press releases (incl. Customs),Hong Kong,Foreign government & international body,info.gov.hk,,Live,6,0,2026-11-30T10:17+08:00
+INT-GOV-09,Royal Malaysian Customs Department,Malaysia,Foreign government & international body,customs.gov.my,,Live,0,0,2026-11-30T10:17+08:00
+INT-GOV-10,Central Narcotics Bureau (Singapore),Singapore,Foreign government & international body,cnb.gov.sg,,Live,1,0,2026-11-30T10:17+08:00
+INT-GOV-11,UK Government (Border Force),United Kingdom,Foreign government & international body,gov.uk,,Live,15,0,2026-11-30T10:17+08:00
+INT-GOV-12,New Zealand Customs Service,New Zealand,Foreign government & international body,customs.govt.nz,,Live,0,0,2026-11-30T10:17+08:00
+INT-GOV-13,Europol,International,Foreign government & international body,europol.europa.eu,,Live,0,0,2026-11-30T10:17+08:00

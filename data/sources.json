@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T09:22+08:00",
+ "generated": "2026-11-30T10:17+08:00",
  "rows": [
   {
    "id": "PH-GOV-01",
@@ -10,10 +10,10 @@
    "feeds": [
     "https://customs.gov.ph/feed/"
    ],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-02",
@@ -22,10 +22,10 @@
    "type": "Philippine government agency",
    "domain": "pdea.gov.ph",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-03",
@@ -34,10 +34,10 @@
    "type": "Philippine government agency",
    "domain": "pna.gov.ph",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
-   "records": 0,
-   "last_checked": ""
+   "status": "Live",
+   "articles_scanned": 20,
+   "records": 2,
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-04",
@@ -46,10 +46,10 @@
    "type": "Philippine government agency",
    "domain": "pco.gov.ph",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-05",
@@ -58,10 +58,10 @@
    "type": "Philippine government agency",
    "domain": "coastguard.gov.ph",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-06",
@@ -70,10 +70,10 @@
    "type": "Philippine government agency",
    "domain": "pnp.gov.ph",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-07",
@@ -82,10 +82,10 @@
    "type": "Philippine government agency",
    "domain": "da.gov.ph",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 1,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-08",
@@ -94,10 +94,10 @@
    "type": "Philippine government agency",
    "domain": "dof.gov.ph",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-09",
@@ -106,10 +106,10 @@
    "type": "Philippine government agency",
    "domain": "nbi.gov.ph",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-10",
@@ -118,10 +118,10 @@
    "type": "Philippine government agency",
    "domain": "navy.mil.ph",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-11",
@@ -130,10 +130,10 @@
    "type": "Philippine government agency",
    "domain": "ppa.com.ph",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-12",
@@ -142,10 +142,10 @@
    "type": "Philippine government agency",
    "domain": "bfar.da.gov.ph",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-GOV-13",
@@ -154,10 +154,10 @@
    "type": "Philippine government agency",
    "domain": "denr.gov.ph",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-01",
@@ -168,10 +168,10 @@
    "feeds": [
     "https://newsinfo.inquirer.net/feed"
    ],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
-   "records": 5,
-   "last_checked": ""
+   "status": "Live (RSS)",
+   "articles_scanned": 119,
+   "records": 14,
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-02",
@@ -182,10 +182,10 @@
    "feeds": [
     "https://www.philstar.com/rss/nation"
    ],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live (RSS)",
+   "articles_scanned": 63,
    "records": 6,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-03",
@@ -194,10 +194,10 @@
    "type": "Philippine national media",
    "domain": "mb.com.ph",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
-   "records": 12,
-   "last_checked": ""
+   "status": "Live",
+   "articles_scanned": 9,
+   "records": 13,
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-04",
@@ -208,10 +208,10 @@
    "feeds": [
     "https://data.gmanetwork.com/gno/rss/news/nation/feed.xml"
    ],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
-   "records": 2,
-   "last_checked": ""
+   "status": "Live (RSS)",
+   "articles_scanned": 27,
+   "records": 3,
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-05",
@@ -220,10 +220,10 @@
    "type": "Philippine national media",
    "domain": "abs-cbn.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
-   "records": 0,
-   "last_checked": ""
+   "status": "Live",
+   "articles_scanned": 26,
+   "records": 1,
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-06",
@@ -234,10 +234,10 @@
    "feeds": [
     "https://www.rappler.com/feed/"
    ],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live (RSS)",
+   "articles_scanned": 15,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-07",
@@ -248,10 +248,10 @@
    "feeds": [
     "https://www.manilatimes.net/news/feed/"
    ],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
-   "records": 0,
-   "last_checked": ""
+   "status": "Live (RSS)",
+   "articles_scanned": 89,
+   "records": 6,
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-08",
@@ -260,10 +260,10 @@
    "type": "Philippine national media",
    "domain": "tribune.net.ph",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
-   "records": 19,
-   "last_checked": ""
+   "status": "Live",
+   "articles_scanned": 112,
+   "records": 27,
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-09",
@@ -272,10 +272,10 @@
    "type": "Philippine national media",
    "domain": "sunstar.com.ph",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 5,
    "records": 6,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-10",
@@ -286,10 +286,10 @@
    "feeds": [
     "https://www.bworldonline.com/feed/"
    ],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live (RSS)",
+   "articles_scanned": 36,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-11",
@@ -300,10 +300,10 @@
    "feeds": [
     "https://businessmirror.com.ph/feed/"
    ],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 77,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-12",
@@ -312,10 +312,10 @@
    "type": "Philippine national media",
    "domain": "news.tv5.com.ph",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 2,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-13",
@@ -326,10 +326,10 @@
    "feeds": [
     "https://www.mindanews.com/feed/"
    ],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "PH-MED-14",
@@ -340,10 +340,10 @@
    "feeds": [
     "https://portcalls.com/feed/"
    ],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live (RSS)",
+   "articles_scanned": 11,
    "records": 3,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-WIRE-01",
@@ -352,10 +352,10 @@
    "type": "International news agency",
    "domain": "reuters.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 13,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-WIRE-02",
@@ -364,10 +364,10 @@
    "type": "International news agency",
    "domain": "apnews.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 100,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-WIRE-03",
@@ -376,10 +376,10 @@
    "type": "International news agency",
    "domain": "france24.com",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Blocked (429)",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-WIRE-04",
@@ -388,10 +388,10 @@
    "type": "International news agency",
    "domain": "bernama.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 11,
    "records": 1,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-WIRE-05",
@@ -400,10 +400,10 @@
    "type": "International news agency",
    "domain": "kyodonews.net",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-WIRE-06",
@@ -412,10 +412,10 @@
    "type": "International news agency",
    "domain": "yna.co.kr",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 1,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-WIRE-07",
@@ -424,10 +424,10 @@
    "type": "International news agency",
    "domain": "focustaiwan.tw",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-01",
@@ -436,10 +436,10 @@
    "type": "International media",
    "domain": "bbc.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 22,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-02",
@@ -448,10 +448,10 @@
    "type": "International media",
    "domain": "aljazeera.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 12,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-03",
@@ -460,10 +460,10 @@
    "type": "International media",
    "domain": "scmp.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 11,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-04",
@@ -472,10 +472,10 @@
    "type": "International media",
    "domain": "straitstimes.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 45,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-05",
@@ -484,10 +484,10 @@
    "type": "International media",
    "domain": "channelnewsasia.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 14,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-06",
@@ -496,10 +496,10 @@
    "type": "International media",
    "domain": "thestar.com.my",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 89,
    "records": 1,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-07",
@@ -508,10 +508,10 @@
    "type": "International media",
    "domain": "nst.com.my",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 100,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-08",
@@ -520,10 +520,10 @@
    "type": "International media",
    "domain": "bangkokpost.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 2,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-09",
@@ -532,10 +532,10 @@
    "type": "International media",
    "domain": "vnexpress.net",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 1,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-10",
@@ -544,10 +544,10 @@
    "type": "International media",
    "domain": "japantimes.co.jp",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 1,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-11",
@@ -556,10 +556,10 @@
    "type": "International media",
    "domain": "koreaherald.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 2,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-12",
@@ -568,10 +568,10 @@
    "type": "International media",
    "domain": "abc.net.au",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Blocked (429)",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-13",
@@ -580,10 +580,10 @@
    "type": "International media",
    "domain": "theguardian.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 12,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-14",
@@ -592,10 +592,10 @@
    "type": "International media",
    "domain": "nytimes.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 14,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-15",
@@ -604,10 +604,10 @@
    "type": "International media",
    "domain": "arabnews.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 32,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-16",
@@ -616,10 +616,10 @@
    "type": "International media",
    "domain": "arabnews.pk",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 3,
    "records": 1,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-17",
@@ -628,10 +628,10 @@
    "type": "International media",
    "domain": "gulfnews.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 15,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-18",
@@ -640,10 +640,10 @@
    "type": "International media",
    "domain": "khaleejtimes.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 100,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-19",
@@ -652,10 +652,10 @@
    "type": "International media",
    "domain": "thejakartapost.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 18,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-MED-20",
@@ -664,10 +664,10 @@
    "type": "International media",
    "domain": "taipeitimes.com",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 1,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-01",
@@ -676,10 +676,10 @@
    "type": "Foreign government & international body",
    "domain": "unodc.org",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 3,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-02",
@@ -688,10 +688,10 @@
    "type": "Foreign government & international body",
    "domain": "wcoomd.org",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-03",
@@ -700,10 +700,10 @@
    "type": "Foreign government & international body",
    "domain": "interpol.int",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-04",
@@ -712,10 +712,10 @@
    "type": "Foreign government & international body",
    "domain": "cbp.gov",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-05",
@@ -724,10 +724,10 @@
    "type": "Foreign government & international body",
    "domain": "justice.gov",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 1,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-06",
@@ -736,10 +736,10 @@
    "type": "Foreign government & international body",
    "domain": "abf.gov.au",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 1,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-07",
@@ -748,10 +748,10 @@
    "type": "Foreign government & international body",
    "domain": "afp.gov.au",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 5,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-08",
@@ -760,10 +760,10 @@
    "type": "Foreign government & international body",
    "domain": "info.gov.hk",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 6,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-09",
@@ -772,10 +772,10 @@
    "type": "Foreign government & international body",
    "domain": "customs.gov.my",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-10",
@@ -784,10 +784,10 @@
    "type": "Foreign government & international body",
    "domain": "cnb.gov.sg",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 1,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-11",
@@ -796,10 +796,10 @@
    "type": "Foreign government & international body",
    "domain": "gov.uk",
    "feeds": [],
-   "status": "Not yet checked",
-   "articles_scanned": 0,
+   "status": "Live",
+   "articles_scanned": 15,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-12",
@@ -808,10 +808,10 @@
    "type": "Foreign government & international body",
    "domain": "customs.govt.nz",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   },
   {
    "id": "INT-GOV-13",
@@ -820,10 +820,10 @@
    "type": "Foreign government & international body",
    "domain": "europol.europa.eu",
    "feeds": [],
-   "status": "Not yet checked",
+   "status": "Live",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": ""
+   "last_checked": "2026-11-30T10:17+08:00"
   }
  ]
 }
