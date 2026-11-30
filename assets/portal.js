@@ -37,8 +37,6 @@
       <header class="agency"><div class="agency-inner">
         <span class="agency-mark" aria-hidden="true"><b>RMO</b></span>
         <a class="agency-name" href="${href('')}">
-          <small>Republic of the Philippines · Bureau of Customs</small>
-          <span>Risk Management Office · Research and Analysis Unit</span>
           <strong>RMO OSINT Seizure Portal</strong>
         </a>
         <div class="agency-time">Philippine Standard Time:<br><b id="pst-clock">${pst()}</b><br><span class="upd" id="h-upd">Data updated daily at 12:00 AM &amp; 12:00 PM</span></div>
