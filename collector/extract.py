@@ -10,7 +10,7 @@ import re
 # earliest in the headline wins; the summary is the fallback.
 # --------------------------------------------------------------------------
 CATEGORIES = [
-    ("Illegal drugs", r"shabu|methamphetamine|\bmeth\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
+    ("Illegal drugs", r"shabu|methamphetamine|\bmeth\b|\bice\b(?= (?:drug|haul|worth|shipment))|fentanyl|opioids?|opium|captagon|tramadol|\bkhat\b|hashish|\bhash\b|cannabis resin|\bcrack\b|\bLSD\b|\bGHB\b|amphetamines?|yaba|heroine?\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
     ("Vapes & e-cigarettes", r"\bvapes?\b|vaping|e-cigarettes?|vaporized nicotine|vape products?"),
     ("Cigarettes & tobacco", r"cigarettes?|tobacco|\breams?\b"),
     ("Agricultural & food products", r"\brice\b|\bsugar\b|onions?|carrots?|garlic|mackerel|frozen (?:meat|fish|chicken|pork|food|agri)|\bpork\b|chicken|\bbeef\b|\bmeat\b|vegetables?|agri(?:cultural)?\b|agri-|fruits?|potato(?:es)?|ginger|food products?|\bfish\b|seafood"),
@@ -32,6 +32,9 @@ DRUG_TYPES = [
     ("Ecstasy / MDMA", r"ecstasy|\bmdma\b|party drugs?"),
     ("Ketamine", r"ketamine"),
     ("Heroin", r"heroin"),
+    ("Fentanyl / opioids", r"fentanyl|opioids?|opium|tramadol"),
+    ("Captagon / amphetamines", r"captagon|amphetamines?|yaba"),
+    ("Cannabis resin / hashish", r"hashish|\bhash\b|cannabis resin"),
 ]
 
 # --------------------------------------------------------------------------
@@ -130,7 +133,7 @@ PLACES_RE = [(re.compile(p, re.I), name, lat, lon, dist, grp) for p, name, lat, 
 # Countries for origin / destination. City aliases map to their country.
 # --------------------------------------------------------------------------
 COUNTRY_ALIASES = {
-    "united states": "United States", "usa": "United States", "u.s.": "United States", "us": "United States",
+    "united states": "United States", "usa": "United States", "u.s.": "United States",
     "united states of america": "United States", "california": "United States", "las vegas": "United States",
     "nevada": "United States", "los angeles": "United States", "new york": "United States", "texas": "United States",
     "mexico": "Mexico", "guadalajara": "Mexico", "canada": "Canada", "brazil": "Brazil", "colombia": "Colombia",
@@ -149,12 +152,88 @@ COUNTRY_ALIASES = {
     "indonesia": "Indonesia", "brunei": "Brunei", "timor-leste": "Timor-Leste", "australia": "Australia",
     "new zealand": "New Zealand", "papua new guinea": "Papua New Guinea", "guam": "United States",
     "philippines": "Philippines", "the philippines": "Philippines", "manila": "Philippines",
+    # more countries
+    "argentina": "Argentina", "bolivia": "Bolivia", "chile": "Chile", "paraguay": "Paraguay", "uruguay": "Uruguay",
+    "venezuela": "Venezuela", "panama": "Panama", "costa rica": "Costa Rica", "guatemala": "Guatemala",
+    "honduras": "Honduras", "el salvador": "El Salvador", "dominican republic": "Dominican Republic",
+    "jamaica": "Jamaica", "haiti": "Haiti", "trinidad and tobago": "Trinidad and Tobago", "guyana": "Guyana",
+    "suriname": "Suriname", "portugal": "Portugal", "ireland": "Ireland", "scotland": "United Kingdom",
+    "england": "United Kingdom", "wales": "United Kingdom", "britain": "United Kingdom", "switzerland": "Switzerland",
+    "austria": "Austria", "denmark": "Denmark", "sweden": "Sweden", "norway": "Norway", "finland": "Finland",
+    "greece": "Greece", "turkey": "Turkey", "türkiye": "Turkey", "turkiye": "Turkey", "romania": "Romania",
+    "bulgaria": "Bulgaria", "ukraine": "Ukraine", "russia": "Russia", "czech republic": "Czechia", "czechia": "Czechia",
+    "hungary": "Hungary", "serbia": "Serbia", "albania": "Albania", "montenegro": "Montenegro", "malta": "Malta",
+    "cyprus": "Cyprus", "lithuania": "Lithuania", "latvia": "Latvia", "estonia": "Estonia", "slovenia": "Slovenia",
+    "slovakia": "Slovakia", "morocco": "Morocco", "algeria": "Algeria", "tunisia": "Tunisia", "libya": "Libya",
+    "egypt": "Egypt", "sudan": "Sudan", "senegal": "Senegal", "guinea-bissau": "Guinea-Bissau", "mali": "Mali",
+    "niger": "Niger", "cameroon": "Cameroon", "benin": "Benin", "togo": "Togo", "ivory coast": "Côte d'Ivoire",
+    "côte d'ivoire": "Côte d'Ivoire", "cote d'ivoire": "Côte d'Ivoire", "tanzania": "Tanzania", "mozambique": "Mozambique",
+    "angola": "Angola", "namibia": "Namibia", "botswana": "Botswana", "madagascar": "Madagascar", "mauritius": "Mauritius",
+    "israel": "Israel", "lebanon": "Lebanon", "syria": "Syria", "iraq": "Iraq", "kuwait": "Kuwait",
+    "bahrain": "Bahrain", "oman": "Oman", "yemen": "Yemen", "kazakhstan": "Kazakhstan", "uzbekistan": "Uzbekistan",
+    "tajikistan": "Tajikistan", "kyrgyzstan": "Kyrgyzstan", "turkmenistan": "Turkmenistan", "mongolia": "Mongolia",
+    "maldives": "Maldives", "fiji": "Fiji", "samoa": "Samoa", "tonga": "Tonga", "solomon islands": "Solomon Islands",
+    "vanuatu": "Vanuatu", "palau": "Palau", "east timor": "Timor-Leste", "north korea": "North Korea",
+    # major ports / cities (map to country)
+    "rotterdam": "Netherlands", "amsterdam": "Netherlands", "antwerp": "Belgium", "hamburg": "Germany",
+    "algeciras": "Spain", "madrid": "Spain", "barcelona": "Spain", "le havre": "France",
+    "marseille": "France", "paris": "France", "felixstowe": "United Kingdom", "heathrow": "United Kingdom",
+    "dublin": "Ireland", "lisbon": "Portugal", "istanbul": "Turkey", "sydney": "Australia", "melbourne": "Australia",
+    "brisbane": "Australia", "perth": "Australia", "auckland": "New Zealand", "mumbai": "India", "chennai": "India",
+    "delhi": "India", "kolkata": "India", "karachi": "Pakistan", "lahore": "Pakistan", "colombo": "Sri Lanka",
+    "port klang": "Malaysia", "johor": "Malaysia", "penang": "Malaysia", "bangkok": "Thailand", "ho chi minh": "Vietnam",
+    "hanoi": "Vietnam", "haiphong": "Vietnam", "jakarta": "Indonesia", "bali": "Indonesia", "busan": "South Korea",
+    "incheon": "South Korea", "seoul": "South Korea", "tokyo": "Japan", "osaka": "Japan", "narita": "Japan",
+    "shenzhen": "China", "guangzhou": "China", "shanghai": "China", "beijing": "China", "taipei": "Taiwan",
+    "kaohsiung": "Taiwan", "lagos": "Nigeria", "mombasa": "Kenya", "nairobi": "Kenya", "durban": "South Africa",
+    "johannesburg": "South Africa", "sao paulo": "Brazil", "guayaquil": "Ecuador",
+    "cartagena": "Colombia", "buenaventura": "Colombia", "bogota": "Colombia", "manzanillo": "Mexico",
+    "miami": "United States", "houston": "United States", "san diego": "United States", "el paso": "United States",
+    "laredo": "United States", "nogales": "United States", "puerto rico": "United States", "hawaii": "United States",
+    "toronto": "Canada", "vancouver": "Canada", "montreal": "Canada", "jeddah": "Saudi Arabia", "riyadh": "Saudi Arabia",
+    "abu dhabi": "United Arab Emirates", "doha": "Qatar", "dhaka": "Bangladesh", "chittagong": "Bangladesh",
+    "yangon": "Myanmar", "phnom penh": "Cambodia", "vientiane": "Laos", "macao": "Macau", "shan state": "Myanmar",
 }
+# Nationality words used to spot where a seizure happened ("Australian Border Force", "Malaysian police").
+# Philippine demonyms are deliberately excluded: "Filipino arrested in Japan" happened in Japan.
+DEMONYMS = {
+    "american": None, "australian": "Australia", "british": "United Kingdom", "uk": "United Kingdom",
+    "indian": "India", "pakistani": "Pakistan", "sri lankan": "Sri Lanka", "bangladeshi": "Bangladesh",
+    "malaysian": "Malaysia", "indonesian": "Indonesia", "thai": "Thailand", "vietnamese": "Vietnam",
+    "cambodian": "Cambodia", "japanese": "Japan", "korean": "South Korea", "south korean": "South Korea",
+    "taiwanese": "Taiwan", "chinese": "China", "singaporean": "Singapore", "spanish": "Spain", "italian": "Italy",
+    "french": "France", "german": "Germany", "dutch": "Netherlands", "belgian": "Belgium", "irish": "Ireland",
+    "portuguese": "Portugal", "greek": "Greece", "turkish": "Turkey", "colombian": "Colombia",
+    "ecuadorian": "Ecuador", "mexican": "Mexico", "brazilian": "Brazil", "peruvian": "Peru", "nigerian": "Nigeria",
+    "kenyan": "Kenya", "south african": "South Africa", "emirati": "United Arab Emirates", "saudi": "Saudi Arabia",
+    "new zealand": "New Zealand", "canadian": "Canada", "iranian": "Iran", "afghan": "Afghanistan",
+}
+AGENCY_COUNTRY = [
+    (r"\bCBP\b|Customs and Border Protection|\bDEA\b|\bFBI\b|\bHSI\b|U\.?S\.? Coast Guard|Homeland Security", "United States"),
+    (r"Australian Border Force|\bABF\b|Australian Federal Police|\bAFP\b(?=.*Australia)", "Australia"),
+    (r"UK Border Force|\bBorder Force\b|National Crime Agency|\bNCA\b|HMRC", "United Kingdom"),
+    (r"Guardia Civil|Policía Nacional", "Spain"), (r"Guardia di Finanza|Carabinieri", "Italy"),
+    (r"Royal Malaysia(?:n)? (?:Police|Customs)|\bRMCD\b|\bAADK\b", "Malaysia"),
+    (r"Central Narcotics Bureau|\bCNB\b|Immigration and Checkpoints Authority|\bICA\b", "Singapore"),
+    (r"Narcotics Control Bureau|\bNCB\b|\bDRI\b|Directorate of Revenue Intelligence", "India"),
+    (r"Badan Narkotika|\bBNN\b|Bea Cukai", "Indonesia"), (r"\bONCB\b", "Thailand"),
+    (r"Hong Kong Customs|C&ED", "Hong Kong"), (r"Korea Customs Service", "South Korea"),
+    (r"New Zealand Customs", "New Zealand"), (r"Canada Border Services|\bCBSA\b|\bRCMP\b", "Canada"),
+    (r"Nigeria Customs|\bNDLEA\b", "Nigeria"), (r"\bSARS\b(?=.*(?:customs|South Africa))|\bSAPS\b", "South Africa"),
+    (r"Policía Federal|Receita Federal", "Brazil"), (r"Dubai Customs|Dubai Police", "United Arab Emirates"),
+]
+AGENCY_COUNTRY_RE = [(re.compile(rx), c) for rx, c in AGENCY_COUNTRY]
 _country_names = sorted(COUNTRY_ALIASES, key=len, reverse=True)
 _country_alt = "|".join(re.escape(c) for c in _country_names)
 ORIGIN_RE = re.compile(r"(?:originat(?:ed|ing) (?:from|in)|shipped from|came from|coming from|arriv(?:ed|ing) from|from)\s+(?:the\s+)?(" + _country_alt + r")\b", re.I)
 DEST_RE = re.compile(r"(?:bound for|destined (?:for|to)|en route to|headed (?:for|to)|intended for|consigned to)\s+(?:the\s+)?(" + _country_alt + r")\b", re.I)
 PH_LINK_RE = re.compile(r"Philippin|Filipin|\bPinoy|\bPinay|Manila|Mindanao|Cebu|Davao|\bNAIA\b", re.I)
+PH_LOCATED_RE = re.compile(r"in (?:the )?Philippines|in Manila|Philippine (?:Customs|authorities|police|coast guard|navy|drug|port)|"
+                           r"Bureau of Customs|\bPDEA\b|\bPNP\b|\bNAIA\b|\bPCG\b|Philippine National Police", re.I)
+PH_ORIGIN_RE = re.compile(r"(?:from|originat\w* (?:from|in)|shipped from|exported from|sent from|left|departed)\s+(?:the\s+)?(?:Philippines|Manila|Cebu|Davao|Clark)", re.I)
+_dem_alt = "|".join(re.escape(d) for d in sorted(DEMONYMS, key=len, reverse=True))
+LOC_RE = re.compile(r"\b(" + _country_alt + "|" + _dem_alt + r")\b", re.I)
+IN_PLACE_RE = re.compile(r"\b(?:in|at|off|near)\s+(?:the\s+)?(" + _country_alt + r")\b", re.I)
 PH_PLACE_DEST_RE = re.compile(r"bound for\s+[A-Z][\w .'-]*(?:City|Cavite|Batangas|Pampanga|Philippines)", re.I)
 
 # --------------------------------------------------------------------------
@@ -186,7 +265,8 @@ CONVEYANCE = [
 ]
 CONVEYANCE_RE = [(n, re.compile(rx, re.I)) for n, rx in CONVEYANCE]
 
-SEIZURE_RE = re.compile(r"seiz|confiscat|intercept|\bnab|haul|foil|smuggl|\bbust|recover|nasabat|kumpiska|apprehen|forfeit|thwart|uncover", re.I)
+SEIZURE_RE = re.compile(r"seiz|confiscat|intercept|\bnab|haul|foil|smuggl|\bbust|recover|nasabat|kumpiska|apprehen|forfeit|thwart|uncover|\bfinds?\b|\bfound\b|discover|offload|detect|\bcaught\b|\braid", re.I)
+ARREST_RE = re.compile(r"arrest|nabbed|detained|charged", re.I)
 EXCLUDE_RE = re.compile(r"destroy|destruction|condemn|disposal|auction|\bburn|incinerat|donat|distribut", re.I)
 SUMMARY_RE = re.compile(r"\bin 20\d\d\b(?! (?:operation|raid))|this year|so far|since january|year-to-date|\bytd\b|first (?:quarter|half|semester)|in \d+ years|record[- ]high|total seizures?|\bannual\b|accomplishments?", re.I)
 
@@ -201,8 +281,18 @@ def first_match(regex_list, text):
     return best[0] if best else None
 
 
+GENERAL = "General merchandise & misdeclared goods"
+
+
 def category(title, summary=""):
-    return first_match(CATEGORIES_RE, title) or first_match(CATEGORIES_RE, summary) or "Other / unspecified"
+    specific = [c for c in CATEGORIES_RE if c[0] != GENERAL]
+    for text in (title, summary):
+        hit = first_match(specific, text)
+        if hit:
+            return hit
+    if first_match([c for c in CATEGORIES_RE if c[0] == GENERAL], f"{title} {summary}"):
+        return GENERAL
+    return "Other / unspecified"
 
 
 def detail(cat, text):
@@ -261,10 +351,10 @@ def place(text):
     return {"location": "", "lat": None, "lon": None, "district": "", "island_group": ""}
 
 
-def origin(text):
+def origin(text, allow_ph=False):
     for m in ORIGIN_RE.finditer(text or ""):
         c = COUNTRY_ALIASES[m.group(1).lower()]
-        if c != "Philippines":
+        if c != "Philippines" or allow_ph:
             return c
     return ""
 
@@ -282,56 +372,168 @@ def conveyance(text):
     return first_match(CONVEYANCE_RE, text) or ""
 
 
-def is_relevant(title, summary, ph_context):
+# --------------------------------------------------------------------------
+# Money in any major currency. Rates to USD are approximate and live in
+# collector/config/sources.json ("usd_rates") so they can be edited.
+# --------------------------------------------------------------------------
+_NUM = r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+_MUL = r"\s*-?\s*(billion|million|thousand|bn|mn|m|b|k|crore|lakh|bilyon|milyon)?(?![A-Za-z])"
+MONEY_PATTERNS = [
+    ("USD", r"(?:US\$|USD\s?|U\.S\.\s?\$)" + _NUM + _MUL),
+    ("AUD", r"(?:A\$|AU\$|AUD\s?)" + _NUM + _MUL), ("NZD", r"(?:NZ\$|NZD\s?)" + _NUM + _MUL),
+    ("CAD", r"(?:C\$|CA\$|CAD\s?)" + _NUM + _MUL), ("SGD", r"(?:S\$|SGD\s?)" + _NUM + _MUL),
+    ("HKD", r"(?:HK\$|HKD\s?)" + _NUM + _MUL), ("TWD", r"(?:NT\$|TWD\s?)" + _NUM + _MUL),
+    ("PHP", r"(?:₱|PHP\s?|Php\s?|PhP\s?)" + _NUM + _MUL),
+    ("EUR", r"(?:€\s?|EUR\s?)" + _NUM + _MUL), ("EUR", _NUM + _MUL + r"\s*euros?\b"),
+    ("GBP", r"(?:£\s?|GBP\s?)" + _NUM + _MUL), ("GBP", _NUM + _MUL + r"\s*pounds?\b(?! of)"),
+    ("MYR", r"(?:RM\s?|MYR\s?)" + _NUM + _MUL), ("INR", r"(?:₹\s?|Rs\.?\s?|INR\s?)" + _NUM + _MUL),
+    ("INR", _NUM + _MUL + r"\s*rupees?\b"), ("IDR", r"(?:Rp\.?\s?|IDR\s?)" + _NUM + _MUL),
+    ("THB", _NUM + _MUL + r"\s*baht\b"), ("JPY", r"(?:¥\s?|JPY\s?)" + _NUM + _MUL), ("JPY", _NUM + _MUL + r"\s*yen\b"),
+    ("KRW", _NUM + _MUL + r"\s*won\b"), ("NGN", r"(?:₦\s?|N(?=\d))" + _NUM + _MUL), ("NGN", _NUM + _MUL + r"\s*naira\b"),
+    ("AED", r"(?:AED\s?|Dh\s?)" + _NUM + _MUL), ("AED", _NUM + _MUL + r"\s*dirhams?\b"),
+    ("ZAR", _NUM + _MUL + r"\s*rand\b"), ("CNY", _NUM + _MUL + r"\s*yuan\b"), ("VND", _NUM + _MUL + r"\s*(?:dong|VND)\b"),
+    ("PKR", r"PKR\s?" + _NUM + _MUL),
+]
+MONEY_RE = [(cur, re.compile(rx)) for cur, rx in MONEY_PATTERNS]
+DOLLAR_RE = re.compile(r"(?<![A-Z])\$\s?" + _NUM + _MUL)
+DOLLAR_BY_COUNTRY = {"Australia": "AUD", "New Zealand": "NZD", "Canada": "CAD", "Singapore": "SGD",
+                     "Hong Kong": "HKD", "Taiwan": "TWD"}
+MULT2 = dict(MULT, bn=1e9, mn=1e6, crore=1e7, lakh=1e5)
+
+
+def _amount(m, num_group=1):
+    num = float(m.group(num_group).replace(",", ""))
+    return num * MULT2.get((m.group(num_group + 1) or "").lower(), 1)
+
+
+def money(title, summary="", ph_context=True, source_country=""):
+    """Return (amount, currency) for the first stated value, preferring the headline."""
+    for text in (title, summary):
+        text = text or ""
+        hits = []
+        for cur, rx in MONEY_RE:
+            for m in rx.finditer(text):
+                hits.append((m.start(), _amount(m), cur))
+        for m in DOLLAR_RE.finditer(text):
+            if not any(abs(h[0] - m.start()) <= 3 for h in hits):
+                hits.append((m.start(), _amount(m), DOLLAR_BY_COUNTRY.get(source_country, "USD")))
+        if ph_context:
+            for m in VALUE_RE.finditer(text):
+                if not any(abs(h[0] - m.start()) <= 4 for h in hits):
+                    num = float(m.group(1).replace(",", "")) * MULT.get((m.group(2) or "").lower(), 1)
+                    hits.append((m.start(), num, "PHP"))
+        hits = [h for h in sorted(hits) if h[1] >= 1000]
+        if hits:
+            return round(hits[0][1], 2), hits[0][2]
+    return None, ""
+
+
+WORLD_AGENCIES = [
+    ("Customs / border agency", r"[Cc]ustoms|Border Force|Border Protection|\bCBP\b|\bCBSA\b|\bABF\b|Border Guard|Revenue|\bHMRC\b|\bDRI\b|Bea Cukai"),
+    ("Police / drug agency", r"[Pp]olice|\bDEA\b|\bFBI\b|\bHSI\b|Narcotics|Drug Enforcement|\bNCB\b|\bCNB\b|\bNCA\b|Guardia Civil|Carabinieri|\bBNN\b|\bNDLEA\b|\bAADK\b|Anti-Narcotics|gendarmerie|Gendarmerie|Europol|Interpol|INTERPOL"),
+    ("Navy / coast guard / military", r"[Nn]avy|[Nn]aval|[Cc]oast [Gg]uard|[Mm]ilitary|[Aa]rmy|[Mm]arines|[Aa]rmed [Ff]orces|Frontex"),
+    ("Wildlife / environment agency", r"[Ww]ildlife (?:Service|Department|authority)|Forest Department|Fish and Wildlife|\bKWS\b"),
+]
+WORLD_AGENCIES_RE = [(n, re.compile(rx)) for n, rx in WORLD_AGENCIES]
+
+
+def world_agencies(text):
+    found = sorted((m.start(), n) for n, rx in WORLD_AGENCIES_RE for m in [rx.search(text)] if m)
+    return list(dict.fromkeys(n for _, n in found))
+
+
+def seizure_country(title, summary, ph_context, source_country, org="", dst=""):
+    """Best guess of the country where the seizure was made."""
+    text = f"{title}. {summary}"
+    if ph_context and place(title)["location"]:
+        return "Philippines"
+    if PH_LOCATED_RE.search(title):
+        return "Philippines"
+    for rx, c in AGENCY_COUNTRY_RE:
+        if rx.search(title):
+            return c
+    skip = []
+    for rx in (ORIGIN_RE, DEST_RE):
+        skip += [m.span() for m in rx.finditer(text)]
+    m = IN_PLACE_RE.search(title)
+    if m and not any(a <= m.start() < b for a, b in skip):
+        c = COUNTRY_ALIASES[m.group(1).lower()]
+        return c
+    for part in (title, summary):
+        off = 0 if part is title else len(title) + 2
+        for m in LOC_RE.finditer(part or ""):
+            if any(a <= m.start() + off < b for a, b in skip):
+                continue
+            w = m.group(1).lower()
+            c = COUNTRY_ALIASES.get(w) or DEMONYMS.get(w)
+            if c and c != "Philippines":
+                return c
+            if c == "Philippines" and part is title and not PH_ORIGIN_RE.search(title):
+                return "Philippines"
+    if ph_context:
+        return "Philippines"
+    return source_country if source_country and source_country != "International" else ""
+
+
+def is_relevant(title, summary, ph_context=True, world=True):
     text = f"{title} {summary}"
-    if not SEIZURE_RE.search(text):
+    if not SEIZURE_RE.search(text) and not (ARREST_RE.search(text) and QTY_RE.search(text)):
         return False, "no seizure verb"
     if EXCLUDE_RE.search(title) and not re.search(r"seiz|intercept|confiscat", title, re.I):
         return False, "destruction/disposal"
     if SUMMARY_RE.search(title):
         return False, "aggregate statistics"
-    if not ph_context and not PH_LINK_RE.search(text):
+    if not world and not ph_context and not PH_LINK_RE.search(text):
         return False, "no Philippine link"
+    if re.search(r"seiz\w* (?:power|control|the moment|opportunit|initiative)|seizures? (?:disorder|in (?:patients|children|dogs))|epilep", text, re.I):
+        return False, "not a contraband seizure"
     cat = category(title, summary)
-    if cat == "Other / unspecified" and not re.search(r"smuggl", text, re.I):
+    if cat == "Other / unspecified" and not re.search(r"smuggl|contraband", text, re.I):
         return False, "no commodity"
     return True, ""
 
 
-def extract(title, summary, ph_context=True):
+def extract(title, summary, ph_context=True, source_country="", rates=None):
     """Return a dict of seizure fields for one article."""
+    rates = rates or {}
     text = f"{title}. {summary}"
     cat = category(title, summary)
-    ags = agencies(text, domestic=ph_context)
     qty, unit, kg = quantity(text)
-    pl = place(text)
-    org = origin(text)
+    org = origin(text, allow_ph=True)
+    if not org and PH_ORIGIN_RE.search(text):
+        org = "Philippines"
     dst = destination(text)
-    if not dst and pl["location"]:
+    country = seizure_country(title, summary, ph_context, source_country, org, dst)
+    in_ph = country == "Philippines"
+    pl = place(text) if (in_ph and (ph_context or PH_LINK_RE.search(text))) else \
+        {"location": "", "lat": None, "lon": None, "district": "", "island_group": ""}
+    if in_ph and org == "Philippines":
+        org = ""
+    ags = agencies(text, domestic=ph_context or in_ph) if in_ph else world_agencies(text)
+    amount, cur = money(title, summary, ph_context=ph_context or in_ph, source_country=source_country)
+    usd = round(amount * rates[cur], 2) if amount and cur in rates else None
+    php = amount if cur == "PHP" else (round(usd / rates["PHP"], 2) if usd and rates.get("PHP") else None)
+    if not dst and in_ph:
         dst = "Philippines"
-    if org and pl["location"]:
-        link = "Inbound to the Philippines"
-    elif re.search(r"from the Philippines|from Manila|Philippine-made|Filipino (?:courier|passenger|national)", text, re.I) and not pl["location"]:
-        link = "Foreign seizure linked to the Philippines"
-    elif dst and dst != "Philippines" and pl["location"]:
-        link = "Outbound from the Philippines"
-    elif not ph_context and not pl["location"]:
-        link = "Foreign seizure linked to the Philippines"
+    if in_ph:
+        scope = "Philippines"
+        link = "Inbound to the Philippines" if org else "Domestic (within the Philippines)"
+    elif org == "Philippines":
+        scope, link = "From the Philippines", "Seized abroad, originating from the Philippines"
     else:
-        link = "Domestic (within the Philippines)"
+        scope = "World"
+        link = "Bound for the Philippines" if dst == "Philippines" else "Other countries"
     return {
-        "category": cat,
-        "detail": detail(cat, text),
+        "scope": scope, "seizure_country": country,
+        "category": cat, "detail": detail(cat, text),
         "agencies": ags,
         "agency": ags[0] if len(ags) == 1 else ("Joint: " + ", ".join(ags[:3]) if ags else "Unspecified"),
         "boc_involved": "BOC" in ags,
-        "value_php": value_php(title, summary),
-        "quantity": qty,
-        "unit": unit,
-        "qty_kg": kg,
+        "value_local": amount, "currency": cur, "value_usd": usd, "value_php": php,
+        "quantity": qty, "unit": unit, "qty_kg": kg,
         **pl,
-        "origin": org,
-        "destination": dst,
+        "origin": org, "destination": dst,
         "conveyance": conveyance(text),
         "link_type": link,
+        "ph_bound": dst == "Philippines",
     }

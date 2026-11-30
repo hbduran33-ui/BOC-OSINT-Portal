@@ -109,8 +109,8 @@ a:hover { text-decoration: underline; }
 .grid-map > .card { margin-bottom: 0; }
 @media (max-width: 900px) { .grid-2, .grid-map { grid-template-columns: 1fr; } }
 
-.portal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
-@media (max-width: 900px) { .portal-grid { grid-template-columns: 1fr; } }
+.portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+
 .portal-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; color: var(--fg); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform .12s ease, border-color .12s ease; }
 .portal-card:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
 .portal-card h3 { margin: 10px 0 4px; font-size: 16px; }

@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seizure Register — BOC OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=1" />
-  <script src="../assets/portal.js?v=1"></script>
+  <title>Philippine Seizures — RMO OSINT Seizure Portal</title>
+  <link rel="stylesheet" href="../assets/portal.css?v=4" />
+  <script src="../assets/portal.js?v=4"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span class="brand-mark">BOC OSINT</span><span>Philippine Seizure Intelligence Portal</span></a>
+      <a class="brand" href="../"><span class="brand-mark">RMO OSINT</span><span>Philippine Seizure Intelligence Portal</span></a>
       <nav class="nav">
         <a href="../">Overview</a>
-        <a class="active" href="./">Seizure Register</a>
+        <a class="active" href="./">Philippine Seizures</a>
+        <a href="./from-ph.html">Seizures from the Philippines</a>
+        <a href="./world.html">World Seizures</a>
         <a href="../source-register/">Source Register</a>
       </nav>
     </div>
@@ -24,9 +26,9 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="eyebrow"><span class="live-dot"></span>Seizure Register · Updated <span id="u-last">—</span></div>
-      <h1>Seizure Register: Map &amp; Table</h1>
-      <p>All public seizure records linked to the Philippines. Use the quick filters, the drop-downs or the map, then open
-        the original report from any row or export your selection to CSV.</p>
+      <h1>Philippine Seizures: Map &amp; Table</h1>
+      <p>Seizures made <strong>in the Philippines</strong> by BOC, PDEA, PNP, PCG, the Navy and every other agency, for all commodities.
+        Use the quick filters, the drop-downs or the map, then open the original report from any row or export your selection to CSV.</p>
       <div class="hero-actions">
         <a class="btn btn-hero" href="#seizure-table">Jump to table ↓</a>
         <a class="btn btn-ghost" href="../data/seizures.csv" download>Download full CSV</a>
@@ -53,14 +55,13 @@
         <button class="chip" data-preset="vape">Vapes</button>
         <button class="chip" data-preset="agri">Agricultural &amp; food</button>
         <button class="chip" data-preset="inbound">Inbound shipments</button>
-        <button class="chip" data-preset="foreign">Foreign seizures (PH-linked)</button>
         <button class="chip" data-preset="d30">Last 30 days</button>
       </div>
       <div class="filters">
         <div class="field"><label for="f-category">Commodity</label><select id="f-category"><option value="">All commodities</option></select></div>
         <div class="field"><label for="f-agency">Agency involved</label><select id="f-agency"><option value="">All agencies</option></select></div>
         <div class="field"><label for="f-district">BOC district</label><select id="f-district"><option value="">All districts</option></select></div>
-        <div class="field"><label for="f-origin">Origin / linked country</label><select id="f-origin"><option value="">All countries</option></select></div>
+        <div class="field"><label for="f-origin">Origin country</label><select id="f-origin"><option value="">All countries</option></select></div>
         <div class="field"><label for="f-link">Route type</label><select id="f-link"><option value="">All routes</option></select></div>
         <div class="field" style="max-width:120px"><label for="f-year">Year</label><select id="f-year"><option value="">All years</option></select></div>
       </div>
@@ -109,8 +110,8 @@
     </section>
 
     <footer class="footer">
-      <span>BOC OSINT Seizure Register · Auto-updated daily at 00:00 &amp; 12:00 PHT</span>
-      <span>Values and quantities are as reported by each source · Districts for inland locations are approximate</span>
+      <span>RMO OSINT Seizure Register · Auto-updated daily at 00:00 &amp; 12:00 PHT</span>
+      <span>Rolling 3-year window (<span id="u-window">last 3 years</span>) · Values as reported · Inland districts approximate</span>
     </footer>
   </main>
   <div class="map-tooltip" id="tooltip"></div>
@@ -139,7 +140,7 @@
         if (v('f-category') && r.category !== v('f-category')) return false;
         if (v('f-agency') && !(r.agencies || []).includes(v('f-agency'))) return false;
         if (v('f-district') && r.district !== v('f-district')) return false;
-        if (v('f-origin') && r.origin !== v('f-origin') && r.destination !== v('f-origin')) return false;
+        if (v('f-origin') && r.origin !== v('f-origin') && r.destination !== v('f-origin') && r.seizure_country !== v('f-origin')) return false;
         if (v('f-link') && r.link_type !== v('f-link')) return false;
         if (v('f-year') && String(r.year) !== v('f-year')) return false;
         if (v('f-stype') && r.source_type !== v('f-stype')) return false;
@@ -176,7 +177,7 @@
       const pick = (id, k) => { $(id).value = $(id).value === k ? '' : k; clearChips(); apply(); };
       P.bars($('chart-cat'), sumBy(filtered, r => r.category), { title: 'Commodity', total: n, selected: $('f-category').value, onClick: k => pick('f-category', k) });
       P.bars($('chart-agency'), sumBy(filtered, r => r.agencies), { title: 'Agency involved', limit: 8, total: n, selected: $('f-agency').value, onClick: k => pick('f-agency', k) });
-      P.bars($('chart-origin'), sumBy(filtered, r => r.origin), { title: 'Origin country (inbound)', limit: 8, selected: $('f-origin').value, onClick: k => pick('f-origin', k) });
+      P.bars($('chart-origin'), sumBy(filtered.filter(r => r.scope === 'Philippines'), r => r.origin), { title: 'Origin of shipments seized in the Philippines', limit: 8, selected: $('f-origin').value, onClick: k => pick('f-origin', k) });
       renderTable();
     }
 
@@ -190,9 +191,9 @@
           <td class="mono" style="white-space:nowrap">${P.fmtDate(r.date)}</td>
           <td><span class="pill pill-accent">${P.esc(r.category)}</span>${r.detail ? `<div class="sub" style="margin-top:4px;max-width:200px">${P.esc(r.detail)}</div>` : ''}</td>
           <td class="num" style="white-space:nowrap">${P.qty(r)}</td>
-          <td class="num" style="white-space:nowrap;font-weight:600" title="${P.php(r.value_php, false)}">${P.php(r.value_php)}</td>
+          <td class="num" style="white-space:nowrap;font-weight:600" title="${P.php(r.value_php, false)}">${P.php(r.value_php)}${r.currency && r.currency !== 'PHP' ? `<div class="sub" style="font-weight:400">${P.esc(P.local(r.value_local, r.currency))}</div>` : ''}</td>
           <td style="max-width:150px">${r.boc_involved ? '<span class="pill pill-boc">BOC</span> ' : ''}${P.esc((r.agencies || []).filter(a => a !== 'BOC').join(', ') || (r.boc_involved ? '' : 'Unspecified'))}</td>
-          <td style="max-width:170px">${P.esc(r.location || '—')}${r.district ? `<div class="sub">${P.esc(shortDist(r.district))}</div>` : ''}</td>
+          <td style="max-width:170px">${P.esc(r.location || 'Philippines')}${r.district ? `<div class="sub">${P.esc(shortDist(r.district))}</div>` : ''}</td>
           <td style="white-space:nowrap">${P.route(r)}</td>
           <td style="min-width:300px;max-width:380px"><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)} ↗</a>
             <div class="sub">${P.esc(r.source_name)}${also.length ? ` · also reported by ${also.map(a => `<a href="${P.esc(a.url)}" target="_blank" rel="noopener">${P.esc(a.domain)}</a>`).join(', ')}` : ''}</div></td>
@@ -214,7 +215,6 @@
       if (p === 'vape') $('f-category').value = 'Vapes & e-cigarettes';
       if (p === 'agri') $('f-category').value = 'Agricultural & food products';
       if (p === 'inbound') $('f-link').value = 'Inbound to the Philippines';
-      if (p === 'foreign') $('f-link').value = 'Foreign seizure linked to the Philippines';
       if (p === 'd30') last30 = true;
       apply();
     }));
@@ -229,16 +229,18 @@
       document.querySelectorAll('#ph-metric button').forEach(x => x.classList.toggle('on', x === b)); metric = b.dataset.m; render();
     }));
     $('btn-export').addEventListener('click', () => {
-      const h = ['ID', 'Date', 'Commodity', 'Detail', 'Quantity', 'Unit', 'Quantity_kg', 'Value_PHP', 'Agencies', 'BOC_involved', 'Location', 'BOC_district', 'Island_group', 'Origin', 'Destination', 'Conveyance', 'Route_type', 'Headline', 'Source', 'Source_type', 'URL', 'Also_reported_by', 'Method'];
-      P.downloadCSV('boc_osint_seizures_filtered.csv', h, filtered.map(r => [r.id, r.date, r.category, r.detail, r.quantity, r.unit, r.qty_kg, r.value_php, (r.agencies || []).join('; '), r.boc_involved ? 'Yes' : 'No', r.location, r.district, r.island_group, r.origin, r.destination, r.conveyance, r.link_type, r.headline, r.source_name, r.source_type, r.url, (r.also_reported_by || []).map(a => a.url).join(' | '), r.method]));
+      const h = ['ID', 'Scope', 'Seizure_country', 'Date', 'Commodity', 'Detail', 'Quantity', 'Unit', 'Quantity_kg', 'Value_PHP', 'Value_local', 'Currency', 'Value_USD', 'Agencies', 'BOC_involved', 'Location', 'BOC_district', 'Island_group', 'Origin', 'Destination', 'Conveyance', 'Route_type', 'Headline', 'Source', 'Source_type', 'URL', 'Also_reported_by', 'Method'];
+      P.downloadCSV('rmo_osint_seizures_filtered.csv', h, filtered.map(r => [r.id, r.scope, 'Philippines', r.date, r.category, r.detail, r.quantity, r.unit, r.qty_kg, r.value_php, r.value_local, r.currency, r.value_usd, (r.agencies || []).join('; '), r.boc_involved ? 'Yes' : 'No', r.location, r.district, r.island_group, r.origin, r.destination, r.conveyance, r.link_type, r.headline, r.source_name, r.source_type, r.url, (r.also_reported_by || []).map(a => a.url).join(' | '), r.method]));
     });
 
     P.loadData('..').then(d => {
       D = d; P.fillUpdateInfo(d.meta);
+      d.rows.forEach(r => { if (!r.scope) r.scope = (r.link_type || '').startsWith('Foreign') ? 'From the Philippines' : 'Philippines'; });
+      d.rows = d.rows.filter(r => r.scope === 'Philippines');
       fill('f-category', d.rows.map(r => r.category));
       fill('f-agency', d.rows.flatMap(r => r.agencies || []));
       fill('f-district', d.rows.map(r => r.district), shortDist);
-      fill('f-origin', d.rows.flatMap(r => [r.origin, r.destination !== 'Philippines' ? r.destination : '']));
+      fill('f-origin', d.rows.flatMap(r => [r.origin, r.destination !== 'Philippines' ? r.destination : '', r.seizure_country !== 'Philippines' ? r.seizure_country : '']));
       fill('f-link', d.rows.map(r => r.link_type));
       fill('f-year', d.rows.map(r => String(r.year)));
       fill('f-stype', d.rows.map(r => r.source_type));

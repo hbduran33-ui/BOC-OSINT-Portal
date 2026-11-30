@@ -1,7 +1,7 @@
-/* BOC OSINT Seizure Portal — shared UI: theme, data loading, formatters, maps and charts.
+/* RMO OSINT Seizure Portal — shared UI: theme, data loading, formatters, maps and charts.
    Loaded in <head> so the saved theme applies before first paint. Requires d3 + topojson for maps. */
 (function () {
-  const KEY = 'boc-osint-theme';
+  const KEY = 'rmo-osint-theme';
   const root = document.documentElement;
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   const stored = () => { try { return localStorage.getItem(KEY); } catch (_) { return null; } };
@@ -39,6 +39,20 @@
     if (v >= 1e3) return '₱' + (v / 1e3).toFixed(0) + 'K';
     return '₱' + v.toFixed(0);
   }
+  function usd(v) {
+    if (v == null || v === '' || isNaN(v)) return '—';
+    v = Number(v);
+    if (v >= 1e9) return 'US$' + (v / 1e9).toFixed(v >= 1e10 ? 1 : 2).replace(/\.0+$/, '') + 'B';
+    if (v >= 1e6) return 'US$' + (v / 1e6).toFixed(v >= 1e8 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (v >= 1e3) return 'US$' + (v / 1e3).toFixed(0) + 'K';
+    return 'US$' + v.toFixed(0);
+  }
+  function local(v, cur) {
+    if (v == null || v === '' || !cur) return '';
+    v = Number(v);
+    const n = v >= 1e9 ? (v / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : v >= 1e3 ? (v / 1e3).toFixed(0) + 'K' : v.toFixed(0);
+    return `${cur} ${n}`;
+  }
   const pct = (v, t) => !t ? '' : ((v / t * 100) >= 10 ? (v / t * 100).toFixed(0) : (v / t * 100).toFixed(1)) + '%';
   const fmtDate = iso => { if (!iso) return '—'; const d = new Date(iso.length <= 10 ? iso + 'T00:00:00+08:00' : iso); return d.toLocaleDateString('en-PH', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Manila' }); };
   const fmtDateTime = iso => { if (!iso) return '—'; const d = new Date(iso); return d.toLocaleString('en-PH', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Manila' }) + ' PHT'; };
@@ -73,6 +87,19 @@
     return Promise.all([j('meta.json').catch(() => ({})), j('seizures.json'), j('sources.json').catch(() => ({ rows: [] }))])
       .then(([meta, s, src]) => ({ meta, rows: s.rows || [], sources: src.rows || [] }));
   }
+  // World files: one compact JSON per month, listed in data/world_index.json
+  function loadWorldIndex(base = '.') {
+    return fetch(`${base}/data/world_index.json?t=${Date.now()}`).then(r => r.ok ? r.json() : { months: [] }).catch(() => ({ months: [] }));
+  }
+  function loadWorldMonths(base, months) {
+    return Promise.all(months.map(m => fetch(`${base}/data/world/${m}.json`).then(r => r.ok ? r.json() : null).catch(() => null)))
+      .then(files => files.filter(Boolean).flatMap(f => f.rows.map(row => {
+        const r = Object.fromEntries(f.cols.map((c, i) => [c, row[i]]));
+        r.also_reported_by = (r.also || []).map(([d, u]) => ({ domain: d, url: u })); delete r.also;
+        r.scope = 'World'; r.year = Number(r.date.slice(0, 4)); r.month = r.date.slice(0, 7);
+        return r;
+      })));
+  }
   let topoP = {};
   const topo = res => topoP[res] || (topoP[res] = fetch(`https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-${res}.json`).then(r => r.json()).catch(() => null));
 
@@ -81,6 +108,7 @@
     set('u-last', fmtDateTime(meta.last_updated));
     set('u-next', fmtDateTime(meta.next_scheduled));
     set('u-added', meta.records_added_last_run != null ? String(meta.records_added_last_run) : '—');
+    set('u-window', meta.retention_from ? `${fmtDate(meta.retention_from)} – today (${meta.retention_years || 3} years)` : 'Last 3 years');
   }
 
   /* ---------------- Philippines bubble map ---------------- */
@@ -157,17 +185,24 @@
   }
 
   /* ---------------- world choropleth (origin / linked countries) ---------------- */
-  const GEO_ALIASES = { 'United States': 'United States of America', 'Hong Kong': 'China', 'Macau': 'China', 'South Korea': 'South Korea', 'Laos': 'Laos', 'Vietnam': 'Vietnam' };
+  const GEO_ALIASES = { 'United States': 'United States of America', 'Hong Kong': 'China', 'Macau': 'China', 'Czechia': 'Czech Rep.',
+    'Dominican Republic': 'Dominican Rep.', "Côte d'Ivoire": "Côte d'Ivoire", 'Bosnia and Herzegovina': 'Bosnia and Herz.',
+    'Democratic Republic of the Congo': 'Dem. Rep. Congo', 'Central African Republic': 'Central African Rep.', 'South Sudan': 'S. Sudan',
+    'Solomon Islands': 'Solomon Is.', 'Equatorial Guinea': 'Eq. Guinea', 'Timor-Leste': 'Timor-Leste', 'eSwatini': 'eSwatini',
+    'Singapore': 'Singapore', 'Bahrain': 'Bahrain', 'Malta': 'Malta', 'Trinidad and Tobago': 'Trinidad and Tobago', 'Macedonia': 'North Macedonia' };
+  const P_NOTE = 'Origin of these shipments';
   function worldMap(opts) {
     if (!window.d3 || !window.topojson) return;
-    topo('110m').then(t => {
+    topo('50m').then(t => {
       if (!t) return;
       const svgEl = opts.svg, svg = d3.select(svgEl);
       const vb = svgEl.viewBox.baseVal, W = vb.width, H = vb.height;
       const geo = topojson.feature(t, t.objects.countries);
+      const names = new Set(geo.features.map(f => f.properties.name));
       const counts = {}, labels = {};
-      for (const [c, n] of Object.entries(opts.counts)) { const g = GEO_ALIASES[c] || c; counts[g] = (counts[g] || 0) + n; (labels[g] = labels[g] || []).push(c); }
+      for (const [c, n] of Object.entries(opts.counts)) { const g = names.has(c) ? c : (GEO_ALIASES[c] || c); counts[g] = (counts[g] || 0) + n; (labels[g] = labels[g] || []).push(c); }
       const th = opts.thresholds || [1, 2, 3, 5, 10];
+      const valueFmt = opts.fmt || (v => v.toLocaleString());
       const ramp = ['--b2', '--b3', '--b4', '--b5', '--b6'].map(tok);
       const band = n => { if (!n) return -1; let b = 0; th.forEach((x, i) => { if (n >= x) b = i; }); return b; };
       const fill = n => band(n) < 0 ? tok('--nodata') : ramp[band(n)];
@@ -182,12 +217,12 @@
       const cs = g.append('g').selectAll('path').data(geo.features.filter(f => f.properties.name !== 'Antarctica')).join('path')
         .attr('d', path)
         .attr('class', d => 'country' + (counts[d.properties.name] ? ' has' : '') + (d.properties.name === 'Philippines' ? ' ph' : ''))
-        .attr('fill', d => d.properties.name === 'Philippines' ? tok('--land') : fill(counts[d.properties.name] || 0))
+        .attr('fill', d => d.properties.name === 'Philippines' && !opts.phCounts ? tok('--land') : fill(counts[d.properties.name] || 0))
         .on('mousemove', (ev, d) => {
           const nm = d.properties.name, n = counts[nm] || 0;
-          if (nm === 'Philippines') return tip.show(ev, `<div class="tt-h">Philippines</div><div class="tt-r"><span>Seizure location / destination</span></div>`);
+          if (nm === 'Philippines' && !opts.phCounts) return tip.show(ev, `<div class="tt-h">Philippines</div><div class="tt-r"><span>${P_NOTE}</span></div>`);
           tip.show(ev, `<div class="tt-h"><i style="background:${fill(n)}"></i>${esc((labels[nm] || [nm]).join(' / '))}</div>` +
-            (n ? `<div class="tt-r"><span>PH-linked seizures</span><b>${n}</b></div><div class="tt-r"><span>Share</span><b>${pct(n, total)}</b></div>${opts.onClick ? '<div class="tt-f">Click to filter</div>' : ''}` : `<div class="tt-r"><span>No linked seizures</span></div>`));
+            (n ? `<div class="tt-r"><span>${opts.unitLabel || 'Seizures'}</span><b>${valueFmt(n)}</b></div><div class="tt-r"><span>Share</span><b>${pct(n, total)}</b></div>${opts.onClick ? '<div class="tt-f">Click to filter</div>' : ''}` : `<div class="tt-r"><span>No linked seizures</span></div>`));
         })
         .on('mouseleave', () => tip.hide())
         .on('click', (ev, d) => { const l = labels[d.properties.name]; if (l && opts.onClick) opts.onClick(l[0]); });
@@ -199,10 +234,10 @@
       addZoomTools(svgEl, svg, zoom);
       if (opts.legendEl) {
         const labs = th.map((x, i) => { const nx = th[i + 1]; return nx == null ? `${x}+` : (nx - 1 === x ? `${x}` : `${x}–${nx - 1}`); });
-        opts.legendEl.innerHTML = `<span class="legend-title">Seizures linked to country</span><div class="legend-ramp">
+        opts.legendEl.innerHTML = `<span class="legend-title">${opts.legendTitle || 'Seizures per country'}</span><div class="legend-ramp">
           <div class="legend-step"><i style="background:${tok('--nodata')}"></i><span>0</span></div>
           ${labs.map((l, i) => `<div class="legend-step"><i style="background:${ramp[i]}"></i><span>${l}</span></div>`).join('')}</div>
-          <span><span style="display:inline-block;width:12px;height:10px;border:1.5px solid ${tok('--gold')};border-radius:2px;vertical-align:-1px;"></span> Philippines</span>`;
+          <span><span style="display:inline-block;width:12px;height:10px;border:1.5px solid ${tok('--gold')};border-radius:2px;vertical-align:-1px;"></span> Philippines</span>${opts.extraLegend || ''}`;
       }
     });
   }
@@ -239,15 +274,17 @@
       months.push(d.toISOString().slice(0, 7));
     }
     const agg = Object.fromEntries(months.map(m => [m, { n: 0, v: 0 }]));
-    for (const r of rows) { const a = agg[r.month]; if (a) { a.n++; a.v += Number(r.value_php || 0); } }
-    const val = m => metric === 'value' ? agg[m].v : agg[m].n;
+    const vk = metric === 'usd' ? 'value_usd' : 'value_php';
+    for (const r of rows) { const a = agg[r.month]; if (a) { a.n++; a.v += Number(r[vk] || 0); } }
+    const val = m => metric === 'count' ? agg[m].n : agg[m].v;
+    const mf = metric === 'usd' ? usd : php;
     const W = Math.max(320, el.clientWidth || 640), H = 240, L = 56, R = 8, T = 12, B = 30;
     const max = Math.max(1, ...months.map(val));
     const nice = (() => { const p = Math.pow(10, Math.floor(Math.log10(max))); const s = [1, 2, 2.5, 5, 10].find(x => x * p * 4 >= max) * p; return s; })();
     const top = nice * 4;
     const bw = (W - L - R) / months.length, gap = Math.min(10, bw * 0.28);
     const y = v => T + (H - T - B) * (1 - v / top);
-    const fy = v => metric === 'value' ? php(v) : v.toLocaleString();
+    const fy = v => metric === 'count' ? v.toLocaleString() : mf(v);
     const lbl = m => { const d = new Date(m + '-01T00:00:00Z'); return d.toLocaleDateString('en-PH', { month: 'short', timeZone: 'UTC' }) + (m.endsWith('-01') || m === months[0] ? ` '${m.slice(2, 4)}` : ''); };
     let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;max-width:100%" role="img" aria-label="Seizures per month">`;
     for (let i = 0; i <= 4; i++) { const v = nice * i; s += `<line class="gridline" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><g class="axis"><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fy(v)}</text></g>`; }
@@ -261,7 +298,7 @@
     el.innerHTML = s;
     const tip = tooltip();
     el.querySelectorAll('.hit').forEach(h => {
-      h.addEventListener('mousemove', ev => { const m = h.dataset.m, a = agg[m]; tip.show(ev, `<div class="tt-h">${new Date(m + '-01T00:00:00Z').toLocaleDateString('en-PH', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</div><div class="tt-r"><span>Seizure records</span><b>${a.n}</b></div><div class="tt-r"><span>Reported value</span><b>${php(a.v)}</b></div>`); });
+      h.addEventListener('mousemove', ev => { const m = h.dataset.m, a = agg[m]; tip.show(ev, `<div class="tt-h">${new Date(m + '-01T00:00:00Z').toLocaleDateString('en-PH', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</div><div class="tt-r"><span>Seizure records</span><b>${a.n}</b></div><div class="tt-r"><span>Reported value</span><b>${mf(a.v)}</b></div>`); });
       h.addEventListener('mouseleave', () => tip.hide());
     });
   }
@@ -272,5 +309,5 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
   }
 
-  window.PORTAL = { esc, num, php, pct, fmtDate, fmtDateTime, qty, route, tooltip, tok, loadData, fillUpdateInfo, phMap, worldMap, bars, monthly, downloadCSV, onTheme: fn => listeners.push(fn), isDark };
+  window.PORTAL = { esc, num, php, usd, local, loadWorldIndex, loadWorldMonths, pct, fmtDate, fmtDateTime, qty, route, tooltip, tok, loadData, fillUpdateInfo, phMap, worldMap, bars, monthly, downloadCSV, onTheme: fn => listeners.push(fn), isDark };
 })();

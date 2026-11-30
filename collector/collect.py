@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Collect Philippine-linked seizure reports from whitelisted reputable sources.
+"""Collect seizure reports from reputable sources, in three scopes:
+
+  * Philippines           - seizures made in the Philippines (all agencies, all commodities)
+  * From the Philippines  - seizures made abroad of shipments originating from the Philippines
+  * World                 - seizures made anywhere else in the world
 
 Runs twice a day from GitHub Actions (00:00 and 12:00 Asia/Manila).
 Standard library only: no pip install needed.
@@ -9,8 +13,15 @@ Usage:
   python collector/collect.py --fixtures DIR       # offline test run: reads *.xml from DIR
   python collector/collect.py --rebuild            # rebuild outputs from the stored records only
 
-Optional: set ANTHROPIC_API_KEY to let Claude refine the extracted fields
-(category, agency, value, quantity, route). Without it, rule-based extraction is used.
+Outputs (data/):
+  seizures.json / seizures.csv        Philippines + From the Philippines (full records)
+  world/YYYY-MM.json / .csv           World scope, one compact file per month
+  world_index.json                    list of world months with counts
+  sources.json / sources.csv          source register with accessibility status
+Records older than "retention_years" (default 3) are deleted automatically on every run.
+  meta.json                           run information and totals
+
+Optional: set ANTHROPIC_API_KEY to let Claude refine the extracted fields.
 """
 import argparse
 import csv
@@ -37,17 +48,36 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "collector" / "config" / "sources.json"
 SEED = ROOT / "collector" / "seed_records.json"
 DATA = ROOT / "data"
+WORLD = DATA / "world"
 PHT = ZoneInfo("Asia/Manila")
-UA = "Mozilla/5.0 (compatible; BOC-OSINT-Portal/1.0; +https://github.com/)"
-GNEWS = "https://news.google.com/rss/search?q={q}&hl=en-PH&gl=PH&ceid=PH:en"
-LOOKBACK = "when:3d"
+UA = "Mozilla/5.0 (compatible; RMO-OSINT-Portal/2.1)"
+GNEWS = "https://news.google.com/rss/search?q={q}&hl={hl}&gl={gl}&ceid={ceid}"
+PH_EDITION = ["en-PH", "PH", "PH:en"]
 TIER = {"Philippine government agency": 0, "Foreign government & international body": 1,
         "International news agency": 2, "Philippine national media": 3,
         "Specialist trade & maritime media": 4, "International media": 4}
-CSV_FIELDS = ["id", "date", "year", "month", "category", "detail", "quantity", "unit", "qty_kg", "value_php",
-              "agency", "agencies", "boc_involved", "district", "location", "island_group", "lat", "lon",
-              "origin", "destination", "conveyance", "link_type", "headline", "source_name", "source_domain",
-              "source_type", "url", "also_reported_by", "method", "first_seen"]
+SCOPES = ("Philippines", "From the Philippines", "World")
+
+# Official government domains anywhere in the world are accepted automatically.
+GOV_RE = re.compile(r"(^|\.)(gov|go|gob|gouv|govt|gv|government|mil)\.[a-z]{2}$|\.(gov|mil|int)$|\.europa\.eu$|\.gc\.ca$|\.admin\.ch$|(^|\.)gov\.uk$")
+TLD_COUNTRY = {"ph": "Philippines", "uk": "United Kingdom", "au": "Australia", "nz": "New Zealand", "ca": "Canada",
+               "in": "India", "my": "Malaysia", "sg": "Singapore", "hk": "Hong Kong", "id": "Indonesia", "th": "Thailand",
+               "vn": "Vietnam", "jp": "Japan", "kr": "South Korea", "tw": "Taiwan", "cn": "China", "za": "South Africa",
+               "ng": "Nigeria", "ke": "Kenya", "gh": "Ghana", "ae": "United Arab Emirates", "sa": "Saudi Arabia",
+               "pk": "Pakistan", "lk": "Sri Lanka", "bd": "Bangladesh", "br": "Brazil", "ar": "Argentina", "co": "Colombia",
+               "ec": "Ecuador", "mx": "Mexico", "pe": "Peru", "cl": "Chile", "es": "Spain", "fr": "France", "it": "Italy",
+               "de": "Germany", "nl": "Netherlands", "be": "Belgium", "ie": "Ireland", "pt": "Portugal", "gr": "Greece",
+               "tr": "Turkey", "il": "Israel", "eg": "Egypt", "ma": "Morocco", "ch": "Switzerland", "eu": "International"}
+
+FULL_FIELDS = ["id", "scope", "date", "year", "month", "seizure_country", "category", "detail", "quantity", "unit",
+               "qty_kg", "value_local", "currency", "value_usd", "value_php", "agency", "agencies", "boc_involved",
+               "district", "location", "island_group", "lat", "lon", "origin", "destination", "ph_bound", "conveyance",
+               "link_type", "headline", "source_name", "source_domain", "source_type", "url", "also_reported_by",
+               "method", "first_seen"]
+# Compact columns for the (much larger) world files.
+WORLD_COLS = ["id", "date", "seizure_country", "category", "detail", "quantity", "unit", "qty_kg", "value_local",
+              "currency", "value_usd", "agencies", "origin", "destination", "ph_bound", "conveyance", "headline",
+              "source_name", "source_domain", "source_type", "url", "also"]
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -67,17 +97,18 @@ def load_json(path, default):
 
 
 def save_json(path, obj, compact=False):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(obj, ensure_ascii=False, indent=None if compact else 1,
                                      separators=(",", ":") if compact else None), encoding="utf-8")
 
 
 def host_of(url):
-    h = urllib.parse.urlparse(url or "").hostname or ""
+    h = (urllib.parse.urlparse(url or "").hostname or "").lower()
     return h[4:] if h.startswith("www.") else h
 
 
-def match_source(domain, sources):
-    """Return the whitelisted source whose domain equals or is a parent of `domain`."""
+def match_source(domain, sources, auto):
+    """Whitelisted source for this domain, or an automatic entry for an official government domain."""
     domain = (domain or "").lower()
     best = None
     for s in sources:
@@ -85,7 +116,17 @@ def match_source(domain, sources):
         if domain == d or domain.endswith("." + d):
             if best is None or len(d) > len(best["domain"]):
                 best = s
-    return best
+    if best:
+        return best
+    if domain and GOV_RE.search(domain):
+        if domain not in auto:
+            tld = domain.rsplit(".", 1)[-1]
+            country = TLD_COUNTRY.get(tld, "United States" if tld in ("gov", "mil") else "International")
+            auto[domain] = {"id": "AUTO-" + domain, "name": domain, "country": country, "domain": domain,
+                            "type": "Philippine government agency" if country == "Philippines" else "Foreign government & international body",
+                            "feeds": [], "ph_context": country == "Philippines", "auto": True}
+        return auto[domain]
+    return None
 
 
 def clean(text):
@@ -99,18 +140,20 @@ def fetch(url, timeout=25):
         return r.status, r.read()
 
 
+def gnews(query, edition):
+    hl, gl, ceid = edition
+    return GNEWS.format(q=urllib.parse.quote(query), hl=hl, gl=gl, ceid=urllib.parse.quote(ceid))
+
+
 # ----------------------------------------------------------------------------- feed parsing
 def parse_feed(raw):
-    """Parse RSS 2.0 or Atom. Returns list of dicts: title, link, summary, published, source_url, source_name."""
     items = []
     root = ET.fromstring(raw)
     for it in root.iter("item"):
         src = it.find("source")
         items.append({
-            "title": clean(it.findtext("title")),
-            "link": (it.findtext("link") or "").strip(),
-            "summary": clean(it.findtext("description")),
-            "published": it.findtext("pubDate") or "",
+            "title": clean(it.findtext("title")), "link": (it.findtext("link") or "").strip(),
+            "summary": clean(it.findtext("description")), "published": it.findtext("pubDate") or "",
             "source_url": src.get("url") if src is not None else "",
             "source_name": clean(src.text) if src is not None else "",
         })
@@ -118,8 +161,7 @@ def parse_feed(raw):
     for e in root.iter(ns + "entry"):
         link = e.find(ns + "link")
         items.append({
-            "title": clean(e.findtext(ns + "title")),
-            "link": link.get("href") if link is not None else "",
+            "title": clean(e.findtext(ns + "title")), "link": link.get("href") if link is not None else "",
             "summary": clean(e.findtext(ns + "summary") or e.findtext(ns + "content")),
             "published": e.findtext(ns + "updated") or e.findtext(ns + "published") or "",
             "source_url": "", "source_name": "",
@@ -149,17 +191,18 @@ def strip_publisher(title, publisher):
 
 
 # ----------------------------------------------------------------------------- optional LLM refinement
-def llm_refine(title, summary, rec):
+def llm_refine(title, summary, rec, rates):
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         return rec
     prompt = (
         "Extract seizure facts from this news item. Reply with JSON only, keys: "
-        "is_single_seizure (bool; false for annual totals, destruction events or policy news), "
+        "is_single_seizure (bool; false for annual totals, destruction events, court cases about old seizures, or non-contraband news), "
+        "seizure_country (country where the seizure was made), "
         "category (one of: " + "; ".join(n for n, _ in X.CATEGORIES) + "; Other / unspecified), "
-        "detail (short commodity description), agencies (list of short names, e.g. BOC, PDEA, PNP, PCG, NBI), "
-        "value_php (number or null), quantity (number or null), unit (string), "
-        "origin (country or empty), destination (country or empty).\n\n"
+        "detail (short commodity description), agencies (list of short agency names), "
+        "value (number or null), currency (ISO code or empty), quantity (number or null), unit (string), "
+        "origin (country the goods came from, or empty), destination (country or empty).\n\n"
         f"Headline: {title}\nSummary: {summary}")
     body = json.dumps({"model": os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5"), "max_tokens": 400,
                        "messages": [{"role": "user", "content": prompt}]}).encode()
@@ -173,17 +216,33 @@ def llm_refine(title, summary, rec):
         log("  LLM refine skipped:", e)
         return rec
     if j.get("is_single_seizure") is False:
-        rec["_reject"] = "LLM: not a single seizure"
+        rec["_reject"] = True
         return rec
-    for k in ("category", "detail", "value_php", "quantity", "unit", "origin", "destination"):
+    for k in ("seizure_country", "category", "detail", "quantity", "unit", "origin", "destination"):
         if j.get(k) not in (None, "", []):
             rec[k] = j[k]
+    if j.get("value") and j.get("currency") in rates:
+        rec["value_local"], rec["currency"] = j["value"], j["currency"]
+        rec["value_usd"] = round(j["value"] * rates[j["currency"]], 2)
+        rec["value_php"] = j["value"] if j["currency"] == "PHP" else round(rec["value_usd"] / rates["PHP"], 2)
     if j.get("agencies"):
         rec["agencies"] = j["agencies"]
         rec["agency"] = j["agencies"][0] if len(j["agencies"]) == 1 else "Joint: " + ", ".join(j["agencies"][:3])
-        rec["boc_involved"] = "BOC" in j["agencies"]
+        rec["boc_involved"] = any(a in ("BOC", "Bureau of Customs") for a in j["agencies"])
+    set_scope(rec)
     rec["method"] = "auto (rules + Claude)"
     return rec
+
+
+def set_scope(rec):
+    if rec.get("seizure_country") == "Philippines":
+        rec["scope"] = "Philippines"
+    elif rec.get("origin") == "Philippines":
+        rec["scope"] = "From the Philippines"
+        rec["link_type"] = "Seized abroad, originating from the Philippines"
+    else:
+        rec["scope"] = "World"
+    rec["ph_bound"] = rec.get("destination") == "Philippines"
 
 
 # ----------------------------------------------------------------------------- de-duplication
@@ -200,176 +259,279 @@ def same_event(a, b):
         da, db = datetime.fromisoformat(a["date"]), datetime.fromisoformat(b["date"])
     except ValueError:
         return False
-    if abs((da - db).days) > 4:
+    if abs((da - db).days) > 4 or a["category"] != b["category"]:
         return False
-    if a["category"] != b["category"]:
+    if a.get("seizure_country") and b.get("seizure_country") and a["seizure_country"] != b["seizure_country"]:
         return False
-    va, vb = a.get("value_php"), b.get("value_php")
+    va, vb = a.get("value_usd"), b.get("value_usd")
     if va and vb and abs(va - vb) / max(va, vb) < 0.03:
         return True
     ta, tb = tokens(a["headline"]), tokens(b["headline"])
-    if ta and tb and len(ta & tb) / len(ta | tb) >= 0.5:
-        return True
-    return False
+    return bool(ta and tb and len(ta & tb) / len(ta | tb) >= 0.5)
 
 
 def merge(primary, other):
     """Keep the higher-tier source as primary; list the rest under also_reported_by."""
     if TIER.get(other["source_type"], 9) < TIER.get(primary["source_type"], 9):
-        primary, other = other, primary
+        primary, other = dict(other), primary
         primary["also_reported_by"] = other.get("also_reported_by", []) + primary.get("also_reported_by", [])
         primary["id"] = other["id"]
-        primary["first_seen"] = min(primary["first_seen"], other["first_seen"])
+        primary["first_seen"] = min(primary.get("first_seen", ""), other.get("first_seen", "")) or primary.get("first_seen", "")
+        if other.get("method", "").startswith("manual"):
+            primary["method"] = other["method"]
     seen = {primary["source_domain"]} | {x["domain"] for x in primary.get("also_reported_by", [])}
     for x in [{"name": other["source_name"], "domain": other["source_domain"], "url": other["url"]}] + other.get("also_reported_by", []):
         if x["domain"] not in seen:
             primary.setdefault("also_reported_by", []).append(x)
             seen.add(x["domain"])
-    for k in ("value_php", "quantity", "unit", "qty_kg", "origin", "destination", "location", "district", "lat", "lon", "island_group", "conveyance"):
+    for k in ("value_local", "currency", "value_usd", "value_php", "quantity", "unit", "qty_kg", "origin", "destination",
+              "location", "district", "lat", "lon", "island_group", "conveyance"):
         if primary.get(k) in (None, "") and other.get(k) not in (None, ""):
             primary[k] = other[k]
+    set_scope(primary)
     return primary
 
 
 def make_id(rec):
     h = hashlib.sha1((rec["url"] or rec["headline"]).encode()).hexdigest()[:6].upper()
     code = {"BOC": "BOC", "PDEA": "PDEA", "PNP": "PNP", "PCG": "PCG", "Navy / AFP": "AFP", "NBI": "NBI"}
+    prefix = {"Philippines": "PH", "From the Philippines": "XPH", "World": "W"}.get(rec.get("scope"), "W")
     first = rec["agencies"][0] if rec.get("agencies") else ""
-    return f"PH-{code.get(first, 'OTH')}-{rec['date'].replace('-', '')}-{h}"
+    return f"{prefix}-{code.get(first, 'OTH')}-{rec['date'].replace('-', '')}-{h}"
 
 
-# ----------------------------------------------------------------------------- main collection
+# ----------------------------------------------------------------------------- storage
+def migrate(rec, rates):
+    """Bring records written by version 1 up to the current schema."""
+    rec.setdefault("seizure_country", "Philippines" if not str(rec.get("link_type", "")).startswith("Foreign") else "")
+    if "value_usd" not in rec:
+        v = rec.get("value_php")
+        rec["value_local"], rec["currency"] = (v, "PHP") if v else (None, "")
+        rec["value_usd"] = round(v * rates["PHP"], 2) if v else None
+    if "scope" not in rec:
+        set_scope(rec)
+        if rec["scope"] == "Philippines" and not rec.get("link_type"):
+            rec["link_type"] = "Domestic (within the Philippines)"
+    rec.setdefault("ph_bound", rec.get("destination") == "Philippines")
+    rec.setdefault("also_reported_by", [])
+    return rec
+
+
+def world_to_row(r):
+    return [r.get("id"), r.get("date"), r.get("seizure_country"), r.get("category"), r.get("detail"), r.get("quantity"),
+            r.get("unit"), r.get("qty_kg"), r.get("value_local"), r.get("currency"), r.get("value_usd"),
+            r.get("agencies") or [], r.get("origin"), r.get("destination"), bool(r.get("ph_bound")), r.get("conveyance"),
+            r.get("headline"), r.get("source_name"), r.get("source_domain"), r.get("source_type"), r.get("url"),
+            [[x["domain"], x["url"]] for x in r.get("also_reported_by", [])]]
+
+
+def row_to_world(row, cols):
+    r = dict(zip(cols, row))
+    r["also_reported_by"] = [{"domain": d, "url": u, "name": d} for d, u in r.pop("also", [])]
+    r["scope"] = "World"
+    r["year"], r["month"] = int(r["date"][:4]), r["date"][:7]
+    r.setdefault("method", "auto (rules)")
+    r.setdefault("first_seen", r["date"])
+    return r
+
+
+def load_store(rates):
+    store = load_json(DATA / "seizures.json", {"rows": []})["rows"]
+    if not store and SEED.exists():
+        store = load_json(SEED, [])
+        log(f"Seeded {len(store)} manually verified records")
+    for f in sorted(WORLD.glob("*.json")):
+        j = load_json(f, {"cols": WORLD_COLS, "rows": []})
+        store += [row_to_world(r, j["cols"]) for r in j["rows"]]
+    return [migrate(r, rates) for r in store]
+
+
+# ----------------------------------------------------------------------------- collection
 def collect(cfg, fixtures=None):
     sources = cfg["sources"]
+    auto = {}
     status = {s["id"]: {"feed_status": [], "articles": 0} for s in sources}
     candidates = []
-
-    jobs = []  # (label, url, source_or_None)
+    jobs = []  # (kind, url, source_or_None)
     for s in sources:
         for f in s.get("feeds", []):
             jobs.append(("feed", f, s))
-        q = f'site:{s["domain"]} (seized OR seizes OR intercepted OR smuggled OR confiscated) {LOOKBACK}'
-        jobs.append(("gnews-site", GNEWS.format(q=urllib.parse.quote(q)), s))
-    for tq in cfg.get("topic_queries", []):
-        jobs.append(("gnews-topic", GNEWS.format(q=urllib.parse.quote(f"{tq} {LOOKBACK}")), None))
-
+        if s.get("ph_context"):
+            q = f'site:{s["domain"]} (seized OR seizes OR intercepted OR smuggled OR confiscated) when:3d'
+            jobs.append(("gnews-site", gnews(q, PH_EDITION), s))
+    for q in cfg.get("topic_queries", []):
+        jobs.append(("gnews-topic", gnews(f"{q} when:3d", PH_EDITION), None))
+    for ed in cfg.get("gnews_editions", [PH_EDITION]):
+        for q in cfg.get("ph_origin_queries", []):
+            jobs.append(("gnews-origin", gnews(f"{q} when:3d", ed), None))
+        for q in cfg.get("world_queries", []):
+            jobs.append(("gnews-world", gnews(f"{q} when:1d", ed), None))
     if fixtures:
-        files = sorted(Path(fixtures).glob("*.xml"))
-        jobs = [("fixture", str(p), None) for p in files]
+        jobs = [("fixture", str(p), None) for p in sorted(Path(fixtures).glob("*.xml"))]
 
-    for kind, url, src in jobs:
+    seen_links = set()
+    for i, (kind, url, src) in enumerate(jobs):
         try:
             if kind == "fixture":
-                code, raw = 200, Path(url).read_bytes()
+                raw = Path(url).read_bytes()
             else:
-                code, raw = fetch(url)
-                time.sleep(1.0)   # be polite
+                _, raw = fetch(url)
+                time.sleep(0.8)   # be polite
             items = parse_feed(raw)
             st = "Live (RSS)" if kind == "feed" else "Live"
         except urllib.error.HTTPError as e:
             items, st = [], ("Blocked" if e.code in (401, 403, 429) else "Error") + f" ({e.code})"
-        except Exception as e:  # timeouts, DNS, bad XML
-            items, st = [], "Unreachable" if "timed out" not in str(e) else "Timeout"
+            if e.code == 429:
+                log("  rate limited; pausing 30 s"); time.sleep(30)
+        except Exception as e:
+            items, st = [], "Timeout" if "timed out" in str(e) else "Unreachable"
             log(f"  ! {kind} {url[:90]}: {e}")
         if src and kind == "feed":
             status[src["id"]]["feed_status"].append(st)
         if src and kind == "gnews-site":
             status[src["id"]]["feed_status"].append("Indexed" if items else ("No recent items" if st == "Live" else st))
         for it in items:
-            if kind == "feed":
-                s = src
-            else:
-                s = match_source(host_of(it["source_url"]) or host_of(it["link"]), sources)
+            if it["link"] in seen_links:
+                continue
+            seen_links.add(it["link"])
+            s = src if kind == "feed" else match_source(host_of(it["source_url"]) or host_of(it["link"]), sources, auto)
             if not s:
-                continue  # not a whitelisted reputable source
-            status[s["id"]]["articles"] += 1
+                continue  # not a reputable source
+            st_ = status.setdefault(s["id"], {"feed_status": ["Live"], "articles": 0})
+            st_["articles"] += 1
             title = strip_publisher(it["title"], it["source_name"])
             summary = it["summary"]
             if summary.startswith(title):
                 summary = summary[len(title):]
             summary = strip_publisher(summary, it["source_name"]) if it["source_name"] else summary
             candidates.append((title, summary, it, s))
-    return candidates, status
+        if i and i % 50 == 0:
+            log(f"  {i}/{len(jobs)} queries, {len(candidates)} candidate items")
+    return candidates, status, auto
 
 
-def build_records(candidates):
+def build_records(candidates, rates):
     out = []
     t_now = now_pht()
     for title, summary, it, s in candidates:
-        ok, why = X.is_relevant(title, summary, s["ph_context"])
+        ok, _ = X.is_relevant(title, summary, s["ph_context"])
         if not ok:
             continue
         d = parse_date(it["published"]) or t_now
         if d < t_now - timedelta(days=10):
             continue
-        rec = X.extract(title, summary, ph_context=s["ph_context"])
+        rec = X.extract(title, summary, ph_context=s["ph_context"], source_country=s["country"], rates=rates)
         rec.update({
-            "date": d.date().isoformat(),
-            "headline": title,
-            "source_name": s["name"], "source_domain": s["domain"], "source_type": s["type"], "source_id": s["id"],
-            "url": it["link"], "also_reported_by": [], "method": "auto (rules)",
-            "first_seen": t_now.isoformat(timespec="minutes"),
+            "date": d.date().isoformat(), "headline": title,
+            "source_name": s["name"] if not s.get("auto") else (it.get("source_name") or s["name"]),
+            "source_domain": s["domain"], "source_type": s["type"], "url": it["link"],
+            "also_reported_by": [], "method": "auto (rules)", "first_seen": t_now.isoformat(timespec="minutes"),
         })
-        rec = llm_refine(title, summary, rec)
+        rec = llm_refine(title, summary, rec, rates)
         if rec.pop("_reject", None):
             continue
-        rec["year"] = int(rec["date"][:4])
-        rec["month"] = rec["date"][:7]
+        rec["year"], rec["month"] = int(rec["date"][:4]), rec["date"][:7]
         rec["id"] = make_id(rec)
         out.append(rec)
     return out
 
 
 def merge_into(store, new):
-    added = 0
-    by_url = {r["url"]: r for r in store}
+    added = {k: 0 for k in SCOPES}
+    by_url = {r["url"] for r in store}
+    by_date = {}
+    for r in store:
+        by_date.setdefault(r["date"], []).append(r)
     for rec in new:
         if rec["url"] in by_url:
             continue
-        hit = next((r for r in store if same_event(r, rec)), None)
+        d0 = datetime.fromisoformat(rec["date"])
+        near = [r for k in range(-4, 5) for r in by_date.get((d0 + timedelta(days=k)).date().isoformat(), [])]
+        hit = next((r for r in near if same_event(r, rec)), None)
         if hit:
+            merged = merge(hit, rec)
             idx = store.index(hit)
-            store[idx] = merge(hit, rec)
+            store[idx] = merged
+            lst = by_date[hit["date"]]
+            lst[lst.index(hit)] = merged
         else:
             store.append(rec)
-            added += 1
-        by_url[rec["url"]] = rec
+            by_date.setdefault(rec["date"], []).append(rec)
+            added[rec["scope"]] += 1
+        by_url.add(rec["url"])
     store.sort(key=lambda r: (r["date"], r["id"]), reverse=True)
     return added
 
 
+# ----------------------------------------------------------------------------- retention
+def retention_cutoff(years):
+    """First date that is kept: same calendar day `years` years ago (Philippine Time)."""
+    today = now_pht().date()
+    try:
+        return today.replace(year=today.year - years)
+    except ValueError:  # 29 February
+        return today.replace(year=today.year - years, day=28)
+
+
+def apply_retention(store, years):
+    cutoff = retention_cutoff(years).isoformat()
+    kept = [r for r in store if r.get("date", "") >= cutoff]
+    return kept, len(store) - len(kept), cutoff
+
+
 # ----------------------------------------------------------------------------- outputs
-def write_outputs(store, cfg, status, run_info):
-    DATA.mkdir(exist_ok=True)
-    save_json(DATA / "seizures.json", {"generated": run_info["finished"], "rows": store}, compact=True)
-    with open(DATA / "seizures.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=CSV_FIELDS, extrasaction="ignore")
+def write_csv(path, rows, fields):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
-        for r in store:
+        for r in rows:
             row = dict(r)
-            row["agencies"] = "; ".join(r.get("agencies", []))
+            row["agencies"] = "; ".join(r.get("agencies") or [])
             row["also_reported_by"] = " | ".join(f'{x["domain"]} {x["url"]}' for x in r.get("also_reported_by", []))
             w.writerow(row)
+
+
+def write_outputs(store, cfg, status, auto, run_info):
+    DATA.mkdir(exist_ok=True)
+    ph = [r for r in store if r["scope"] in ("Philippines", "From the Philippines")]
+    world = [r for r in store if r["scope"] == "World"]
+    save_json(DATA / "seizures.json", {"generated": run_info["finished"], "rows": ph}, compact=True)
+    write_csv(DATA / "seizures.csv", ph, FULL_FIELDS)
+
+    months = {}
+    for r in world:
+        months.setdefault(r["month"], []).append(r)
+    for m, rows in months.items():
+        save_json(WORLD / f"{m}.json", {"cols": WORLD_COLS, "rows": [world_to_row(r) for r in rows]}, compact=True)
+        write_csv(WORLD / f"{m}.csv", rows, [f for f in FULL_FIELDS if f not in ("district", "location", "island_group", "lat", "lon", "boc_involved", "link_type", "scope", "value_php", "first_seen", "method")])
+    for f in list(WORLD.glob("*.json")) + list(WORLD.glob("*.csv")):
+        if f.stem not in months:      # month now outside the retention window (or emptied)
+            f.unlink()
+    idx = [{"month": m, "records": len(months[m]), "value_usd": round(sum(r.get("value_usd") or 0 for r in months[m]), 2)}
+           for m in sorted(months, reverse=True)]
+    save_json(WORLD.parent / "world_index.json", {"generated": run_info["finished"], "months": idx})
 
     prev = {s["id"]: s for s in load_json(DATA / "sources.json", {"rows": []})["rows"]}
     cases = {}
     for r in store:
-        cases[r.get("source_domain")] = cases.get(r.get("source_domain"), 0) + 1
-        for x in r.get("also_reported_by", []):
-            cases[x["domain"]] = cases.get(x["domain"], 0) + 1
+        for d in [r.get("source_domain")] + [x["domain"] for x in r.get("also_reported_by", [])]:
+            cases[d] = cases.get(d, 0) + 1
+    all_sources = cfg["sources"] + list(auto.values()) + [p for p in prev.values() if p.get("auto") and p["domain"] not in auto]
     rows = []
-    for s in cfg["sources"]:
+    for s in all_sources:
         st = status.get(s["id"]) if status else None
         p = prev.get(s["id"], {})
         if st and st["feed_status"]:
             fs = st["feed_status"]
             live = any(x.startswith("Live") or x in ("Indexed", "No recent items") for x in fs)
             access = "Live (RSS)" if "Live (RSS)" in fs else ("Live" if live else fs[0])
+        elif st and st["articles"]:
+            access = "Live"
         else:
-            access = p.get("status", "Not yet checked")
+            access = p.get("status") or ("Searched via news index" if not s.get("ph_context") else "Not yet checked")
         rows.append({
             "id": s["id"], "name": s["name"], "country": s["country"], "type": s["type"], "domain": s["domain"],
-            "feeds": s.get("feeds", []), "status": access,
+            "feeds": s.get("feeds", []), "status": access, "auto": bool(s.get("auto")),
             "articles_scanned": p.get("articles_scanned", 0) + (st["articles"] if st else 0),
             "records": cases.get(s["domain"], 0),
             "last_checked": run_info["finished"] if st else p.get("last_checked", ""),
@@ -379,18 +541,20 @@ def write_outputs(store, cfg, status, run_info):
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         for r in rows:
-            r = dict(r, feeds=" ".join(r["feeds"]))
-            w.writerow(r)
+            w.writerow(dict(r, feeds=" ".join(r["feeds"])))
 
     fin = datetime.fromisoformat(run_info["finished"])
     nxt = fin.replace(minute=0, second=0, microsecond=0)
     nxt = nxt.replace(hour=12) if fin.hour < 12 else (nxt + timedelta(days=1)).replace(hour=0)
+    count = {k: sum(1 for r in store if r["scope"] == k) for k in SCOPES}
     meta = {
         "last_updated": run_info["finished"], "next_scheduled": nxt.isoformat(timespec="minutes"),
         "schedule": "Daily at 00:00 and 12:00 Philippine Time (UTC+8)",
-        "records_total": len(store), "records_added_last_run": run_info["added"],
-        "candidates_last_run": run_info["candidates"], "sources_total": len(cfg["sources"]),
-        "mode": run_info["mode"],
+        "records_total": len(store), "records_by_scope": count,
+        "records_added_last_run": sum(run_info["added"].values()), "added_by_scope_last_run": run_info["added"],
+        "candidates_last_run": run_info["candidates"], "sources_total": len(rows), "mode": run_info["mode"],
+        "retention_years": run_info["retention_years"], "retention_from": run_info["retention_from"],
+        "records_deleted_last_run": run_info["deleted"],
     }
     save_json(DATA / "meta.json", meta)
     return meta
@@ -403,24 +567,22 @@ def main():
     args = ap.parse_args()
 
     cfg = load_json(CONFIG, None)
-    store = load_json(DATA / "seizures.json", {"rows": []})["rows"]
-    if not store and SEED.exists():
-        store = load_json(SEED, [])
-        log(f"Seeded {len(store)} manually verified records")
-        for r in store:
-            r.setdefault("first_seen", now_pht().isoformat(timespec="minutes"))
-
-    status, n_cand, added, mode = None, 0, 0, "rebuild"
+    rates = {k: v for k, v in cfg.get("usd_rates", {}).items() if not k.startswith("_")} or {"USD": 1, "PHP": 0.0172}
+    store = load_store(rates)
+    status, auto, n_cand, added, mode = None, {}, 0, {k: 0 for k in SCOPES}, "rebuild"
     if not args.rebuild:
         mode = "fixtures" if args.fixtures else "live"
-        cands, status = collect(cfg, args.fixtures)
+        cands, status, auto = collect(cfg, args.fixtures)
         n_cand = len(cands)
-        new = build_records(cands)
+        new = build_records(cands, rates)
         added = merge_into(store, new)
-        log(f"{n_cand} whitelisted items scanned, {len(new)} seizure reports, {added} new events")
-
-    meta = write_outputs(store, cfg, status, {
-        "finished": now_pht().isoformat(timespec="minutes"), "added": added, "candidates": n_cand, "mode": mode})
+        log(f"{n_cand} items from reputable sources, {len(new)} seizure reports, new events: {added}")
+    years = int(cfg.get("retention_years", 3))
+    store, deleted, cutoff = apply_retention(store, years)
+    log(f"Retention: keeping records from {cutoff} ({years} years); deleted {deleted} older record(s)")
+    meta = write_outputs(store, cfg, status, auto, {
+        "finished": now_pht().isoformat(timespec="minutes"), "added": added, "candidates": n_cand, "mode": mode,
+        "retention_years": years, "retention_from": cutoff, "deleted": deleted})
     log(json.dumps(meta, indent=1))
 
 

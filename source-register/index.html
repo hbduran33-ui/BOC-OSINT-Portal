@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Source Register — BOC OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=1" />
-  <script src="../assets/portal.js?v=1"></script>
+  <title>Source Register — RMO OSINT Seizure Portal</title>
+  <link rel="stylesheet" href="../assets/portal.css?v=4" />
+  <script src="../assets/portal.js?v=4"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span class="brand-mark">BOC OSINT</span><span>Philippine Seizure Intelligence Portal</span></a>
+      <a class="brand" href="../"><span class="brand-mark">RMO OSINT</span><span>Philippine Seizure Intelligence Portal</span></a>
       <nav class="nav">
         <a href="../">Overview</a>
-        <a href="../seizure-register/">Seizure Register</a>
+        <a href="../seizure-register/">Philippine Seizures</a>
+        <a href="../seizure-register/from-ph.html">Seizures from the Philippines</a>
+        <a href="../seizure-register/world.html">World Seizures</a>
         <a class="active" href="./">Source Register</a>
       </nav>
     </div>
@@ -24,8 +26,9 @@
       <div class="eyebrow"><span class="live-dot"></span>Source Register · Checked <span id="u-last">—</span></div>
       <h1>Reputable Source Register</h1>
       <p>The collector accepts reports only from the sources listed here: Philippine government agencies, Philippine national media,
-        international news agencies and media, and foreign government and international bodies. Every source is checked on each run
-        (00:00 and 12:00 PHT). Items from any other website are discarded.</p>
+        international news agencies and media, specialist investigative outlets, and foreign government and international bodies.
+        Official government websites anywhere in the world (such as .gov, .gov.xx, .go.xx, .gouv.fr) are also accepted automatically
+        and appear here once they publish a seizure. Items from any other website are discarded.</p>
       <div class="hero-actions">
         <a class="btn btn-hero" href="#register">Browse sources ↓</a>
         <a class="btn btn-ghost" href="../data/sources.csv" download>Download CSV</a>
@@ -68,7 +71,7 @@
     </section>
 
     <footer class="footer">
-      <span>BOC OSINT Seizure Portal · Source Register</span>
+      <span>RMO OSINT Seizure Portal · Source Register</span>
       <span>"Items scanned" counts all items from the source seen by the collector, relevant or not</span>
     </footer>
   </main>
@@ -94,7 +97,7 @@
       P.bars($('chart-status'), cnt('status'), { selected: s, onClick: k => { $('f-status').value = s === k ? '' : k; apply(); } });
       $('tbody').innerHTML = filtered.map(r => `<tr>
         <td class="mono sub">${P.esc(r.id)}</td>
-        <td><strong>${P.esc(r.name)}</strong><div class="sub">${P.esc(r.domain)}${r.feeds && r.feeds.length ? ' · RSS' : ''}</div></td>
+        <td><strong>${P.esc(r.name)}</strong><div class="sub">${P.esc(r.domain)}${r.feeds && r.feeds.length ? ' · RSS' : ''}${r.auto ? ' · <span class="pill">auto-accepted official site</span>' : ''}</div></td>
         <td>${P.esc(r.type)}</td><td>${P.esc(r.country)}</td><td>${badge(r.status)}</td>
         <td class="num">${(r.articles_scanned || 0).toLocaleString()}</td><td class="num">${(r.records || 0).toLocaleString()}</td>
         <td><a href="https://${P.esc(r.domain)}" target="_blank" rel="noopener">Visit ↗</a></td></tr>`).join('') || '<tr><td colspan="8" class="empty-note">No matching sources.</td></tr>';
@@ -102,7 +105,7 @@
     ['f-type', 'f-country', 'f-status'].forEach(id => $(id).addEventListener('change', apply));
     $('f-search').addEventListener('input', apply);
     $('btn-reset').addEventListener('click', () => { ['f-type', 'f-country', 'f-status', 'f-search'].forEach(id => $(id).value = ''); apply(); });
-    $('btn-export').addEventListener('click', () => P.downloadCSV('boc_osint_sources_filtered.csv', ['ID', 'Name', 'Domain', 'Type', 'Country', 'Status', 'Items_scanned', 'Records', 'Last_checked'], filtered.map(r => [r.id, r.name, r.domain, r.type, r.country, r.status, r.articles_scanned, r.records, r.last_checked])));
+    $('btn-export').addEventListener('click', () => P.downloadCSV('rmo_osint_sources_filtered.csv', ['ID', 'Name', 'Domain', 'Type', 'Country', 'Status', 'Items_scanned', 'Records', 'Last_checked'], filtered.map(r => [r.id, r.name, r.domain, r.type, r.country, r.status, r.articles_scanned, r.records, r.last_checked])));
     P.loadData('..').then(d => { D = d; P.fillUpdateInfo(d.meta); fill('f-type', d.sources.map(r => r.type)); fill('f-country', d.sources.map(r => r.country)); fill('f-status', d.sources.map(r => r.status)); apply(); });
     P.onTheme(() => D && apply());
   </script>

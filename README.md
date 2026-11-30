@@ -1,22 +1,23 @@
-# BOC OSINT Seizure Portal
+# RMO OSINT Seizure Portal
 
-An open-source register and dashboard of **seizures linked to the Philippines**. It updates itself **every day at 12:00 AM and 12:00 PM Philippine Time** and accepts reports **only from whitelisted reputable sources** worldwide.
+An open-source register and dashboard of seizures in three views: **in the Philippines**, **abroad of shipments originating from the Philippines**, and **worldwide**. It updates itself **every day at 12:00 AM and 12:00 PM Philippine Time** and accepts reports **only from whitelisted reputable sources** worldwide.
 
 Modelled on the RDIPP OSINT Portal (Sri Lanka Customs) and adapted for the Bureau of Customs. It covers **all commodities**, not only drugs.
 
 | Page | What it shows |
 |---|---|
 | `index.html`: Overview | KPIs, Philippine seizure-location map, BOC collection districts, monthly trend, commodity and agency breakdowns, world map of linked countries, latest seizures |
-| `seizure-register/` | Every record. Filters (commodity, agency, BOC district, origin country, route type, year, source type, keyword, map click), quick chips, a table linking to each source, CSV export |
+| `seizure-register/` | Philippine Seizures: seizures made in the Philippines. Filters (commodity, agency, BOC district, country, route type, year, source type, keyword, map click), a table linking to each source, CSV export |
+| `seizure-register/from-ph.html` | Seizures from the Philippines: seizures by other countries of goods originating from the Philippines, on a world map, with country ranking, commodities, a monthly trend, a table and CSV export |
+| `seizure-register/world.html` | World Seizures: every seizure worldwide on a world map, with top countries, commodities, agencies, a monthly trend, a filterable table and CSV export. Philippine-linked records are marked |
 | `source-register/` | The reputable-source whitelist, with live accessibility status recorded on every run |
 
 ## What counts as a record
 
-- **In scope:** single seizure events involving the Philippines:
-  - BOC operations at any port or district
-  - seizures by PDEA, PNP, PCG, the Navy/AFP, NBI, DA and others
-  - inbound shipments intercepted abroad that were bound for the Philippines
-  - seizures abroad that are explicitly linked to the Philippines
+Single seizure events, in one of three scopes:
+- **Philippines:** seizures made in the Philippines by BOC, PDEA, PNP, PCG, the Navy/AFP, NBI, DA and others.
+- **From the Philippines:** seizures made by other countries of goods that originated from the Philippines.
+- **World:** seizures made anywhere else. Those bound for the Philippines are flagged.
 - **Commodities:** illegal drugs, cigarettes and tobacco, vapes, agricultural and food products, fuel, counterfeit goods, firearms, wildlife, currency, vehicles, pharmaceuticals and chemicals, general or misdeclared merchandise.
 - **Excluded automatically:** annual or year-to-date totals, destruction and condemnation events, auctions and donations, items with no seizure, and anything not published by a whitelisted source.
 - **Duplicates:** the same event reported by several outlets is merged into one record. Official sources take priority as the primary link, and the other outlets are kept under *also reported by*.
@@ -27,11 +28,15 @@ Modelled on the RDIPP OSINT Portal (Sri Lanka Customs) and adapted for the Burea
 GitHub Actions (cron 16:00 & 04:00 UTC = 00:00 & 12:00 PHT)
   └─ collector/collect.py
        1. reads collector/config/sources.json (the whitelist + topic queries)
-       2. fetches direct RSS feeds, plus Google News RSS limited to the last 3 days
-       3. keeps only items whose publisher domain is on the whitelist
-       4. relevance filter → extraction (commodity, agency, value ₱, quantity, place → BOC district, origin, route)
+       2. fetches direct RSS feeds, plus Google News RSS (Philippine queries: last 3 days;
+          world queries across 9 English-language editions: last 24 hours)
+       3. keeps only items from whitelisted publishers or official government websites (.gov, .gov.xx, .go.xx, ...)
+       4. relevance filter → extraction (scope, country where seized, commodity, agency, value in any currency
+          → approx. US$ and ₱, quantity, place → BOC district, origin, destination)
        5. de-duplicates against stored records and merges coverage
-       6. writes data/seizures.json|csv, data/sources.json|csv, data/meta.json
+       6. writes data/seizures.json|csv (Philippines + From the Philippines),
+          data/world/YYYY-MM.json|csv (World, one file per month), data/world_index.json,
+          data/sources.json|csv, data/meta.json
   └─ commits data/ → deploys the site to GitHub Pages
 ```
 
@@ -55,12 +60,17 @@ Notes:
 ## Maintaining it
 
 - **Add or remove a source:** edit `collector/config/sources.json` (`domain`, `type`, `ph_context`, optional `feeds`).
-- **Tune what is collected:** edit `topic_queries` in the same file.
+- **Tune what is collected:** edit `topic_queries` (Philippines), `ph_origin_queries`, `world_queries` and `gnews_editions` in the same file.
+- **Exchange rates:** edit `usd_rates` in the same file. These are approximate rates used only to compare values.
 - **Fix the rules:** edit `collector/extract.py` (keywords, gazetteer → BOC district, units), then run `python -m unittest discover tests`.
 - **Correct a record by hand:** edit `data/seizures.json` and run `python collector/collect.py --rebuild` to regenerate the CSV and stats.
 - **Test offline:** `python collector/collect.py --fixtures tests/fixtures` (run it in a copy of the folder, because it writes to `data/`).
 
 `collector/seed_records.json` holds 44 records from January–November 2026 that were verified by hand from public reports. They are used only when `data/seizures.json` is empty.
+
+## Data retention (3 years)
+
+The portal keeps a **rolling 3-year window**. On every run, records whose seizure date is more than 3 years old are deleted from `data/seizures.json`, and world month files that fall outside the window are removed. The cut-off date appears on the site as "Data window". To change the window, edit `retention_years` in `collector/config/sources.json`. Deleted records stay in the repository's commit history.
 
 ## Data governance
 

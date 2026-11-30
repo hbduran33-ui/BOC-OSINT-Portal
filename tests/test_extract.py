@@ -39,7 +39,22 @@ class ExtractTests(unittest.TestCase):
     def test_relevance_filters(self):
         self.assertFalse(X.is_relevant("BOC destroys P300-M smuggled cigarettes", "", True)[0])
         self.assertFalse(X.is_relevant("Customs seized P80-B illicit goods so far this year", "", True)[0])
-        self.assertFalse(X.is_relevant("Hong Kong Customs seizes 10kg ketamine", "from Thailand", False)[0])
+        self.assertFalse(X.is_relevant("Hong Kong Customs seizes 10kg ketamine", "from Thailand", False, world=False)[0])
+        self.assertTrue(X.is_relevant("Hong Kong Customs seizes 10kg ketamine", "from Thailand", False)[0])
+        self.assertTrue(X.is_relevant("Japan Customs finds 20 kg shabu in parcel from Manila", "", False)[0])
+        self.assertFalse(X.is_relevant("Rebels seize power in capital", "", False)[0])
+
+    def test_scope_and_country(self):
+        R = {"USD": 1, "PHP": 0.0172, "AUD": 0.66, "EUR": 1.1, "INR": 0.0118}
+        e = X.extract("BOC seizes P12.5-M shabu at NAIA", "", True, "Philippines", R)
+        self.assertEqual((e["scope"], e["seizure_country"], e["currency"]), ("Philippines", "Philippines", "PHP"))
+        e = X.extract("Australian Border Force seizes 300kg meth shipped from the Philippines", "A$270 million", False, "Australia", R)
+        self.assertEqual((e["scope"], e["seizure_country"], e["origin"]), ("From the Philippines", "Australia", "Philippines"))
+        e = X.extract("Police seize €50 million of cocaine in Rotterdam port", "", False, "International", R)
+        self.assertEqual((e["scope"], e["seizure_country"], e["value_usd"]), ("World", "Netherlands", 55_000_000))
+        e = X.extract("Indian customs seize gold worth Rs 2.5 crore at Mumbai airport", "", False, "India", R)
+        self.assertEqual((e["seizure_country"], e["value_local"]), ("India", 25_000_000))
+        self.assertEqual(X.category("Police seize contraband cigarettes"), "Cigarettes & tobacco")
         self.assertTrue(X.is_relevant("Hong Kong Customs seizes cocaine bound for the Philippines", "", False)[0])
         self.assertTrue(X.is_relevant("PCG nabs P5.2-M smuggled cigarettes", "", True)[0])
 

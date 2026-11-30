@@ -1,92 +1,1553 @@
 {
-  "_comment": "Whitelist of reputable sources. Only items published by these domains are accepted. 'feeds' are direct RSS feeds (best effort; status is checked every run). Every source is also searched through Google News with a site: query. 'ph_context': true means items from this source are assumed to be about the Philippines; foreign sources must mention the Philippines explicitly.",
-  "sources": [
-    {"id": "PH-GOV-01", "name": "Bureau of Customs (BOC)", "country": "Philippines", "type": "Philippine government agency", "domain": "customs.gov.ph", "feeds": ["https://customs.gov.ph/feed/"], "ph_context": true},
-    {"id": "PH-GOV-02", "name": "Philippine Drug Enforcement Agency (PDEA)", "country": "Philippines", "type": "Philippine government agency", "domain": "pdea.gov.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-03", "name": "Philippine News Agency (PNA)", "country": "Philippines", "type": "Philippine government agency", "domain": "pna.gov.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-04", "name": "Presidential Communications Office (PCO)", "country": "Philippines", "type": "Philippine government agency", "domain": "pco.gov.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-05", "name": "Philippine Coast Guard (PCG)", "country": "Philippines", "type": "Philippine government agency", "domain": "coastguard.gov.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-06", "name": "Philippine National Police (PNP)", "country": "Philippines", "type": "Philippine government agency", "domain": "pnp.gov.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-07", "name": "Department of Agriculture (DA)", "country": "Philippines", "type": "Philippine government agency", "domain": "da.gov.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-08", "name": "Department of Finance (DOF)", "country": "Philippines", "type": "Philippine government agency", "domain": "dof.gov.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-09", "name": "National Bureau of Investigation (NBI)", "country": "Philippines", "type": "Philippine government agency", "domain": "nbi.gov.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-10", "name": "Philippine Navy", "country": "Philippines", "type": "Philippine government agency", "domain": "navy.mil.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-11", "name": "Philippine Ports Authority (PPA)", "country": "Philippines", "type": "Philippine government agency", "domain": "ppa.com.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-12", "name": "Bureau of Fisheries and Aquatic Resources (BFAR)", "country": "Philippines", "type": "Philippine government agency", "domain": "bfar.da.gov.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-GOV-13", "name": "Department of Environment and Natural Resources (DENR)", "country": "Philippines", "type": "Philippine government agency", "domain": "denr.gov.ph", "feeds": [], "ph_context": true},
-
-    {"id": "PH-MED-01", "name": "Philippine Daily Inquirer", "country": "Philippines", "type": "Philippine national media", "domain": "inquirer.net", "feeds": ["https://newsinfo.inquirer.net/feed"], "ph_context": true},
-    {"id": "PH-MED-02", "name": "The Philippine Star", "country": "Philippines", "type": "Philippine national media", "domain": "philstar.com", "feeds": ["https://www.philstar.com/rss/nation"], "ph_context": true},
-    {"id": "PH-MED-03", "name": "Manila Bulletin", "country": "Philippines", "type": "Philippine national media", "domain": "mb.com.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-MED-04", "name": "GMA News", "country": "Philippines", "type": "Philippine national media", "domain": "gmanetwork.com", "feeds": ["https://data.gmanetwork.com/gno/rss/news/nation/feed.xml"], "ph_context": true},
-    {"id": "PH-MED-05", "name": "ABS-CBN News", "country": "Philippines", "type": "Philippine national media", "domain": "abs-cbn.com", "feeds": [], "ph_context": true},
-    {"id": "PH-MED-06", "name": "Rappler", "country": "Philippines", "type": "Philippine national media", "domain": "rappler.com", "feeds": ["https://www.rappler.com/feed/"], "ph_context": true},
-    {"id": "PH-MED-07", "name": "The Manila Times", "country": "Philippines", "type": "Philippine national media", "domain": "manilatimes.net", "feeds": ["https://www.manilatimes.net/news/feed/"], "ph_context": true},
-    {"id": "PH-MED-08", "name": "Daily Tribune", "country": "Philippines", "type": "Philippine national media", "domain": "tribune.net.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-MED-09", "name": "SunStar", "country": "Philippines", "type": "Philippine national media", "domain": "sunstar.com.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-MED-10", "name": "BusinessWorld", "country": "Philippines", "type": "Philippine national media", "domain": "bworldonline.com", "feeds": ["https://www.bworldonline.com/feed/"], "ph_context": true},
-    {"id": "PH-MED-11", "name": "BusinessMirror", "country": "Philippines", "type": "Philippine national media", "domain": "businessmirror.com.ph", "feeds": ["https://businessmirror.com.ph/feed/"], "ph_context": true},
-    {"id": "PH-MED-12", "name": "News5 / TV5", "country": "Philippines", "type": "Philippine national media", "domain": "news.tv5.com.ph", "feeds": [], "ph_context": true},
-    {"id": "PH-MED-13", "name": "MindaNews", "country": "Philippines", "type": "Philippine national media", "domain": "mindanews.com", "feeds": ["https://www.mindanews.com/feed/"], "ph_context": true},
-    {"id": "PH-MED-14", "name": "PortCalls Asia", "country": "Philippines", "type": "Specialist trade & maritime media", "domain": "portcalls.com", "feeds": ["https://portcalls.com/feed/"], "ph_context": true},
-
-    {"id": "INT-WIRE-01", "name": "Reuters", "country": "International", "type": "International news agency", "domain": "reuters.com", "feeds": [], "ph_context": false},
-    {"id": "INT-WIRE-02", "name": "Associated Press", "country": "International", "type": "International news agency", "domain": "apnews.com", "feeds": [], "ph_context": false},
-    {"id": "INT-WIRE-03", "name": "AFP via France 24", "country": "International", "type": "International news agency", "domain": "france24.com", "feeds": [], "ph_context": false},
-    {"id": "INT-WIRE-04", "name": "Bernama", "country": "Malaysia", "type": "International news agency", "domain": "bernama.com", "feeds": [], "ph_context": false},
-    {"id": "INT-WIRE-05", "name": "Kyodo News", "country": "Japan", "type": "International news agency", "domain": "kyodonews.net", "feeds": [], "ph_context": false},
-    {"id": "INT-WIRE-06", "name": "Yonhap News Agency", "country": "South Korea", "type": "International news agency", "domain": "yna.co.kr", "feeds": [], "ph_context": false},
-    {"id": "INT-WIRE-07", "name": "Focus Taiwan (CNA)", "country": "Taiwan", "type": "International news agency", "domain": "focustaiwan.tw", "feeds": [], "ph_context": false},
-
-    {"id": "INT-MED-01", "name": "BBC News", "country": "United Kingdom", "type": "International media", "domain": "bbc.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-02", "name": "Al Jazeera", "country": "Qatar", "type": "International media", "domain": "aljazeera.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-03", "name": "South China Morning Post", "country": "Hong Kong", "type": "International media", "domain": "scmp.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-04", "name": "The Straits Times", "country": "Singapore", "type": "International media", "domain": "straitstimes.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-05", "name": "CNA (Channel NewsAsia)", "country": "Singapore", "type": "International media", "domain": "channelnewsasia.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-06", "name": "The Star (Malaysia)", "country": "Malaysia", "type": "International media", "domain": "thestar.com.my", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-07", "name": "New Straits Times", "country": "Malaysia", "type": "International media", "domain": "nst.com.my", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-08", "name": "Bangkok Post", "country": "Thailand", "type": "International media", "domain": "bangkokpost.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-09", "name": "VnExpress International", "country": "Vietnam", "type": "International media", "domain": "vnexpress.net", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-10", "name": "The Japan Times", "country": "Japan", "type": "International media", "domain": "japantimes.co.jp", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-11", "name": "The Korea Herald", "country": "South Korea", "type": "International media", "domain": "koreaherald.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-12", "name": "ABC News (Australia)", "country": "Australia", "type": "International media", "domain": "abc.net.au", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-13", "name": "The Guardian", "country": "United Kingdom", "type": "International media", "domain": "theguardian.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-14", "name": "The New York Times", "country": "United States", "type": "International media", "domain": "nytimes.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-15", "name": "Arab News", "country": "Saudi Arabia", "type": "International media", "domain": "arabnews.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-16", "name": "Arab News Pakistan", "country": "Pakistan", "type": "International media", "domain": "arabnews.pk", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-17", "name": "Gulf News", "country": "United Arab Emirates", "type": "International media", "domain": "gulfnews.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-18", "name": "Khaleej Times", "country": "United Arab Emirates", "type": "International media", "domain": "khaleejtimes.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-19", "name": "The Jakarta Post", "country": "Indonesia", "type": "International media", "domain": "thejakartapost.com", "feeds": [], "ph_context": false},
-    {"id": "INT-MED-20", "name": "Taipei Times", "country": "Taiwan", "type": "International media", "domain": "taipeitimes.com", "feeds": [], "ph_context": false},
-
-    {"id": "INT-GOV-01", "name": "UN Office on Drugs and Crime (UNODC)", "country": "International", "type": "Foreign government & international body", "domain": "unodc.org", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-02", "name": "World Customs Organization (WCO) news", "country": "International", "type": "Foreign government & international body", "domain": "wcoomd.org", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-03", "name": "INTERPOL", "country": "International", "type": "Foreign government & international body", "domain": "interpol.int", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-04", "name": "U.S. Customs and Border Protection", "country": "United States", "type": "Foreign government & international body", "domain": "cbp.gov", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-05", "name": "U.S. Department of Justice", "country": "United States", "type": "Foreign government & international body", "domain": "justice.gov", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-06", "name": "Australian Border Force", "country": "Australia", "type": "Foreign government & international body", "domain": "abf.gov.au", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-07", "name": "Australian Federal Police", "country": "Australia", "type": "Foreign government & international body", "domain": "afp.gov.au", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-08", "name": "Hong Kong SAR Government press releases (incl. Customs)", "country": "Hong Kong", "type": "Foreign government & international body", "domain": "info.gov.hk", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-09", "name": "Royal Malaysian Customs Department", "country": "Malaysia", "type": "Foreign government & international body", "domain": "customs.gov.my", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-10", "name": "Central Narcotics Bureau (Singapore)", "country": "Singapore", "type": "Foreign government & international body", "domain": "cnb.gov.sg", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-11", "name": "UK Government (Border Force)", "country": "United Kingdom", "type": "Foreign government & international body", "domain": "gov.uk", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-12", "name": "New Zealand Customs Service", "country": "New Zealand", "type": "Foreign government & international body", "domain": "customs.govt.nz", "feeds": [], "ph_context": false},
-    {"id": "INT-GOV-13", "name": "Europol", "country": "International", "type": "Foreign government & international body", "domain": "europol.europa.eu", "feeds": [], "ph_context": false}
+ "_comment": "Whitelist of reputable sources. Only items published by these domains are accepted. 'feeds' are direct RSS feeds (best effort; status is checked every run). Every source is also searched through Google News with a site: query. 'ph_context': true means items from this source are assumed to be about the Philippines; foreign sources must mention the Philippines explicitly. Any official government website (e.g. *.gov, *.gov.xx, *.go.xx, *.gob.xx, *.gouv.fr, *.gc.ca, *.europa.eu, *.int) is also accepted automatically as an official source.",
+ "sources": [
+  {
+   "id": "PH-GOV-01",
+   "name": "Bureau of Customs (BOC)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "customs.gov.ph",
+   "feeds": [
+    "https://customs.gov.ph/feed/"
+   ],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-02",
+   "name": "Philippine Drug Enforcement Agency (PDEA)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "pdea.gov.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-03",
+   "name": "Philippine News Agency (PNA)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "pna.gov.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-04",
+   "name": "Presidential Communications Office (PCO)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "pco.gov.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-05",
+   "name": "Philippine Coast Guard (PCG)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "coastguard.gov.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-06",
+   "name": "Philippine National Police (PNP)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "pnp.gov.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-07",
+   "name": "Department of Agriculture (DA)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "da.gov.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-08",
+   "name": "Department of Finance (DOF)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "dof.gov.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-09",
+   "name": "National Bureau of Investigation (NBI)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "nbi.gov.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-10",
+   "name": "Philippine Navy",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "navy.mil.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-11",
+   "name": "Philippine Ports Authority (PPA)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "ppa.com.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-12",
+   "name": "Bureau of Fisheries and Aquatic Resources (BFAR)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "bfar.da.gov.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-GOV-13",
+   "name": "Department of Environment and Natural Resources (DENR)",
+   "country": "Philippines",
+   "type": "Philippine government agency",
+   "domain": "denr.gov.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-01",
+   "name": "Philippine Daily Inquirer",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "inquirer.net",
+   "feeds": [
+    "https://newsinfo.inquirer.net/feed"
+   ],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-02",
+   "name": "The Philippine Star",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "philstar.com",
+   "feeds": [
+    "https://www.philstar.com/rss/nation"
+   ],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-03",
+   "name": "Manila Bulletin",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "mb.com.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-04",
+   "name": "GMA News",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "gmanetwork.com",
+   "feeds": [
+    "https://data.gmanetwork.com/gno/rss/news/nation/feed.xml"
+   ],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-05",
+   "name": "ABS-CBN News",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "abs-cbn.com",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-06",
+   "name": "Rappler",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "rappler.com",
+   "feeds": [
+    "https://www.rappler.com/feed/"
+   ],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-07",
+   "name": "The Manila Times",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "manilatimes.net",
+   "feeds": [
+    "https://www.manilatimes.net/news/feed/"
+   ],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-08",
+   "name": "Daily Tribune",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "tribune.net.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-09",
+   "name": "SunStar",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "sunstar.com.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-10",
+   "name": "BusinessWorld",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "bworldonline.com",
+   "feeds": [
+    "https://www.bworldonline.com/feed/"
+   ],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-11",
+   "name": "BusinessMirror",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "businessmirror.com.ph",
+   "feeds": [
+    "https://businessmirror.com.ph/feed/"
+   ],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-12",
+   "name": "News5 / TV5",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "news.tv5.com.ph",
+   "feeds": [],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-13",
+   "name": "MindaNews",
+   "country": "Philippines",
+   "type": "Philippine national media",
+   "domain": "mindanews.com",
+   "feeds": [
+    "https://www.mindanews.com/feed/"
+   ],
+   "ph_context": true
+  },
+  {
+   "id": "PH-MED-14",
+   "name": "PortCalls Asia",
+   "country": "Philippines",
+   "type": "Specialist trade & maritime media",
+   "domain": "portcalls.com",
+   "feeds": [
+    "https://portcalls.com/feed/"
+   ],
+   "ph_context": true
+  },
+  {
+   "id": "INT-WIRE-01",
+   "name": "Reuters",
+   "country": "International",
+   "type": "International news agency",
+   "domain": "reuters.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-WIRE-02",
+   "name": "Associated Press",
+   "country": "International",
+   "type": "International news agency",
+   "domain": "apnews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-WIRE-03",
+   "name": "AFP via France 24",
+   "country": "International",
+   "type": "International news agency",
+   "domain": "france24.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-WIRE-04",
+   "name": "Bernama",
+   "country": "Malaysia",
+   "type": "International news agency",
+   "domain": "bernama.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-WIRE-05",
+   "name": "Kyodo News",
+   "country": "Japan",
+   "type": "International news agency",
+   "domain": "kyodonews.net",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-WIRE-06",
+   "name": "Yonhap News Agency",
+   "country": "South Korea",
+   "type": "International news agency",
+   "domain": "yna.co.kr",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-WIRE-07",
+   "name": "Focus Taiwan (CNA)",
+   "country": "Taiwan",
+   "type": "International news agency",
+   "domain": "focustaiwan.tw",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-01",
+   "name": "BBC News",
+   "country": "United Kingdom",
+   "type": "International media",
+   "domain": "bbc.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-02",
+   "name": "Al Jazeera",
+   "country": "Qatar",
+   "type": "International media",
+   "domain": "aljazeera.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-03",
+   "name": "South China Morning Post",
+   "country": "Hong Kong",
+   "type": "International media",
+   "domain": "scmp.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-04",
+   "name": "The Straits Times",
+   "country": "Singapore",
+   "type": "International media",
+   "domain": "straitstimes.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-05",
+   "name": "CNA (Channel NewsAsia)",
+   "country": "Singapore",
+   "type": "International media",
+   "domain": "channelnewsasia.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-06",
+   "name": "The Star (Malaysia)",
+   "country": "Malaysia",
+   "type": "International media",
+   "domain": "thestar.com.my",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-07",
+   "name": "New Straits Times",
+   "country": "Malaysia",
+   "type": "International media",
+   "domain": "nst.com.my",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-08",
+   "name": "Bangkok Post",
+   "country": "Thailand",
+   "type": "International media",
+   "domain": "bangkokpost.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-09",
+   "name": "VnExpress International",
+   "country": "Vietnam",
+   "type": "International media",
+   "domain": "vnexpress.net",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-10",
+   "name": "The Japan Times",
+   "country": "Japan",
+   "type": "International media",
+   "domain": "japantimes.co.jp",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-11",
+   "name": "The Korea Herald",
+   "country": "South Korea",
+   "type": "International media",
+   "domain": "koreaherald.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-12",
+   "name": "ABC News (Australia)",
+   "country": "Australia",
+   "type": "International media",
+   "domain": "abc.net.au",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-13",
+   "name": "The Guardian",
+   "country": "United Kingdom",
+   "type": "International media",
+   "domain": "theguardian.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-14",
+   "name": "The New York Times",
+   "country": "United States",
+   "type": "International media",
+   "domain": "nytimes.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-15",
+   "name": "Arab News",
+   "country": "Saudi Arabia",
+   "type": "International media",
+   "domain": "arabnews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-16",
+   "name": "Arab News Pakistan",
+   "country": "Pakistan",
+   "type": "International media",
+   "domain": "arabnews.pk",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-17",
+   "name": "Gulf News",
+   "country": "United Arab Emirates",
+   "type": "International media",
+   "domain": "gulfnews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-18",
+   "name": "Khaleej Times",
+   "country": "United Arab Emirates",
+   "type": "International media",
+   "domain": "khaleejtimes.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-19",
+   "name": "The Jakarta Post",
+   "country": "Indonesia",
+   "type": "International media",
+   "domain": "thejakartapost.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-MED-20",
+   "name": "Taipei Times",
+   "country": "Taiwan",
+   "type": "International media",
+   "domain": "taipeitimes.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-01",
+   "name": "UN Office on Drugs and Crime (UNODC)",
+   "country": "International",
+   "type": "Foreign government & international body",
+   "domain": "unodc.org",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-02",
+   "name": "World Customs Organization (WCO) news",
+   "country": "International",
+   "type": "Foreign government & international body",
+   "domain": "wcoomd.org",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-03",
+   "name": "INTERPOL",
+   "country": "International",
+   "type": "Foreign government & international body",
+   "domain": "interpol.int",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-04",
+   "name": "U.S. Customs and Border Protection",
+   "country": "United States",
+   "type": "Foreign government & international body",
+   "domain": "cbp.gov",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-05",
+   "name": "U.S. Department of Justice",
+   "country": "United States",
+   "type": "Foreign government & international body",
+   "domain": "justice.gov",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-06",
+   "name": "Australian Border Force",
+   "country": "Australia",
+   "type": "Foreign government & international body",
+   "domain": "abf.gov.au",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-07",
+   "name": "Australian Federal Police",
+   "country": "Australia",
+   "type": "Foreign government & international body",
+   "domain": "afp.gov.au",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-08",
+   "name": "Hong Kong SAR Government press releases (incl. Customs)",
+   "country": "Hong Kong",
+   "type": "Foreign government & international body",
+   "domain": "info.gov.hk",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-09",
+   "name": "Royal Malaysian Customs Department",
+   "country": "Malaysia",
+   "type": "Foreign government & international body",
+   "domain": "customs.gov.my",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-10",
+   "name": "Central Narcotics Bureau (Singapore)",
+   "country": "Singapore",
+   "type": "Foreign government & international body",
+   "domain": "cnb.gov.sg",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-11",
+   "name": "UK Government (Border Force)",
+   "country": "United Kingdom",
+   "type": "Foreign government & international body",
+   "domain": "gov.uk",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-12",
+   "name": "New Zealand Customs Service",
+   "country": "New Zealand",
+   "type": "Foreign government & international body",
+   "domain": "customs.govt.nz",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "INT-GOV-13",
+   "name": "Europol",
+   "country": "International",
+   "type": "Foreign government & international body",
+   "domain": "europol.europa.eu",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-01",
+   "name": "Deutsche Welle",
+   "country": "Germany",
+   "type": "International media",
+   "domain": "dw.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-02",
+   "name": "Euronews",
+   "country": "International",
+   "type": "International media",
+   "domain": "euronews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-03",
+   "name": "The Independent",
+   "country": "United Kingdom",
+   "type": "International media",
+   "domain": "independent.co.uk",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-04",
+   "name": "The Telegraph",
+   "country": "United Kingdom",
+   "type": "International media",
+   "domain": "telegraph.co.uk",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-05",
+   "name": "Sky News",
+   "country": "United Kingdom",
+   "type": "International media",
+   "domain": "news.sky.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-06",
+   "name": "The Irish Times",
+   "country": "Ireland",
+   "type": "International media",
+   "domain": "irishtimes.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-07",
+   "name": "RTÉ",
+   "country": "Ireland",
+   "type": "International media",
+   "domain": "rte.ie",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-08",
+   "name": "NL Times",
+   "country": "Netherlands",
+   "type": "International media",
+   "domain": "nltimes.nl",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-09",
+   "name": "DutchNews",
+   "country": "Netherlands",
+   "type": "International media",
+   "domain": "dutchnews.nl",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-10",
+   "name": "The Brussels Times",
+   "country": "Belgium",
+   "type": "International media",
+   "domain": "brusselstimes.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-11",
+   "name": "ANSA",
+   "country": "Italy",
+   "type": "International news agency",
+   "domain": "ansa.it",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-12",
+   "name": "Kathimerini",
+   "country": "Greece",
+   "type": "International media",
+   "domain": "ekathimerini.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-13",
+   "name": "Kyiv Independent",
+   "country": "Ukraine",
+   "type": "International media",
+   "domain": "kyivindependent.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-14",
+   "name": "SWI swissinfo.ch",
+   "country": "Switzerland",
+   "type": "International media",
+   "domain": "swissinfo.ch",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-15",
+   "name": "RFE/RL",
+   "country": "International",
+   "type": "International media",
+   "domain": "rferl.org",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-16",
+   "name": "Politico Europe",
+   "country": "International",
+   "type": "International media",
+   "domain": "politico.eu",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-17",
+   "name": "The Local",
+   "country": "International",
+   "type": "International media",
+   "domain": "thelocal.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-18",
+   "name": "Anadolu Agency",
+   "country": "Turkey",
+   "type": "International news agency",
+   "domain": "aa.com.tr",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-EU-19",
+   "name": "Hürriyet Daily News",
+   "country": "Turkey",
+   "type": "International media",
+   "domain": "hurriyetdailynews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-01",
+   "name": "CNN",
+   "country": "United States",
+   "type": "International media",
+   "domain": "cnn.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-02",
+   "name": "The Washington Post",
+   "country": "United States",
+   "type": "International media",
+   "domain": "washingtonpost.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-03",
+   "name": "NBC News",
+   "country": "United States",
+   "type": "International media",
+   "domain": "nbcnews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-04",
+   "name": "CBS News",
+   "country": "United States",
+   "type": "International media",
+   "domain": "cbsnews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-05",
+   "name": "NPR",
+   "country": "United States",
+   "type": "International media",
+   "domain": "npr.org",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-06",
+   "name": "Los Angeles Times",
+   "country": "United States",
+   "type": "International media",
+   "domain": "latimes.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-07",
+   "name": "Bloomberg",
+   "country": "United States",
+   "type": "International media",
+   "domain": "bloomberg.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-08",
+   "name": "Financial Times",
+   "country": "United Kingdom",
+   "type": "International media",
+   "domain": "ft.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-09",
+   "name": "CBC News",
+   "country": "Canada",
+   "type": "International media",
+   "domain": "cbc.ca",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-10",
+   "name": "The Globe and Mail",
+   "country": "Canada",
+   "type": "International media",
+   "domain": "theglobeandmail.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-11",
+   "name": "MercoPress",
+   "country": "International",
+   "type": "International media",
+   "domain": "en.mercopress.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-12",
+   "name": "Buenos Aires Times",
+   "country": "Argentina",
+   "type": "International media",
+   "domain": "batimes.com.ar",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-13",
+   "name": "The Tico Times",
+   "country": "Costa Rica",
+   "type": "International media",
+   "domain": "ticotimes.net",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-14",
+   "name": "Fox News",
+   "country": "United States",
+   "type": "International media",
+   "domain": "foxnews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-15",
+   "name": "ABC News (US)",
+   "country": "United States",
+   "type": "International media",
+   "domain": "abcnews.go.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AM-16",
+   "name": "USA Today",
+   "country": "United States",
+   "type": "International media",
+   "domain": "usatoday.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-01",
+   "name": "Sydney Morning Herald",
+   "country": "Australia",
+   "type": "International media",
+   "domain": "smh.com.au",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-02",
+   "name": "The Age",
+   "country": "Australia",
+   "type": "International media",
+   "domain": "theage.com.au",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-03",
+   "name": "NZ Herald",
+   "country": "New Zealand",
+   "type": "International media",
+   "domain": "nzherald.co.nz",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-04",
+   "name": "RNZ",
+   "country": "New Zealand",
+   "type": "International media",
+   "domain": "rnz.co.nz",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-05",
+   "name": "Stuff",
+   "country": "New Zealand",
+   "type": "International media",
+   "domain": "stuff.co.nz",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-06",
+   "name": "The Times of India",
+   "country": "India",
+   "type": "International media",
+   "domain": "indiatimes.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-07",
+   "name": "Hindustan Times",
+   "country": "India",
+   "type": "International media",
+   "domain": "hindustantimes.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-08",
+   "name": "The Hindu",
+   "country": "India",
+   "type": "International media",
+   "domain": "thehindu.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-09",
+   "name": "The Indian Express",
+   "country": "India",
+   "type": "International media",
+   "domain": "indianexpress.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-10",
+   "name": "NDTV",
+   "country": "India",
+   "type": "International media",
+   "domain": "ndtv.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-11",
+   "name": "Dawn",
+   "country": "Pakistan",
+   "type": "International media",
+   "domain": "dawn.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-12",
+   "name": "The Daily Star",
+   "country": "Bangladesh",
+   "type": "International media",
+   "domain": "thedailystar.net",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-13",
+   "name": "Daily Mirror",
+   "country": "Sri Lanka",
+   "type": "International media",
+   "domain": "dailymirror.lk",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-14",
+   "name": "The Kathmandu Post",
+   "country": "Nepal",
+   "type": "International media",
+   "domain": "kathmandupost.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-15",
+   "name": "The Mainichi",
+   "country": "Japan",
+   "type": "International media",
+   "domain": "mainichi.jp",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-16",
+   "name": "Nikkei Asia",
+   "country": "Japan",
+   "type": "International media",
+   "domain": "asia.nikkei.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-17",
+   "name": "The Korea Times",
+   "country": "South Korea",
+   "type": "International media",
+   "domain": "koreatimes.co.kr",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-18",
+   "name": "Korea JoongAng Daily",
+   "country": "South Korea",
+   "type": "International media",
+   "domain": "koreajoongangdaily.joins.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-19",
+   "name": "The Standard (HK)",
+   "country": "Hong Kong",
+   "type": "International media",
+   "domain": "thestandard.com.hk",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-20",
+   "name": "RTHK",
+   "country": "Hong Kong",
+   "type": "International media",
+   "domain": "rthk.hk",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-21",
+   "name": "Taiwan News",
+   "country": "Taiwan",
+   "type": "International media",
+   "domain": "taiwannews.com.tw",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-22",
+   "name": "Viet Nam News",
+   "country": "Vietnam",
+   "type": "International media",
+   "domain": "vietnamnews.vn",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-23",
+   "name": "Tuoi Tre News",
+   "country": "Vietnam",
+   "type": "International media",
+   "domain": "tuoitrenews.vn",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-24",
+   "name": "The Nation Thailand",
+   "country": "Thailand",
+   "type": "International media",
+   "domain": "nationthailand.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-25",
+   "name": "Khmer Times",
+   "country": "Cambodia",
+   "type": "International media",
+   "domain": "khmertimeskh.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-26",
+   "name": "The Phnom Penh Post",
+   "country": "Cambodia",
+   "type": "International media",
+   "domain": "phnompenhpost.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-27",
+   "name": "The Irrawaddy",
+   "country": "Myanmar",
+   "type": "International media",
+   "domain": "irrawaddy.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-28",
+   "name": "ANTARA News",
+   "country": "Indonesia",
+   "type": "International news agency",
+   "domain": "antaranews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-29",
+   "name": "Tempo English",
+   "country": "Indonesia",
+   "type": "International media",
+   "domain": "tempo.co",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-30",
+   "name": "Malay Mail",
+   "country": "Malaysia",
+   "type": "International media",
+   "domain": "malaymail.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-31",
+   "name": "Free Malaysia Today",
+   "country": "Malaysia",
+   "type": "International media",
+   "domain": "freemalaysiatoday.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-32",
+   "name": "TODAY (Singapore)",
+   "country": "Singapore",
+   "type": "International media",
+   "domain": "todayonline.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-33",
+   "name": "Borneo Post",
+   "country": "Malaysia",
+   "type": "International media",
+   "domain": "theborneopost.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-34",
+   "name": "Daily Express (Sabah)",
+   "country": "Malaysia",
+   "type": "International media",
+   "domain": "dailyexpress.com.my",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AP-36",
+   "name": "Guam Pacific Daily News",
+   "country": "United States",
+   "type": "International media",
+   "domain": "guampdn.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-ME-01",
+   "name": "The National (UAE)",
+   "country": "United Arab Emirates",
+   "type": "International media",
+   "domain": "thenationalnews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-ME-02",
+   "name": "The Times of Israel",
+   "country": "Israel",
+   "type": "International media",
+   "domain": "timesofisrael.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-ME-03",
+   "name": "Gulf Times",
+   "country": "Qatar",
+   "type": "International media",
+   "domain": "gulf-times.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-ME-04",
+   "name": "Saudi Gazette",
+   "country": "Saudi Arabia",
+   "type": "International media",
+   "domain": "saudigazette.com.sa",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AF-01",
+   "name": "News24",
+   "country": "South Africa",
+   "type": "International media",
+   "domain": "news24.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AF-02",
+   "name": "TimesLIVE",
+   "country": "South Africa",
+   "type": "International media",
+   "domain": "timeslive.co.za",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AF-03",
+   "name": "Nation (Kenya)",
+   "country": "Kenya",
+   "type": "International media",
+   "domain": "nation.africa",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AF-04",
+   "name": "Premium Times",
+   "country": "Nigeria",
+   "type": "International media",
+   "domain": "premiumtimesng.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AF-05",
+   "name": "Punch",
+   "country": "Nigeria",
+   "type": "International media",
+   "domain": "punchng.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AF-06",
+   "name": "The Guardian Nigeria",
+   "country": "Nigeria",
+   "type": "International media",
+   "domain": "guardian.ng",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AF-07",
+   "name": "Graphic Online",
+   "country": "Ghana",
+   "type": "International media",
+   "domain": "graphic.com.gh",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AF-08",
+   "name": "The EastAfrican",
+   "country": "Kenya",
+   "type": "International media",
+   "domain": "theeastafrican.co.ke",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AF-09",
+   "name": "Africanews",
+   "country": "International",
+   "type": "International media",
+   "domain": "africanews.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-AF-10",
+   "name": "Sahara Reporters",
+   "country": "Nigeria",
+   "type": "International media",
+   "domain": "saharareporters.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-SP-01",
+   "name": "InSight Crime",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "insightcrime.org",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-SP-02",
+   "name": "OCCRP",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "occrp.org",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-SP-03",
+   "name": "The Maritime Executive",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "maritime-executive.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-SP-04",
+   "name": "TRAFFIC (wildlife trade monitoring)",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "traffic.org",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-SP-05",
+   "name": "Mongabay",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "mongabay.com",
+   "feeds": [],
+   "ph_context": false
+  },
+  {
+   "id": "W-SP-06",
+   "name": "Splash247",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "splash247.com",
+   "feeds": [],
+   "ph_context": false
+  }
+ ],
+ "topic_queries": [
+  "\"Bureau of Customs\" seized",
+  "\"Bureau of Customs\" intercepted",
+  "BOC seizes smuggled",
+  "\"Port of\" Customs shabu Philippines",
+  "PDEA shabu seized",
+  "\"Coast Guard\" smuggled cigarettes Philippines",
+  "Philippine Navy smuggled seized",
+  "smuggled agricultural products seized Philippines",
+  "vape smuggling seized Philippines",
+  "fuel smuggling seized Philippines",
+  "\"bound for the Philippines\" seized",
+  "\"from the Philippines\" seized drugs customs",
+  "Filipino arrested drugs airport customs",
+  "nasabat shabu"
+ ],
+ "ph_origin_queries": [
+  "\"from the Philippines\" seized",
+  "\"shipped from the Philippines\" seized",
+  "\"from Manila\" customs seized",
+  "Philippine-origin shipment seized",
+  "Filipino arrested smuggling airport",
+  "\"Philippines\" customs seized parcel"
+ ],
+ "world_queries": [
+  "customs seized",
+  "customs seizure",
+  "border force seized",
+  "coast guard seized drugs",
+  "police seized cocaine",
+  "police seize methamphetamine",
+  "seized smuggled goods",
+  "contraband seized port",
+  "seized cigarettes smuggling",
+  "wildlife trafficking seized",
+  "counterfeit goods seized customs",
+  "firearms seized smuggling",
+  "fuel smuggling seized",
+  "drug haul seized",
+  "seized at airport luggage"
+ ],
+ "gnews_editions": [
+  [
+   "en-US",
+   "US",
+   "US:en"
   ],
-  "topic_queries": [
-    "\"Bureau of Customs\" seized",
-    "\"Bureau of Customs\" intercepted",
-    "BOC seizes smuggled",
-    "\"Port of\" Customs shabu Philippines",
-    "PDEA shabu seized",
-    "\"Coast Guard\" smuggled cigarettes Philippines",
-    "Philippine Navy smuggled seized",
-    "smuggled agricultural products seized Philippines",
-    "vape smuggling seized Philippines",
-    "fuel smuggling seized Philippines",
-    "\"bound for the Philippines\" seized",
-    "\"from the Philippines\" seized drugs customs",
-    "Filipino arrested drugs airport customs",
-    "nasabat shabu"
+  [
+   "en-GB",
+   "GB",
+   "GB:en"
+  ],
+  [
+   "en-AU",
+   "AU",
+   "AU:en"
+  ],
+  [
+   "en-IN",
+   "IN",
+   "IN:en"
+  ],
+  [
+   "en-SG",
+   "SG",
+   "SG:en"
+  ],
+  [
+   "en-ZA",
+   "ZA",
+   "ZA:en"
+  ],
+  [
+   "en-CA",
+   "CA",
+   "CA:en"
+  ],
+  [
+   "en-NG",
+   "NG",
+   "NG:en"
+  ],
+  [
+   "en-PH",
+   "PH",
+   "PH:en"
   ]
+ ],
+ "usd_rates": {
+  "_note": "Approximate conversion to US dollars, for comparison only. Edit when rates move.",
+  "USD": 1,
+  "PHP": 0.0172,
+  "EUR": 1.1,
+  "GBP": 1.3,
+  "AUD": 0.66,
+  "NZD": 0.6,
+  "CAD": 0.73,
+  "SGD": 0.75,
+  "HKD": 0.128,
+  "TWD": 0.031,
+  "MYR": 0.22,
+  "INR": 0.0118,
+  "IDR": 6.2e-05,
+  "THB": 0.029,
+  "JPY": 0.0068,
+  "KRW": 0.00073,
+  "NGN": 0.00065,
+  "AED": 0.272,
+  "ZAR": 0.055,
+  "CNY": 0.14,
+  "VND": 3.9e-05,
+  "PKR": 0.0036
+ },
+ "retention_years": 3,
+ "_retention_note": "Records whose seizure date is older than retention_years are deleted automatically on every run."
 }
