@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Philippine Seizures — RMO OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=4" />
-  <script src="../assets/portal.js?v=4"></script>
+  <link rel="stylesheet" href="../assets/portal.css?v=6" />
+  <script src="../assets/portal.js?v=6"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
@@ -32,7 +32,6 @@
       <div class="hero-actions">
         <a class="btn btn-hero" href="#seizure-table">Jump to table ↓</a>
         <a class="btn btn-ghost" href="../data/seizures.csv" download>Download full CSV</a>
-        <a class="btn btn-ghost" href="../">← Back to overview</a>
       </div>
     </div>
   </section>
@@ -89,6 +88,20 @@
       </div>
     </section>
 
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">BOC collection districts</h2><p class="card-sub">Nearest BOC district (approximate for inland locations) · click to filter</p></div></div>
+        <div id="chart-districts"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div><h2 class="card-title">Seizures per month</h2><p class="card-sub">Last 12 months, within the current filters</p></div>
+          <div class="seg" id="month-metric"><button class="on" data-m="count">Records</button><button data-m="value">Value (₱)</button></div>
+        </div>
+        <div id="chart-months"></div>
+      </div>
+    </section>
+
     <section class="card" id="seizure-table">
       <div class="card-header">
         <div><h2 class="card-title">Seizure records</h2><p class="card-sub">Newest first. Each row links to its original public report; extra coverage is listed under "also reported by".</p></div>
@@ -118,7 +131,7 @@
 
   <script>
     const P = PORTAL, PAGE = 50;
-    let D = null, filtered = [], page = 1, location_ = '', metric = 'count', bocOnly = false, last30 = false;
+    let D = null, filtered = [], page = 1, location_ = '', metric = 'count', monthMetric = 'count', bocOnly = false, last30 = false;
     const $ = id => document.getElementById(id);
     const SELECTS = ['f-category', 'f-agency', 'f-district', 'f-origin', 'f-link', 'f-year', 'f-stype'];
     const shortDist = d => d === 'Manila International Container Port' ? 'MICP' : d;
@@ -178,6 +191,10 @@
       P.bars($('chart-cat'), sumBy(filtered, r => r.category), { title: 'Commodity', total: n, selected: $('f-category').value, onClick: k => pick('f-category', k) });
       P.bars($('chart-agency'), sumBy(filtered, r => r.agencies), { title: 'Agency involved', limit: 8, total: n, selected: $('f-agency').value, onClick: k => pick('f-agency', k) });
       P.bars($('chart-origin'), sumBy(filtered.filter(r => r.scope === 'Philippines'), r => r.origin), { title: 'Origin of shipments seized in the Philippines', limit: 8, selected: $('f-origin').value, onClick: k => pick('f-origin', k) });
+      P.bars($('chart-districts'), sumBy(filtered, r => r.district), { ranks: true, total: n, selected: $('f-district').value, fmt: v => v.toLocaleString(),
+        onClick: k => pick('f-district', k) });
+      $('chart-districts').querySelectorAll('.bar-label span:last-child').forEach(e => { if (e.textContent === 'Manila International Container Port') e.textContent = 'MICP (Manila Int\'l Container Port)'; });
+      P.monthly($('chart-months'), filtered, monthMetric, D.meta.last_updated);
       renderTable();
     }
 
@@ -228,6 +245,10 @@
     document.querySelectorAll('#ph-metric button').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#ph-metric button').forEach(x => x.classList.toggle('on', x === b)); metric = b.dataset.m; render();
     }));
+    document.querySelectorAll('#month-metric button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#month-metric button').forEach(x => x.classList.toggle('on', x === b)); monthMetric = b.dataset.m; render();
+    }));
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && P.monthly($('chart-months'), filtered, monthMetric, D.meta.last_updated), 150); });
     $('btn-export').addEventListener('click', () => {
       const h = ['ID', 'Scope', 'Seizure_country', 'Date', 'Commodity', 'Detail', 'Quantity', 'Unit', 'Quantity_kg', 'Value_PHP', 'Value_local', 'Currency', 'Value_USD', 'Agencies', 'BOC_involved', 'Location', 'BOC_district', 'Island_group', 'Origin', 'Destination', 'Conveyance', 'Route_type', 'Headline', 'Source', 'Source_type', 'URL', 'Also_reported_by', 'Method'];
       P.downloadCSV('rmo_osint_seizures_filtered.csv', h, filtered.map(r => [r.id, r.scope, 'Philippines', r.date, r.category, r.detail, r.quantity, r.unit, r.qty_kg, r.value_php, r.value_local, r.currency, r.value_usd, (r.agencies || []).join('; '), r.boc_involved ? 'Yes' : 'No', r.location, r.district, r.island_group, r.origin, r.destination, r.conveyance, r.link_type, r.headline, r.source_name, r.source_type, r.url, (r.also_reported_by || []).map(a => a.url).join(' | '), r.method]));

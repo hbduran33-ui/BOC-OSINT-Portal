@@ -3,12 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RMO OSINT Seizure Portal — Philippine Seizure Intelligence</title>
-  <meta name="description" content="Open-source register of seizures linked to the Philippines, collected twice daily from reputable sources worldwide." />
-  <link rel="stylesheet" href="./assets/portal.css?v=4" />
-  <script src="./assets/portal.js?v=4"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <title>RMO OSINT Seizure Portal — Overview</title>
+  <meta name="description" content="Open-source register of seizures in the Philippines, from the Philippines and worldwide, collected twice daily from reputable sources." />
+  <link rel="stylesheet" href="./assets/portal.css?v=6" />
+  <script src="./assets/portal.js?v=6"></script>
+  <style>
+    .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
+    @media (max-width: 1100px) { .sections { grid-template-columns: 1fr; } }
+    .sec { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .sec-head h2 { margin: 0; font-size: 17px; }
+    .sec-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    .sec-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .sec-num b { display: block; font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+    .sec-num span { font-size: 12px; color: var(--muted); }
+    .spark { display: flex; align-items: flex-end; gap: 3px; height: 56px; border-bottom: 1px solid var(--axis); }
+    .spark i { flex: 1; background: var(--series); border-radius: 3px 3px 0 0; min-height: 0; }
+    .spark i.zero { background: transparent; }
+    .spark-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .mini-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+    .mini-list { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+    .mini-list li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+    .mini-list li:last-child { border-bottom: 0; }
+    .mini-list li span:last-child { font-variant-numeric: tabular-nums; color: var(--fg-2); font-weight: 600; white-space: nowrap; }
+    .mini-list a { color: var(--fg); }
+    .sec-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .sec-foot { margin-top: auto; border-top: 1px solid var(--border); padding-top: 12px; display: flex; justify-content: space-between; font-weight: 600; font-size: 13px; }
+    .sec-empty { color: var(--muted); font-size: 13px; background: var(--surface-2); border-radius: 8px; padding: 12px; }
+    .tag { display: inline-block; white-space: nowrap; flex-shrink: 0; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-right: 4px; vertical-align: 1px; }
+    .tag-ph { background: #0e2a5c; color: #fff; }
+    .tag-from { background: var(--warn-bg); color: var(--warn); }
+    .tag-world { background: var(--accent-soft); color: var(--accent); }
+    :root[data-theme="dark"] .tag-ph { background: #1757ac; }
+    .dl-list { list-style: none; margin: 0; padding: 0; }
+    .dl-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .dl-list li:last-child { border-bottom: 0; }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -26,21 +56,13 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="eyebrow"><span class="live-dot"></span>100% open-source · Auto-updated daily at 00:00 &amp; 12:00 PHT</div>
-      <h1>Seizures in the Philippines, from the Philippines and Worldwide</h1>
+      <div class="eyebrow"><span class="live-dot"></span>Overview · 100% open-source · Auto-updated daily at 00:00 &amp; 12:00 PHT</div>
+      <h1>RMO OSINT Seizure Portal</h1>
       <p>
-        Public seizure reports from reputable sources, in three views: seizures <strong>in the Philippines</strong> by BOC and every other agency,
-        seizures made by other countries of shipments <strong>originating from the Philippines</strong>, and <strong>seizures worldwide</strong>.
-        It covers all commodities, not only drugs, and every record links to its original public report.
+        A summary of public seizure reports from reputable sources in three sections: <strong>Philippine Seizures</strong>
+        (made in the Philippines by any agency), <strong>Seizures from the Philippines</strong> (made abroad of goods that originated
+        from the Philippines) and <strong>World Seizures</strong>. All commodities are covered, and every record links to its original report.
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-hero" href="./seizure-register/">Philippine Seizures →</a>
-        <a class="btn btn-ghost" href="./seizure-register/from-ph.html">Seizures from the Philippines →</a>
-        <a class="btn btn-ghost" href="./seizure-register/world.html">World Seizures →</a>
-        <a class="btn btn-ghost" href="./seizure-register/?boc=1">BOC operations only</a>
-        <a class="btn btn-ghost" href="./source-register/">Reputable source list</a>
-        <a class="btn btn-ghost" href="./data/seizures.csv" download>Download CSV</a>
-      </div>
       <div class="update-strip">
         <span>Last updated: <b id="u-last">—</b></span>
         <span>Next update: <b id="u-next">—</b></span>
@@ -52,119 +74,37 @@
 
   <main class="container container-overlap">
     <section class="kpi-grid five">
-      <div class="kpi"><div class="kpi-label">Philippine Seizures</div><div class="kpi-value" id="k-total">—</div><div class="kpi-sub" id="k-total-sub">Distinct seizure events</div></div>
-      <div class="kpi"><div class="kpi-label">BOC involved</div><div class="kpi-value" id="k-boc">—</div><div class="kpi-sub" id="k-boc-sub">Led by or joined by BOC</div></div>
-      <div class="kpi"><div class="kpi-label">Seizures from the Philippines</div><div class="kpi-value" id="k-value">—</div><div class="kpi-sub" id="k-value-sub">Seized abroad, Philippine origin</div></div>
-      <div class="kpi"><div class="kpi-label">World seizures</div><div class="kpi-value" id="k-30">—</div><div class="kpi-sub" id="k-30-sub">All other countries</div></div>
-      <div class="kpi"><div class="kpi-label">Sources monitored</div><div class="kpi-value" id="k-src">—</div><div class="kpi-sub" id="k-src-sub">Whitelisted reputable sources</div></div>
+      <div class="kpi"><div class="kpi-label">Philippine Seizures</div><div class="kpi-value" id="k-ph">—</div><div class="kpi-sub" id="k-ph-sub">Made in the Philippines</div></div>
+      <div class="kpi"><div class="kpi-label">BOC involved</div><div class="kpi-value" id="k-boc">—</div><div class="kpi-sub" id="k-boc-sub">Of Philippine Seizures</div></div>
+      <div class="kpi"><div class="kpi-label">Seizures from the Philippines</div><div class="kpi-value" id="k-from">—</div><div class="kpi-sub" id="k-from-sub">Seized abroad, Philippine origin</div></div>
+      <div class="kpi"><div class="kpi-label">World Seizures</div><div class="kpi-value" id="k-world">—</div><div class="kpi-sub" id="k-world-sub">All other countries</div></div>
+      <div class="kpi"><div class="kpi-label">Sources monitored</div><div class="kpi-value" id="k-src">—</div><div class="kpi-sub" id="k-src-sub">Reputable sources</div></div>
     </section>
 
-    <div class="osint-banner">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-      <span><strong>Open-source only.</strong> Records come only from whitelisted official agency releases, Philippine national media,
-      international news agencies and foreign government press releases. No restricted law-enforcement data (including WCO CEN data) is used.
-      Values are as reported by the source and are not verified figures.
-      The portal keeps a rolling <strong>3 years</strong> of records; older records are deleted automatically.</span>
-    </div>
-
-    <section class="grid-map">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Where seizures happen in the Philippines</h2>
-            <p class="card-sub">Bubbles show seizure locations. Click one to open those records in the register.</p>
-          </div>
-          <div class="seg" id="ph-metric"><button class="on" data-m="count">Count</button><button data-m="value">Value</button></div>
-        </div>
-        <div class="map-wrap"><svg id="ph-map" viewBox="0 0 440 560" style="width:100%;height:auto;display:block;max-height:620px"></svg></div>
-        <div class="map-legend" id="ph-legend"></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">BOC collection districts</h2>
-            <p class="card-sub">Seizures by nearest BOC district (approximate for inland locations). Click to filter.</p>
-          </div>
-          <div class="seg" id="dist-metric"><button class="on" data-m="count">Count</button><button data-m="value">Value</button></div>
-        </div>
-        <div id="chart-districts"></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">Seizures per month</h2>
-          <p class="card-sub">Last 12 months, by date reported. Hover a month for its count and value.</p>
-        </div>
-        <div class="seg" id="month-metric"><button class="on" data-m="count">Records</button><button data-m="value">Reported value (₱)</button></div>
-      </div>
-      <div id="chart-months"></div>
-    </section>
-
-    <section class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <div><h2 class="card-title">By commodity</h2><p class="card-sub">Click a commodity to open it in the register</p></div>
-          <div class="seg" id="cat-metric"><button class="on" data-m="count">Count</button><button data-m="value">Value</button></div>
-        </div>
-        <div id="chart-cat"></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div><h2 class="card-title">By agency involved</h2><p class="card-sub">Joint operations count once for each agency</p></div>
-        </div>
-        <div id="chart-agency"></div>
-      </div>
+    <section class="sections" id="sections">
+      <article class="sec" id="sec-ph"></article>
+      <article class="sec" id="sec-from"></article>
+      <article class="sec" id="sec-world"></article>
     </section>
 
     <section class="grid-map">
       <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title" id="wm-title">Where shipments from the Philippines were seized</h2>
-            <p class="card-sub" id="wm-sub">Countries that seized goods originating from the Philippines. Click to filter.</p>
-          </div>
-          <div class="seg" id="wm-mode"><button class="on" data-m="abroad">Seized abroad</button><button data-m="origin">Origins of inbound</button></div>
-        </div>
-        <div class="map-wrap"><svg id="world-map" viewBox="0 0 760 390" style="width:100%;height:auto;display:block"></svg></div>
-        <div class="map-legend" id="world-legend"></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div><h2 class="card-title">Latest seizures</h2><p class="card-sub">Philippine Seizures and Seizures from the Philippines, each linked to its source</p></div>
-          <a class="btn btn-sm" href="./seizure-register/">View all →</a>
-        </div>
+        <div class="card-header"><div><h2 class="card-title">Latest seizures, all sections</h2><p class="card-sub">The 12 most recent records, each linked to its original report</p></div></div>
         <ul class="latest" id="latest"></ul>
       </div>
-    </section>
-
-    <section class="portal-grid">
-      <a class="portal-card" href="./seizure-register/">
-        <div><div class="portal-top"><span class="portal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span class="pill pill-accent">Map &amp; table</span></div>
-        <h3>Philippine Seizures</h3><p>Seizures made in the Philippines by every agency, filterable by commodity, agency, BOC district, origin and date, with export.</p></div>
-        <div class="portal-footer"><span>Open register</span><span>→</span></div>
-      </a>
-      <a class="portal-card" href="./seizure-register/from-ph.html">
-        <div><div class="portal-top"><span class="portal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="pill pill-accent">Abroad</span></div>
-        <h3>Seizures from the Philippines</h3><p>Seizures made by other countries of goods shipped, posted or carried from the Philippines.</p></div>
-        <div class="portal-footer"><span>Open page</span><span>→</span></div>
-      </a>
-      <a class="portal-card" href="./seizure-register/world.html">
-        <div><div class="portal-top"><span class="portal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span><span class="pill pill-accent">Worldwide</span></div>
-        <h3>World Seizures</h3><p>Seizures by customs, police and coast guards worldwide, for all commodities, on a world map and in a filterable table.</p></div>
-        <div class="portal-footer"><span>Open world view</span><span>→</span></div>
-      </a>
-      <a class="portal-card" href="./source-register/">
-        <div><div class="portal-top"><span class="portal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="pill pill-accent" id="pc-src">Sources</span></div>
-        <h3>Source Register</h3><p>The whitelist of reputable sources, with live accessibility status checked on every run.</p></div>
-        <div class="portal-footer"><span>Open source list</span><span>→</span></div>
-      </a>
-      <a class="portal-card" href="./data/seizures.csv" download>
-        <div><div class="portal-top"><span class="portal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><span class="pill pill-accent">CSV · JSON</span></div>
-        <h3>Open data</h3><p>Full dataset as CSV (and JSON in /data), refreshed at 00:00 and 12:00 Philippine Time.</p></div>
-        <div class="portal-footer"><span>Download CSV</span><span>↓</span></div>
-      </a>
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Open data</h2><p class="card-sub">Refreshed at every 00:00 and 12:00 PHT update</p></div></div>
+        <ul class="dl-list">
+          <li><span><strong>Philippine Seizures + Seizures from the Philippines</strong><br><span class="sub">All records in the 3-year window</span></span><a class="btn btn-sm" href="./data/seizures.csv" download>CSV</a></li>
+          <li><span><strong>World Seizures, latest month</strong><br><span class="sub" id="dl-world-sub">One file per month in /data/world</span></span><a class="btn btn-sm" id="dl-world" href="#" download>CSV</a></li>
+          <li><span><strong>Source register</strong><br><span class="sub">Reputable sources and their status</span></span><a class="btn btn-sm" href="./data/sources.csv" download>CSV</a></li>
+        </ul>
+        <div class="osint-banner" style="margin:16px 0 0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span><strong>Open-source only.</strong> Whitelisted official releases, national and international media and foreign government
+          press releases. No restricted law-enforcement data (including WCO CEN data). Values as reported, not verified. Rolling 3-year window.</span>
+        </div>
+      </div>
     </section>
 
     <footer class="footer">
@@ -172,91 +112,122 @@
       <span>100% open-source data · Every record links to its original public report</span>
     </footer>
   </main>
-  <div class="map-tooltip" id="tooltip"></div>
 
   <script>
-    const P = PORTAL;
-    let D = null;
-    const state = { ph: 'count', dist: 'count', month: 'count', cat: 'count', wm: 'abroad' };
-    const go = q => { location.href = './seizure-register/?' + new URLSearchParams(q).toString(); };
-    const shortDist = d => d.replace('Manila International Container Port', 'MICP (Manila Int\'l Container Port)');
+  {
+    const P = PORTAL, $ = id => document.getElementById(id);
+    const shortDist = d => d === 'Manila International Container Port' ? 'MICP' : d;
 
-    function seg(id, key) {
-      document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener('click', () => {
-        document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle('on', x === b));
-        state[key] = b.dataset.m; render();
-      }));
-    }
-    ['ph-metric:ph', 'dist-metric:dist', 'month-metric:month', 'cat-metric:cat', 'wm-mode:wm'].forEach(s => seg(...s.split(':')));
-
-    function sumBy(rows, keyFn, metric) {
+    function count(list, keyFn) {
       const o = {};
-      for (const r of rows) {
-        const ks = [].concat(keyFn(r)).filter(Boolean);
-        for (const k of ks) o[k] = (o[k] || 0) + (metric === 'value' ? Number(r.value_php || 0) : 1);
-      }
-      return o;
+      for (const r of list) for (const k of [].concat(keyFn(r)).filter(Boolean)) o[k] = (o[k] || 0) + 1;
+      return Object.entries(o).sort((a, b) => b[1] - a[1]);
+    }
+    function months12(endIso) {
+      const end = endIso ? new Date(endIso) : new Date(), out = [];
+      for (let i = 11; i >= 0; i--) out.push(new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - i, 1)).toISOString().slice(0, 7));
+      return out;
+    }
+    function spark(list, endIso, monthCounts) {
+      const ms = months12(endIso);
+      const c = Object.fromEntries(ms.map(m => [m, 0]));
+      if (monthCounts) for (const [m, n] of Object.entries(monthCounts)) { if (m in c) c[m] = n; }
+      else for (const r of list) if (r.month in c) c[r.month]++;
+      const max = Math.max(1, ...Object.values(c));
+      const lab = m => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-PH', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+      return `<div><div class="mini-title">Seizures per month (last 12 months)</div>
+        <div class="spark">${ms.map(m => `<i class="${c[m] ? '' : 'zero'}" style="height:${(c[m] / max * 100).toFixed(1)}%" title="${lab(m)}: ${c[m]} seizure${c[m] === 1 ? '' : 's'}"></i>`).join('')}</div>
+        <div class="spark-axis"><span>${lab(ms[0])}</span><span>${lab(ms[11])}</span></div></div>`;
+    }
+    function list(title, entries, n = 4) {
+      return `<div><div class="mini-title">${P.esc(title)}</div><ul class="mini-list">${entries.slice(0, n).map(([k, v]) => `<li><span>${P.esc(k)}</span><span>${v.toLocaleString()}</span></li>`).join('') || '<li><span class="sub">None yet</span><span></span></li>'}</ul></div>`;
+    }
+    function latest(rows, n = 3) {
+      return `<div><div class="mini-title">Latest</div><ul class="mini-list">${rows.slice(0, n).map(r => `<li><span><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)}</a></span><span class="sub">${P.fmtDate(r.date)}</span></li>`).join('') || '<li><span class="sub">None yet</span><span></span></li>'}</ul></div>`;
+    }
+    function section(el, o) {
+      el.innerHTML = `
+        <div class="sec-head"><div><h2>${o.title}</h2><p>${o.sub}</p></div><span class="tag ${o.tag}">${o.tagText}</span></div>
+        <div class="sec-nums">${o.nums.map(([v, l]) => `<div class="sec-num"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+        ${o.empty ? `<div class="sec-empty">${o.empty}</div>` : ''}
+        ${o.spark}
+        <div class="sec-two">${o.lists.join('')}</div>
+        ${o.latest}
+        <a class="sec-foot" href="${o.href}"><span>Open ${o.title}</span><span>→</span></a>`;
     }
 
-    function render() {
+    function render(D) {
       const { meta, sources } = D;
-      const all = D.rows;
-      const rows = all.filter(r => (r.scope || 'Philippines') === 'Philippines');
-      const abroad = all.filter(r => r.scope === 'From the Philippines');
-      const total = rows.length;
-      const value = rows.reduce((s, r) => s + Number(r.value_php || 0), 0);
-      const withVal = rows.filter(r => r.value_php).length;
-      const boc = rows.filter(r => r.boc_involved).length;
+      const all = D.rows.map(r => Object.assign(r, { scope: r.scope || ((r.link_type || '').startsWith('Foreign') ? 'From the Philippines' : 'Philippines') }));
+      const ph = all.filter(r => r.scope === 'Philippines');
+      const from = all.filter(r => r.scope === 'From the Philippines');
+      const world = D.worldRows;
+      const wIdx = D.world.months || [];
+      const wTotal = wIdx.reduce((s, m) => s + m.records, 0);
       const ref = meta.last_updated ? new Date(meta.last_updated) : new Date();
       const cutoff = new Date(ref.getTime() - 30 * 864e5).toISOString().slice(0, 10);
-      const last30 = rows.filter(r => r.date >= cutoff);
+      const sum = (l, k) => l.reduce((s, r) => s + Number(r[k] || 0), 0);
+      const boc = ph.filter(r => r.boc_involved).length;
       const live = sources.filter(s => /^Live/.test(s.status)).length;
 
-      document.getElementById('k-total').textContent = total.toLocaleString();
-      document.getElementById('k-total-sub').textContent = rows.length ? `${P.fmtDate(rows[rows.length - 1].date)} – ${P.fmtDate(rows[0].date)}` : '';
-      document.getElementById('k-total-sub').textContent = `${P.php(value)} reported value · ${last30.length} in last 30 days`;
-      document.getElementById('k-value').textContent = abroad.length.toLocaleString();
-      document.getElementById('k-value-sub').textContent = abroad.length ? `Seized abroad in ${new Set(abroad.map(r => r.seizure_country)).size} countries` : 'Seized abroad, Philippine origin';
-      document.getElementById('k-boc').textContent = boc.toLocaleString();
-      document.getElementById('k-boc-sub').textContent = `${P.pct(boc, total)} of records, led or joined by BOC`;
-      const wi = D.world.months || [];
-      const wTotal = wi.reduce((s, m) => s + m.records, 0);
-      document.getElementById('k-30').textContent = wTotal.toLocaleString();
-      document.getElementById('k-30-sub').textContent = wTotal ? `${P.usd(wi.reduce((s, m) => s + (m.value_usd || 0), 0))} reported · since ${wi[wi.length - 1].month}` : 'Collected from the next update';
-      document.getElementById('k-src').textContent = sources.length.toLocaleString();
-      document.getElementById('k-src-sub').textContent = live ? `${live} confirmed live on last check` : 'Whitelisted reputable sources';
-      document.getElementById('pc-src').textContent = `${sources.length} sources`;
+      $('k-ph').textContent = ph.length.toLocaleString();
+      $('k-ph-sub').textContent = `${P.php(sum(ph, 'value_php'))} reported · ${ph.filter(r => r.date >= cutoff).length} in last 30 days`;
+      $('k-boc').textContent = boc.toLocaleString();
+      $('k-boc-sub').textContent = `${P.pct(boc, ph.length)} of Philippine Seizures`;
+      $('k-from').textContent = from.length.toLocaleString();
+      $('k-from-sub').textContent = from.length ? `Seized in ${new Set(from.map(r => r.seizure_country)).size} countries` : 'Seized abroad, Philippine origin';
+      $('k-world').textContent = wTotal.toLocaleString();
+      $('k-world-sub').textContent = wTotal ? `${P.usd(wIdx.reduce((s, m) => s + (m.value_usd || 0), 0))} reported · ${new Set(world.map(r => r.seizure_country)).size} countries (last 3 months)` : 'Collected from the next update';
+      $('k-src').textContent = sources.length.toLocaleString();
+      $('k-src-sub').textContent = live ? `${live} confirmed live on last check` : 'Reputable sources';
 
-      P.phMap({ svg: document.getElementById('ph-map'), rows, metric: state.ph, legendEl: document.getElementById('ph-legend'), onClick: loc => go({ location: loc }) });
-      const fmt = m => m === 'value' ? P.php : (v => v.toLocaleString());
-      P.bars(document.getElementById('chart-districts'), sumBy(rows, r => r.district ? shortDist(r.district) : 'Unassigned / abroad', state.dist), {
-        ranks: true, fmt: fmt(state.dist), onClick: k => go({ district: k.startsWith('MICP') ? 'Manila International Container Port' : (k.startsWith('Unassigned') ? '' : k) }),
+      section($('sec-ph'), {
+        title: 'Philippine Seizures', sub: 'Made in the Philippines by BOC and all other agencies', tag: 'tag-ph', tagText: 'In the PH',
+        href: './seizure-register/',
+        nums: [[ph.length.toLocaleString(), 'seizures'], [P.php(sum(ph, 'value_php')), 'reported value'], [boc.toLocaleString(), 'BOC involved']],
+        spark: spark(ph, meta.last_updated),
+        lists: [list('Top commodities', count(ph, r => r.category)), list('Top BOC districts', count(ph, r => r.district ? shortDist(r.district) : ''))],
+        latest: latest(ph),
       });
-      P.monthly(document.getElementById('chart-months'), rows, state.month, meta.last_updated);
-      P.bars(document.getElementById('chart-cat'), sumBy(rows, r => r.category, state.cat), { fmt: fmt(state.cat), onClick: k => go({ category: k }) });
-      P.bars(document.getElementById('chart-agency'), sumBy(rows, r => r.agencies && r.agencies.length ? r.agencies : ['Unspecified'], 'count'), { total, onClick: k => go({ agency: k }) });
+      section($('sec-from'), {
+        title: 'Seizures from the Philippines', sub: 'Seized abroad, goods originating from the Philippines', tag: 'tag-from', tagText: 'Abroad',
+        href: './seizure-register/from-ph.html',
+        nums: [[from.length.toLocaleString(), 'seizures'], [P.usd(sum(from, 'value_usd')), 'reported value'], [new Set(from.map(r => r.seizure_country)).size.toLocaleString(), 'countries']],
+        empty: from.length ? '' : 'No seizures of Philippine-origin goods abroad recorded yet. They are rarer than domestic seizures and are added as they are reported.',
+        spark: spark(from, meta.last_updated),
+        lists: [list('Top commodities', count(from, r => r.category)), list('Seized in', count(from, r => r.seizure_country))],
+        latest: latest(from),
+      });
+      const wMonthCounts = Object.fromEntries(wIdx.map(m => [m.month, m.records]));
+      section($('sec-world'), {
+        title: 'World Seizures', sub: 'All other countries, all commodities', tag: 'tag-world', tagText: 'Worldwide',
+        href: './seizure-register/world.html',
+        nums: [[wTotal.toLocaleString(), 'seizures'], [P.usd(wIdx.reduce((s, m) => s + (m.value_usd || 0), 0)), 'reported value'], [new Set(world.map(r => r.seizure_country)).size.toLocaleString(), 'countries (3 mo.)']],
+        empty: wTotal ? '' : 'World seizures are collected at every 00:00 and 12:00 PHT update and will appear here after the next run.',
+        spark: spark([], meta.last_updated, wMonthCounts),
+        lists: [list('Top commodities (3 mo.)', count(world, r => r.category)), list('Top countries (3 mo.)', count(world, r => r.seizure_country))],
+        latest: latest(world),
+      });
 
-      const countries = {};
-      const src = state.wm === 'abroad' ? abroad.map(r => r.seizure_country) : rows.map(r => r.origin);
-      for (const c of src) if (c && c !== 'Philippines') countries[c] = (countries[c] || 0) + 1;
-      document.getElementById('wm-title').textContent = state.wm === 'abroad' ? 'Where shipments from the Philippines were seized' : 'Where shipments seized in the Philippines came from';
-      document.getElementById('wm-sub').textContent = state.wm === 'abroad' ? 'Countries that seized goods originating from the Philippines. Click to filter.' : 'Origin countries of inbound shipments seized in the Philippines. Click to filter.';
-      P.worldMap({ svg: document.getElementById('world-map'), counts: countries, legendEl: document.getElementById('world-legend'),
-        legendTitle: state.wm === 'abroad' ? 'Seizures of PH-origin goods' : 'Inbound seizures by origin',
-        extraLegend: Object.keys(countries).length ? '' : '<span>No records yet — shown as they are collected</span>',
-        onClick: c => { if (state.wm === 'abroad') location.href = './seizure-register/from-ph.html?country=' + encodeURIComponent(c); else go({ origin: c }); } });
-
-      document.getElementById('latest').innerHTML = all.slice(0, 8).map(r => `<li>
+      const tagOf = r => r.scope === 'Philippines' ? '<span class="tag tag-ph">PH</span>' : r.scope === 'From the Philippines' ? '<span class="tag tag-from">From PH</span>' : '<span class="tag tag-world">World</span>';
+      const merged = all.concat(world).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
+      $('latest').innerHTML = merged.map(r => `<li>
         <span class="when">${P.fmtDate(r.date)}</span>
         <div><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)}</a>
-          <div class="sub">${r.boc_involved ? '<span class="pill pill-boc">BOC</span> ' : ''}${r.scope === 'From the Philippines' ? '<span class="pill pill-warn">Abroad</span> ' : ''}${P.esc(r.category)} · ${P.esc(r.scope === 'From the Philippines' ? r.seizure_country : (r.location || '—'))} · ${P.esc(r.source_name)}</div></div>
-        <span class="val">${P.php(r.value_php)}</span></li>`).join('');
+          <div class="sub">${tagOf(r)}${r.boc_involved ? '<span class="pill pill-boc">BOC</span> ' : ''}${P.esc(r.category)} · ${P.esc(r.scope === 'Philippines' ? (r.location || 'Philippines') : (r.seizure_country || '—'))} · ${P.esc(r.source_name)}</div></div>
+        <span class="val">${r.scope === 'Philippines' ? P.php(r.value_php) : P.usd(r.value_usd)}</span></li>`).join('') || '<li>No records yet.</li>';
+
+      if (wIdx.length) { $('dl-world').href = `./data/world/${wIdx[0].month}.csv`; $('dl-world-sub').textContent = `${wIdx[0].month} · other months in /data/world`; }
+      else { $('dl-world').removeAttribute('href'); $('dl-world').classList.add('disabled'); $('dl-world').style.opacity = .45; }
     }
 
-    Promise.all([P.loadData('.'), P.loadWorldIndex('.')]).then(([d, w]) => { D = d; D.world = w; P.fillUpdateInfo(d.meta); render(); })
-      .catch(e => { document.getElementById('latest').innerHTML = '<li>Could not load data/seizures.json. Serve the folder over HTTP (e.g. GitHub Pages).</li>'; console.error(e); });
-    P.onTheme(() => D && render());
-    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && P.monthly(document.getElementById('chart-months'), D.rows, state.month, D.meta.last_updated), 150); });
+    Promise.all([P.loadData('.'), P.loadWorldIndex('.')]).then(([d, w]) => {
+      d.world = w;
+      const recent = (w.months || []).slice(0, 3).map(m => m.month);
+      return P.loadWorldMonths('.', recent).then(wr => { d.worldRows = wr; return d; });
+    }).then(D => { P.fillUpdateInfo(D.meta); render(D); P.onTheme(() => render(D)); })
+      .catch(e => { $('latest').innerHTML = '<li>Could not load data. Serve the folder over HTTP (e.g. GitHub Pages).</li>'; console.error(e); });
+  }
   </script>
 </body>
 </html>

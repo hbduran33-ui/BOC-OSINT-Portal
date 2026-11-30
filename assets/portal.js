@@ -280,12 +280,12 @@
     const mf = metric === 'usd' ? usd : php;
     const W = Math.max(320, el.clientWidth || 640), H = 240, L = 56, R = 8, T = 12, B = 30;
     const max = Math.max(1, ...months.map(val));
-    const nice = (() => { const p = Math.pow(10, Math.floor(Math.log10(max))); const s = [1, 2, 2.5, 5, 10].find(x => x * p * 4 >= max) * p; return s; })();
+    const nice = (() => { const p = Math.pow(10, Math.floor(Math.log10(max / 4))); let st = [1, 2, 2.5, 5, 10].find(x => x * p * 4 >= max) * p; if (metric === 'count') st = Math.max(1, Math.ceil(st)); return st; })();
     const top = nice * 4;
     const bw = (W - L - R) / months.length, gap = Math.min(10, bw * 0.28);
     const y = v => T + (H - T - B) * (1 - v / top);
     const fy = v => metric === 'count' ? v.toLocaleString() : mf(v);
-    const lbl = m => { const d = new Date(m + '-01T00:00:00Z'); return d.toLocaleDateString('en-PH', { month: 'short', timeZone: 'UTC' }) + (m.endsWith('-01') || m === months[0] ? ` '${m.slice(2, 4)}` : ''); };
+    const lbl = m => { const d = new Date(m + '-01T00:00:00Z'); return d.toLocaleDateString('en-PH', { month: 'short', timeZone: 'UTC' }) + (m.endsWith('-01') || (m === months[0] && !months[1].endsWith('-01')) ? ` '${m.slice(2, 4)}` : ''); };
     let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;max-width:100%" role="img" aria-label="Seizures per month">`;
     for (let i = 0; i <= 4; i++) { const v = nice * i; s += `<line class="gridline" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><g class="axis"><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fy(v)}</text></g>`; }
     months.forEach((m, i) => {
