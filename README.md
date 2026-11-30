@@ -79,6 +79,19 @@ Notes:
 
 `collector/seed_records.json` holds 44 records from January–November 2026 that were verified by hand from public reports. They are used only when `data/seizures.json` is empty.
 
+## Source reputation tiers
+
+Every source carries a tier, shown as a badge next to each record and on the Sources page:
+
+| Tier | Meaning |
+|---|---|
+| **A · Official** | Government agencies and international bodies, the primary record (includes auto-accepted official government websites) |
+| **B · Wire / outlet of record** | International news agencies and global newspapers of record |
+| **C · Established national media** | Major national newspapers and broadcasters |
+| **D · Regional / specialist** | Regional papers, and trade or investigative specialists |
+
+When several outlets report the same seizure, the highest-tier source becomes the main link. Tiers are set in `collector/config/sources.json` (`reputation`).
+
 ## Historical backfill
 
 Besides the latest news, every run also searches **past months**, one month at a time and newest first, using Google News date-range searches. It continues until the whole 3-year window is covered, then stops automatically.

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Philippine Seizures — RMO OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=11" />
-  <script src="../assets/portal.js?v=11"></script>
+  <link rel="stylesheet" href="../assets/portal.css?v=12" />
+  <script src="../assets/portal.js?v=12"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
@@ -129,6 +129,7 @@
           <tbody id="tbody"><tr><td colspan="8" class="empty-note">Loading seizure records…</td></tr></tbody>
         </table>
       </div>
+      <div id="rep-legend"></div>
       <div class="pager">
         <div id="pager-info">—</div>
         <div class="pager-btns"><button class="btn btn-sm" id="btn-prev">← Previous</button><span id="page-num" style="font-weight:700;color:var(--fg-2)">Page 1</span><button class="btn btn-sm" id="btn-next">Next →</button></div>
@@ -226,7 +227,7 @@
           <td style="max-width:170px">${P.esc(r.location || 'Philippines')}${r.district ? `<div class="sub">${P.esc(shortDist(r.district))}</div>` : ''}</td>
           <td style="white-space:nowrap">${P.route(r)}</td>
           <td style="min-width:300px;max-width:380px"><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)} ↗</a>
-            <div class="sub">${P.esc(r.source_name)}${also.length ? ` · also reported by ${also.map(a => `<a href="${P.esc(a.url)}" target="_blank" rel="noopener">${P.esc(a.domain)}</a>`).join(', ')}` : ''}</div></td>
+            <div class="sub">${P.rep(r.source_rep)}${P.esc(r.source_name)}${also.length ? ` · also reported by ${also.map(a => `${P.rep(a.rep)}<a href="${P.esc(a.url)}" target="_blank" rel="noopener">${P.esc(a.domain)}</a>`).join(', ')}` : ''}</div></td>
         </tr>`;
       }).join('') : '<tr><td colspan="8" class="empty-note">No matching seizure records. Try clearing some filters.</td></tr>';
       $('pager-info').textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + PAGE, filtered.length)} of ${filtered.length.toLocaleString()} records`;
@@ -260,8 +261,8 @@
     }));
     let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && P.monthly($('chart-months'), filtered, monthMetric, D.meta.last_updated), 150); });
     $('btn-export').addEventListener('click', () => {
-      const h = ['ID', 'Scope', 'Seizure_country', 'Date', 'Commodity', 'Detail', 'Quantity', 'Unit', 'Quantity_kg', 'Value_PHP', 'Value_local', 'Currency', 'Value_USD', 'Agencies', 'BOC_involved', 'Location', 'BOC_district', 'Island_group', 'Origin', 'Destination', 'Conveyance', 'Route_type', 'Headline', 'Source', 'Source_type', 'URL', 'Also_reported_by', 'Method'];
-      P.downloadCSV('rmo_osint_seizures_filtered.csv', h, filtered.map(r => [r.id, r.scope, 'Philippines', r.date, r.category, r.detail, r.quantity, r.unit, r.qty_kg, r.value_php, r.value_local, r.currency, r.value_usd, (r.agencies || []).join('; '), r.boc_involved ? 'Yes' : 'No', r.location, r.district, r.island_group, r.origin, r.destination, r.conveyance, r.link_type, r.headline, r.source_name, r.source_type, r.url, (r.also_reported_by || []).map(a => a.url).join(' | '), r.method]));
+      const h = ['ID', 'Scope', 'Seizure_country', 'Date', 'Commodity', 'Detail', 'Quantity', 'Unit', 'Quantity_kg', 'Value_PHP', 'Value_local', 'Currency', 'Value_USD', 'Agencies', 'BOC_involved', 'Location', 'BOC_district', 'Island_group', 'Origin', 'Destination', 'Conveyance', 'Route_type', 'Headline', 'Source', 'Source_reputation', 'Source_type', 'URL', 'Also_reported_by', 'Method'];
+      P.downloadCSV('rmo_osint_seizures_filtered.csv', h, filtered.map(r => [r.id, r.scope, 'Philippines', r.date, r.category, r.detail, r.quantity, r.unit, r.qty_kg, r.value_php, r.value_local, r.currency, r.value_usd, (r.agencies || []).join('; '), r.boc_involved ? 'Yes' : 'No', r.location, r.district, r.island_group, r.origin, r.destination, r.conveyance, r.link_type, r.headline, r.source_name, r.source_rep, r.source_type, r.url, (r.also_reported_by || []).map(a => a.url).join(' | '), r.method]));
     });
 
     P.loadData('..').then(d => {
@@ -282,6 +283,7 @@
       if (u.get('boc')) { bocOnly = true; clearChips(); document.querySelector('#quick-chips [data-preset="boc"]').classList.add('active'); }
       apply();
     }).catch(e => { $('tbody').innerHTML = '<tr><td colspan="8" class="empty-note">Could not load data. Serve the folder over HTTP (e.g. GitHub Pages).</td></tr>'; console.error(e); });
+    document.getElementById('rep-legend').innerHTML = P.repLegend();
     P.onTheme(() => D && render());
   </script>
 </body>

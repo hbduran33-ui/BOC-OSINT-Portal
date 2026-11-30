@@ -111,6 +111,19 @@
     return `${esc(o || '?')} → ${esc(d || '?')}`;
   };
 
+  /* ---------------- source reputation badge ---------------- */
+  const REP_TEXT = {
+    A: 'A · Official source (government agency or international body)',
+    B: 'B · International news agency / outlet of record',
+    C: 'C · Established national media',
+    D: 'D · Regional or specialist outlet',
+  };
+  function rep(label) {
+    const k = String(label || '').slice(0, 1);
+    return REP_TEXT[k] ? `<span class="rep rep-${k}" title="${REP_TEXT[k]}">${k}</span>` : '';
+  }
+  const repLegend = () => `<div class="rep-legend"><span><b>Source reputation:</b></span>${Object.entries(REP_TEXT).map(([k, t]) => `<span>${rep(k)}${t.slice(4)}</span>`).join('')}</div>`;
+
   /* ---------------- tooltip ---------------- */
   function tooltip() {
     let el = document.getElementById('tooltip');
@@ -384,5 +397,5 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
   }
 
-  window.PORTAL = { activeBar, fieldItems, esc, num, php, usd, local, loadWorldIndex, loadWorldMonths, pct, fmtDate, fmtDateTime, qty, route, tooltip, tok, loadData, fillUpdateInfo, phMap, worldMap, bars, monthly, downloadCSV, onTheme: fn => listeners.push(fn), isDark };
+  window.PORTAL = { rep, repLegend, activeBar, fieldItems, esc, num, php, usd, local, loadWorldIndex, loadWorldMonths, pct, fmtDate, fmtDateTime, qty, route, tooltip, tok, loadData, fillUpdateInfo, phMap, worldMap, bars, monthly, downloadCSV, onTheme: fn => listeners.push(fn), isDark };
 })();

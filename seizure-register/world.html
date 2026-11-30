@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>World Seizures — RMO OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=11" />
-  <script src="../assets/portal.js?v=11"></script>
+  <link rel="stylesheet" href="../assets/portal.css?v=12" />
+  <script src="../assets/portal.js?v=12"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
@@ -122,6 +122,7 @@
           <tbody id="tbody"><tr><td colspan="8" class="empty-note">Loading world seizures…</td></tr></tbody>
         </table>
       </div>
+      <div id="rep-legend"></div>
       <div class="pager">
         <div id="pager-info">—</div>
         <div class="pager-btns"><button class="btn btn-sm" id="btn-prev">← Previous</button><span id="page-num" style="font-weight:600;color:var(--fg-2)">Page 1</span><button class="btn btn-sm" id="btn-next">Next →</button></div>
@@ -267,7 +268,7 @@
           <td style="max-width:150px">${P.esc((r.agencies || []).join(', ') || 'Unspecified')}</td>
           <td style="white-space:nowrap">${r.origin || (r.destination && r.destination !== country(r)) ? `${P.esc(r.origin || '?')} → ${P.esc(r.destination || country(r) || '?')}` : '<span class="sub">—</span>'}</td>
           <td style="min-width:300px;max-width:380px"><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)} ↗</a>
-            <div class="sub">${P.esc(r.source_name)}${also.length ? ` · also reported by ${also.map(a => `<a href="${P.esc(a.url)}" target="_blank" rel="noopener">${P.esc(a.domain)}</a>`).join(', ')}` : ''}</div></td>
+            <div class="sub">${P.rep(r.source_rep)}${P.esc(r.source_name)}${also.length ? ` · also reported by ${also.map(a => `${P.rep(a.rep)}<a href="${P.esc(a.url)}" target="_blank" rel="noopener">${P.esc(a.domain)}</a>`).join(', ')}` : ''}</div></td>
         </tr>`;
       }).join('') : `<tr><td colspan="8" class="empty-note">${rows.length ? 'No matching seizures. Try clearing some filters.' : 'No world seizures collected for this period yet. They are added at every 00:00 and 12:00 PHT update.'}</td></tr>`;
       $('pager-info').textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + PAGE, filtered.length)} of ${filtered.length.toLocaleString()} records`;
@@ -303,8 +304,8 @@
     seg('map-metric', m => mapMetric = m);
     seg('month-metric', m => monthMetric = m);
     $('btn-export').addEventListener('click', () => {
-      const h = ['ID', 'Date', 'Seized_in', 'PH_scope', 'Bound_for_PH', 'Commodity', 'Detail', 'Quantity', 'Unit', 'Quantity_kg', 'Value_local', 'Currency', 'Value_USD_approx', 'Agencies', 'Origin', 'Destination', 'Conveyance', 'Headline', 'Source', 'Source_type', 'URL', 'Also_reported_by'];
-      P.downloadCSV('world_seizures_filtered.csv', h, filtered.map(r => [r.id, r.date, country(r), r.scope === 'World' ? '' : r.scope, r.ph_bound ? 'Yes' : 'No', r.category, r.detail, r.quantity, r.unit, r.qty_kg, r.value_local, r.currency, r.value_usd, (r.agencies || []).join('; '), r.origin, r.destination, r.conveyance, r.headline, r.source_name, r.source_type, r.url, (r.also_reported_by || []).map(a => a.url).join(' | ')]));
+      const h = ['ID', 'Date', 'Seized_in', 'PH_scope', 'Bound_for_PH', 'Commodity', 'Detail', 'Quantity', 'Unit', 'Quantity_kg', 'Value_local', 'Currency', 'Value_USD_approx', 'Agencies', 'Origin', 'Destination', 'Conveyance', 'Headline', 'Source', 'Source_reputation', 'Source_type', 'URL', 'Also_reported_by'];
+      P.downloadCSV('world_seizures_filtered.csv', h, filtered.map(r => [r.id, r.date, country(r), r.scope === 'World' ? '' : r.scope, r.ph_bound ? 'Yes' : 'No', r.category, r.detail, r.quantity, r.unit, r.qty_kg, r.value_local, r.currency, r.value_usd, (r.agencies || []).join('; '), r.origin, r.destination, r.conveyance, r.headline, r.source_name, r.source_rep, r.source_type, r.url, (r.also_reported_by || []).map(a => a.url).join(' | ')]));
     });
     let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => filtered && P.monthly($('chart-months'), filtered, monthMetric, META.last_updated, Math.max(3, Math.min(36, monthsFor($('f-period').value).length))), 150); });
 
@@ -315,6 +316,7 @@
       if (IDX.length) $('dl-month').href = `../data/world/${IDX[0].month}.csv`; else $('dl-month').style.display = 'none';
       periods(); load();
     }).catch(e => { $('tbody').innerHTML = '<tr><td colspan="8" class="empty-note">Could not load data. Serve the folder over HTTP (e.g. GitHub Pages).</td></tr>'; console.error(e); });
+    document.getElementById('rep-legend').innerHTML = P.repLegend();
     P.onTheme(() => rows && render());
   }
   </script>

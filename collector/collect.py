@@ -74,12 +74,12 @@ TLD_COUNTRY = {"ph": "Philippines", "uk": "United Kingdom", "au": "Australia", "
 FULL_FIELDS = ["id", "scope", "date", "year", "month", "seizure_country", "category", "detail", "quantity", "unit",
                "qty_kg", "value_local", "currency", "value_usd", "value_php", "agency", "agencies", "boc_involved",
                "district", "location", "island_group", "lat", "lon", "origin", "destination", "ph_bound", "conveyance",
-               "link_type", "ph_origin_basis", "trade_basis", "headline", "source_name", "source_domain", "source_type", "url", "also_reported_by",
+               "link_type", "ph_origin_basis", "trade_basis", "headline", "source_name", "source_domain", "source_type", "source_rep", "url", "also_reported_by",
                "method", "first_seen"]
 # Compact columns for the (much larger) world files.
 WORLD_COLS = ["id", "date", "seizure_country", "category", "detail", "quantity", "unit", "qty_kg", "value_local",
               "currency", "value_usd", "agencies", "origin", "destination", "ph_bound", "conveyance", "headline",
-              "source_name", "source_domain", "source_type", "url", "also"]
+              "source_name", "source_domain", "source_type", "url", "also", "source_rep"]
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -126,7 +126,7 @@ def match_source(domain, sources, auto):
             country = TLD_COUNTRY.get(tld, "United States" if tld in ("gov", "mil") else "International")
             auto[domain] = {"id": "AUTO-" + domain, "name": domain, "country": country, "domain": domain,
                             "type": "Philippine government agency" if country == "Philippines" else "Foreign government & international body",
-                            "feeds": [], "ph_context": country == "Philippines", "auto": True}
+                            "feeds": [], "ph_context": country == "Philippines", "auto": True, "reputation": "A · Official"}
         return auto[domain]
     return None
 
@@ -281,9 +281,14 @@ def same_event(a, b):
     return bool(ta and tb and len(ta & tb) / len(ta | tb) >= 0.6)
 
 
+def rank(r):
+    rep = r.get("source_rep") or ""
+    return "ABCD".index(rep[0]) if rep[:1] in "ABCD" and rep else 4 + TIER.get(r.get("source_type"), 5)
+
+
 def merge(primary, other):
     """Keep the higher-tier source as primary; list the rest under also_reported_by."""
-    if TIER.get(other["source_type"], 9) < TIER.get(primary["source_type"], 9):
+    if rank(other) < rank(primary):
         primary, other = dict(other), primary
         primary["also_reported_by"] = other.get("also_reported_by", []) + primary.get("also_reported_by", [])
         primary["id"] = other["id"]
@@ -333,7 +338,7 @@ def world_to_row(r):
             r.get("unit"), r.get("qty_kg"), r.get("value_local"), r.get("currency"), r.get("value_usd"),
             r.get("agencies") or [], r.get("origin"), r.get("destination"), bool(r.get("ph_bound")), r.get("conveyance"),
             r.get("headline"), r.get("source_name"), r.get("source_domain"), r.get("source_type"), r.get("url"),
-            [[x["domain"], x["url"]] for x in r.get("also_reported_by", [])]]
+            [[x["domain"], x["url"]] for x in r.get("also_reported_by", [])], r.get("source_rep", "")]
 
 
 def row_to_world(row, cols):
@@ -446,7 +451,7 @@ def build_records(candidates, rates, min_date=None):
         rec.update({
             "date": d.date().isoformat(), "headline": title,
             "source_name": s["name"] if not s.get("auto") else (it.get("source_name") or s["name"]),
-            "source_domain": s["domain"], "source_type": s["type"], "url": it["link"],
+            "source_domain": s["domain"], "source_type": s["type"], "source_rep": s.get("reputation", ""), "url": it["link"],
             "also_reported_by": [], "method": "auto (rules)", "first_seen": t_now.isoformat(timespec="minutes"),
         })
         rec = llm_refine(title, summary, rec, rates)
@@ -539,8 +544,22 @@ def write_csv(path, rows, fields):
             w.writerow(row)
 
 
+def stamp_reputation(store, cfg):
+    """Label every record (and every 'also reported by' link) with its source's reputation tier."""
+    rep = {s["domain"]: s.get("reputation", "") for s in cfg["sources"]}
+    def of(domain):
+        if domain in rep:
+            return rep[domain]
+        return "A · Official" if GOV_RE.search(domain or "") else ""
+    for r in store:
+        r["source_rep"] = of(r.get("source_domain"))
+        for x in r.get("also_reported_by", []):
+            x["rep"] = of(x.get("domain"))
+
+
 def write_outputs(store, cfg, status, auto, run_info):
     DATA.mkdir(exist_ok=True)
+    stamp_reputation(store, cfg)
     ph = [r for r in store if r["scope"] in ("Philippines", "From the Philippines")]
     world = [r for r in store if r["scope"] == "World"]
     save_json(DATA / "seizures.json", {"generated": run_info["finished"], "rows": ph}, compact=True)
@@ -579,7 +598,7 @@ def write_outputs(store, cfg, status, auto, run_info):
             access = p.get("status") or ("Searched via news index" if not s.get("ph_context") else "Not yet checked")
         rows.append({
             "id": s["id"], "name": s["name"], "country": s["country"], "type": s["type"], "domain": s["domain"],
-            "feeds": s.get("feeds", []), "status": access, "auto": bool(s.get("auto")),
+            "feeds": s.get("feeds", []), "status": access, "auto": bool(s.get("auto")), "reputation": s.get("reputation", "A · Official" if s.get("auto") else ""),
             "articles_scanned": p.get("articles_scanned", 0) + (st["articles"] if st else 0),
             "records": cases.get(s["domain"], 0),
             "last_checked": run_info["finished"] if st else p.get("last_checked", ""),
