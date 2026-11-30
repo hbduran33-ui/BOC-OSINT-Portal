@@ -1,68 +1,159 @@
-id,name,country,type,domain,feeds,status,articles_scanned,records,last_checked
-PH-GOV-01,Bureau of Customs (BOC),Philippines,Philippine government agency,customs.gov.ph,https://customs.gov.ph/feed/,Live,0,0,2026-11-30T10:25+08:00
-PH-GOV-02,Philippine Drug Enforcement Agency (PDEA),Philippines,Philippine government agency,pdea.gov.ph,,Live,0,0,2026-11-30T10:25+08:00
-PH-GOV-03,Philippine News Agency (PNA),Philippines,Philippine government agency,pna.gov.ph,,Live,40,2,2026-11-30T10:25+08:00
-PH-GOV-04,Presidential Communications Office (PCO),Philippines,Philippine government agency,pco.gov.ph,,Live,0,0,2026-11-30T10:25+08:00
-PH-GOV-05,Philippine Coast Guard (PCG),Philippines,Philippine government agency,coastguard.gov.ph,,Live,0,0,2026-11-30T10:25+08:00
-PH-GOV-06,Philippine National Police (PNP),Philippines,Philippine government agency,pnp.gov.ph,,Live,0,0,2026-11-30T10:25+08:00
-PH-GOV-07,Department of Agriculture (DA),Philippines,Philippine government agency,da.gov.ph,,Live,2,0,2026-11-30T10:25+08:00
-PH-GOV-08,Department of Finance (DOF),Philippines,Philippine government agency,dof.gov.ph,,Live,0,0,2026-11-30T10:25+08:00
-PH-GOV-09,National Bureau of Investigation (NBI),Philippines,Philippine government agency,nbi.gov.ph,,Live,0,0,2026-11-30T10:25+08:00
-PH-GOV-10,Philippine Navy,Philippines,Philippine government agency,navy.mil.ph,,Live,0,0,2026-11-30T10:25+08:00
-PH-GOV-11,Philippine Ports Authority (PPA),Philippines,Philippine government agency,ppa.com.ph,,Live,0,0,2026-11-30T10:25+08:00
-PH-GOV-12,Bureau of Fisheries and Aquatic Resources (BFAR),Philippines,Philippine government agency,bfar.da.gov.ph,,Live,0,0,2026-11-30T10:25+08:00
-PH-GOV-13,Department of Environment and Natural Resources (DENR),Philippines,Philippine government agency,denr.gov.ph,,Live,0,0,2026-11-30T10:25+08:00
-PH-MED-01,Philippine Daily Inquirer,Philippines,Philippine national media,inquirer.net,https://newsinfo.inquirer.net/feed,Live (RSS),238,14,2026-11-30T10:25+08:00
-PH-MED-02,The Philippine Star,Philippines,Philippine national media,philstar.com,https://www.philstar.com/rss/nation,Live (RSS),127,6,2026-11-30T10:25+08:00
-PH-MED-03,Manila Bulletin,Philippines,Philippine national media,mb.com.ph,,Live,18,13,2026-11-30T10:25+08:00
-PH-MED-04,GMA News,Philippines,Philippine national media,gmanetwork.com,https://data.gmanetwork.com/gno/rss/news/nation/feed.xml,Live (RSS),54,3,2026-11-30T10:25+08:00
-PH-MED-05,ABS-CBN News,Philippines,Philippine national media,abs-cbn.com,,Live,49,1,2026-11-30T10:25+08:00
-PH-MED-06,Rappler,Philippines,Philippine national media,rappler.com,https://www.rappler.com/feed/,Live (RSS),30,0,2026-11-30T10:25+08:00
-PH-MED-07,The Manila Times,Philippines,Philippine national media,manilatimes.net,https://www.manilatimes.net/news/feed/,Live (RSS),179,6,2026-11-30T10:25+08:00
-PH-MED-08,Daily Tribune,Philippines,Philippine national media,tribune.net.ph,,Live,224,27,2026-11-30T10:25+08:00
-PH-MED-09,SunStar,Philippines,Philippine national media,sunstar.com.ph,,Live,10,6,2026-11-30T10:25+08:00
-PH-MED-10,BusinessWorld,Philippines,Philippine national media,bworldonline.com,https://www.bworldonline.com/feed/,Live (RSS),72,0,2026-11-30T10:25+08:00
-PH-MED-11,BusinessMirror,Philippines,Philippine national media,businessmirror.com.ph,https://businessmirror.com.ph/feed/,Live,162,0,2026-11-30T10:25+08:00
-PH-MED-12,News5 / TV5,Philippines,Philippine national media,news.tv5.com.ph,,Live,4,0,2026-11-30T10:25+08:00
-PH-MED-13,MindaNews,Philippines,Philippine national media,mindanews.com,https://www.mindanews.com/feed/,Live (RSS),50,0,2026-11-30T10:25+08:00
-PH-MED-14,PortCalls Asia,Philippines,Specialist trade & maritime media,portcalls.com,https://portcalls.com/feed/,Live (RSS),22,3,2026-11-30T10:25+08:00
-INT-WIRE-01,Reuters,International,International news agency,reuters.com,,Live,26,0,2026-11-30T10:25+08:00
-INT-WIRE-02,Associated Press,International,International news agency,apnews.com,,Live,200,0,2026-11-30T10:25+08:00
-INT-WIRE-03,AFP via France 24,International,International news agency,france24.com,,Live,2,0,2026-11-30T10:25+08:00
-INT-WIRE-04,Bernama,Malaysia,International news agency,bernama.com,,Live,23,1,2026-11-30T10:25+08:00
-INT-WIRE-05,Kyodo News,Japan,International news agency,kyodonews.net,,Live,0,0,2026-11-30T10:25+08:00
-INT-WIRE-06,Yonhap News Agency,South Korea,International news agency,yna.co.kr,,Live,2,0,2026-11-30T10:25+08:00
-INT-WIRE-07,Focus Taiwan (CNA),Taiwan,International news agency,focustaiwan.tw,,Live,0,0,2026-11-30T10:25+08:00
-INT-MED-01,BBC News,United Kingdom,International media,bbc.com,,Live,43,0,2026-11-30T10:25+08:00
-INT-MED-02,Al Jazeera,Qatar,International media,aljazeera.com,,Live,24,0,2026-11-30T10:25+08:00
-INT-MED-03,South China Morning Post,Hong Kong,International media,scmp.com,,Live,22,0,2026-11-30T10:25+08:00
-INT-MED-04,The Straits Times,Singapore,International media,straitstimes.com,,Live,90,0,2026-11-30T10:25+08:00
-INT-MED-05,CNA (Channel NewsAsia),Singapore,International media,channelnewsasia.com,,Live,28,0,2026-11-30T10:25+08:00
-INT-MED-06,The Star (Malaysia),Malaysia,International media,thestar.com.my,,Live,178,1,2026-11-30T10:25+08:00
-INT-MED-07,New Straits Times,Malaysia,International media,nst.com.my,,Live,200,0,2026-11-30T10:25+08:00
-INT-MED-08,Bangkok Post,Thailand,International media,bangkokpost.com,,Live,4,0,2026-11-30T10:25+08:00
-INT-MED-09,VnExpress International,Vietnam,International media,vnexpress.net,,Live,2,0,2026-11-30T10:25+08:00
-INT-MED-10,The Japan Times,Japan,International media,japantimes.co.jp,,Live,2,0,2026-11-30T10:25+08:00
-INT-MED-11,The Korea Herald,South Korea,International media,koreaherald.com,,Live,4,0,2026-11-30T10:25+08:00
-INT-MED-12,ABC News (Australia),Australia,International media,abc.net.au,,Live,8,0,2026-11-30T10:25+08:00
-INT-MED-13,The Guardian,United Kingdom,International media,theguardian.com,,Live,24,0,2026-11-30T10:25+08:00
-INT-MED-14,The New York Times,United States,International media,nytimes.com,,Live,24,0,2026-11-30T10:25+08:00
-INT-MED-15,Arab News,Saudi Arabia,International media,arabnews.com,,Live,59,0,2026-11-30T10:25+08:00
-INT-MED-16,Arab News Pakistan,Pakistan,International media,arabnews.pk,,Live,6,1,2026-11-30T10:25+08:00
-INT-MED-17,Gulf News,United Arab Emirates,International media,gulfnews.com,,Live,30,0,2026-11-30T10:25+08:00
-INT-MED-18,Khaleej Times,United Arab Emirates,International media,khaleejtimes.com,,Live,200,0,2026-11-30T10:25+08:00
-INT-MED-19,The Jakarta Post,Indonesia,International media,thejakartapost.com,,Live,37,0,2026-11-30T10:25+08:00
-INT-MED-20,Taipei Times,Taiwan,International media,taipeitimes.com,,Live,2,0,2026-11-30T10:25+08:00
-INT-GOV-01,UN Office on Drugs and Crime (UNODC),International,Foreign government & international body,unodc.org,,Live,6,0,2026-11-30T10:25+08:00
-INT-GOV-02,World Customs Organization (WCO) news,International,Foreign government & international body,wcoomd.org,,Live,0,0,2026-11-30T10:25+08:00
-INT-GOV-03,INTERPOL,International,Foreign government & international body,interpol.int,,Live,0,0,2026-11-30T10:25+08:00
-INT-GOV-04,U.S. Customs and Border Protection,United States,Foreign government & international body,cbp.gov,,Live,0,0,2026-11-30T10:25+08:00
-INT-GOV-05,U.S. Department of Justice,United States,Foreign government & international body,justice.gov,,Live,2,0,2026-11-30T10:25+08:00
-INT-GOV-06,Australian Border Force,Australia,Foreign government & international body,abf.gov.au,,Live,2,0,2026-11-30T10:25+08:00
-INT-GOV-07,Australian Federal Police,Australia,Foreign government & international body,afp.gov.au,,Live,10,0,2026-11-30T10:25+08:00
-INT-GOV-08,Hong Kong SAR Government press releases (incl. Customs),Hong Kong,Foreign government & international body,info.gov.hk,,Live,12,0,2026-11-30T10:25+08:00
-INT-GOV-09,Royal Malaysian Customs Department,Malaysia,Foreign government & international body,customs.gov.my,,Live,0,0,2026-11-30T10:25+08:00
-INT-GOV-10,Central Narcotics Bureau (Singapore),Singapore,Foreign government & international body,cnb.gov.sg,,Live,2,0,2026-11-30T10:25+08:00
-INT-GOV-11,UK Government (Border Force),United Kingdom,Foreign government & international body,gov.uk,,Live,30,0,2026-11-30T10:25+08:00
-INT-GOV-12,New Zealand Customs Service,New Zealand,Foreign government & international body,customs.govt.nz,,Live,0,0,2026-11-30T10:25+08:00
-INT-GOV-13,Europol,International,Foreign government & international body,europol.europa.eu,,Live,0,0,2026-11-30T10:25+08:00
+id,name,country,type,domain,feeds,status,auto,articles_scanned,records,last_checked
+PH-GOV-01,Bureau of Customs (BOC),Philippines,Philippine government agency,customs.gov.ph,https://customs.gov.ph/feed/,Live,False,0,0,2026-11-30T12:20+08:00
+PH-GOV-02,Philippine Drug Enforcement Agency (PDEA),Philippines,Philippine government agency,pdea.gov.ph,,Live,False,0,0,2026-11-30T12:20+08:00
+PH-GOV-03,Philippine News Agency (PNA),Philippines,Philippine government agency,pna.gov.ph,,Live,False,55,0,2026-11-30T12:20+08:00
+PH-GOV-04,Presidential Communications Office (PCO),Philippines,Philippine government agency,pco.gov.ph,,Live,False,0,0,2026-11-30T12:20+08:00
+PH-GOV-05,Philippine Coast Guard (PCG),Philippines,Philippine government agency,coastguard.gov.ph,,Live,False,0,0,2026-11-30T12:20+08:00
+PH-GOV-06,Philippine National Police (PNP),Philippines,Philippine government agency,pnp.gov.ph,,Live,False,0,0,2026-11-30T12:20+08:00
+PH-GOV-07,Department of Agriculture (DA),Philippines,Philippine government agency,da.gov.ph,,Live,False,3,0,2026-11-30T12:20+08:00
+PH-GOV-08,Department of Finance (DOF),Philippines,Philippine government agency,dof.gov.ph,,Live,False,0,0,2026-11-30T12:20+08:00
+PH-GOV-09,National Bureau of Investigation (NBI),Philippines,Philippine government agency,nbi.gov.ph,,Live,False,0,0,2026-11-30T12:20+08:00
+PH-GOV-10,Philippine Navy,Philippines,Philippine government agency,navy.mil.ph,,Live,False,0,0,2026-11-30T12:20+08:00
+PH-GOV-11,Philippine Ports Authority (PPA),Philippines,Philippine government agency,ppa.com.ph,,Live,False,0,0,2026-11-30T12:20+08:00
+PH-GOV-12,Bureau of Fisheries and Aquatic Resources (BFAR),Philippines,Philippine government agency,bfar.da.gov.ph,,Live,False,0,0,2026-11-30T12:20+08:00
+PH-GOV-13,Department of Environment and Natural Resources (DENR),Philippines,Philippine government agency,denr.gov.ph,,Live,False,0,0,2026-11-30T12:20+08:00
+PH-MED-01,Philippine Daily Inquirer,Philippines,Philippine national media,inquirer.net,https://newsinfo.inquirer.net/feed,Live (RSS),False,356,7,2026-11-30T12:20+08:00
+PH-MED-02,The Philippine Star,Philippines,Philippine national media,philstar.com,https://www.philstar.com/rss/nation,Live (RSS),False,189,6,2026-11-30T12:20+08:00
+PH-MED-03,Manila Bulletin,Philippines,Philippine national media,mb.com.ph,,Live,False,26,13,2026-11-30T12:20+08:00
+PH-MED-04,GMA News,Philippines,Philippine national media,gmanetwork.com,https://data.gmanetwork.com/gno/rss/news/nation/feed.xml,Live (RSS),False,79,3,2026-11-30T12:20+08:00
+PH-MED-05,ABS-CBN News,Philippines,Philippine national media,abs-cbn.com,,Live,False,75,1,2026-11-30T12:20+08:00
+PH-MED-06,Rappler,Philippines,Philippine national media,rappler.com,https://www.rappler.com/feed/,Live (RSS),False,45,0,2026-11-30T12:20+08:00
+PH-MED-07,The Manila Times,Philippines,Philippine national media,manilatimes.net,https://www.manilatimes.net/news/feed/,Live (RSS),False,262,3,2026-11-30T12:20+08:00
+PH-MED-08,Daily Tribune,Philippines,Philippine national media,tribune.net.ph,,Live,False,318,21,2026-11-30T12:20+08:00
+PH-MED-09,SunStar,Philippines,Philippine national media,sunstar.com.ph,,Live,False,15,6,2026-11-30T12:20+08:00
+PH-MED-10,BusinessWorld,Philippines,Philippine national media,bworldonline.com,https://www.bworldonline.com/feed/,Live (RSS),False,108,0,2026-11-30T12:20+08:00
+PH-MED-11,BusinessMirror,Philippines,Philippine national media,businessmirror.com.ph,https://businessmirror.com.ph/feed/,Live,False,245,0,2026-11-30T12:20+08:00
+PH-MED-12,News5 / TV5,Philippines,Philippine national media,news.tv5.com.ph,,Live,False,7,0,2026-11-30T12:20+08:00
+PH-MED-13,MindaNews,Philippines,Philippine national media,mindanews.com,https://www.mindanews.com/feed/,Live (RSS),False,100,0,2026-11-30T12:20+08:00
+PH-MED-14,PortCalls Asia,Philippines,Specialist trade & maritime media,portcalls.com,https://portcalls.com/feed/,Live (RSS),False,33,3,2026-11-30T12:20+08:00
+INT-WIRE-01,Reuters,International,International news agency,reuters.com,,Live,False,26,0,2026-11-30T12:20+08:00
+INT-WIRE-02,Associated Press,International,International news agency,apnews.com,,Live,False,200,0,2026-11-30T12:20+08:00
+INT-WIRE-03,AFP via France 24,International,International news agency,france24.com,,Live,False,3,0,2026-11-30T12:20+08:00
+INT-WIRE-04,Bernama,Malaysia,International news agency,bernama.com,,Live,False,23,0,2026-11-30T12:20+08:00
+INT-WIRE-05,Kyodo News,Japan,International news agency,kyodonews.net,,Live,False,0,0,2026-11-30T12:20+08:00
+INT-WIRE-06,Yonhap News Agency,South Korea,International news agency,yna.co.kr,,Live,False,2,0,2026-11-30T12:20+08:00
+INT-WIRE-07,Focus Taiwan (CNA),Taiwan,International news agency,focustaiwan.tw,,Live,False,0,0,2026-11-30T12:20+08:00
+INT-MED-01,BBC News,United Kingdom,International media,bbc.com,,Live,False,43,0,2026-11-30T12:20+08:00
+INT-MED-02,Al Jazeera,Qatar,International media,aljazeera.com,,Live,False,24,0,2026-11-30T12:20+08:00
+INT-MED-03,South China Morning Post,Hong Kong,International media,scmp.com,,Live,False,23,0,2026-11-30T12:20+08:00
+INT-MED-04,The Straits Times,Singapore,International media,straitstimes.com,,Live,False,95,0,2026-11-30T12:20+08:00
+INT-MED-05,CNA (Channel NewsAsia),Singapore,International media,channelnewsasia.com,,Live,False,28,0,2026-11-30T12:20+08:00
+INT-MED-06,The Star (Malaysia),Malaysia,International media,thestar.com.my,,Live,False,179,1,2026-11-30T12:20+08:00
+INT-MED-07,New Straits Times,Malaysia,International media,nst.com.my,,Live,False,202,0,2026-11-30T12:20+08:00
+INT-MED-08,Bangkok Post,Thailand,International media,bangkokpost.com,,Live,False,4,0,2026-11-30T12:20+08:00
+INT-MED-09,VnExpress International,Vietnam,International media,vnexpress.net,,Live,False,2,0,2026-11-30T12:20+08:00
+INT-MED-10,The Japan Times,Japan,International media,japantimes.co.jp,,Live,False,2,0,2026-11-30T12:20+08:00
+INT-MED-11,The Korea Herald,South Korea,International media,koreaherald.com,,Live,False,4,0,2026-11-30T12:20+08:00
+INT-MED-12,ABC News (Australia),Australia,International media,abc.net.au,,Live,False,8,0,2026-11-30T12:20+08:00
+INT-MED-13,The Guardian,United Kingdom,International media,theguardian.com,,Live,False,25,0,2026-11-30T12:20+08:00
+INT-MED-14,The New York Times,United States,International media,nytimes.com,,Live,False,24,0,2026-11-30T12:20+08:00
+INT-MED-15,Arab News,Saudi Arabia,International media,arabnews.com,,Live,False,60,0,2026-11-30T12:20+08:00
+INT-MED-16,Arab News Pakistan,Pakistan,International media,arabnews.pk,,Live,False,6,1,2026-11-30T12:20+08:00
+INT-MED-17,Gulf News,United Arab Emirates,International media,gulfnews.com,,Live,False,30,0,2026-11-30T12:20+08:00
+INT-MED-18,Khaleej Times,United Arab Emirates,International media,khaleejtimes.com,,Live,False,200,0,2026-11-30T12:20+08:00
+INT-MED-19,The Jakarta Post,Indonesia,International media,thejakartapost.com,,Live,False,37,0,2026-11-30T12:20+08:00
+INT-MED-20,Taipei Times,Taiwan,International media,taipeitimes.com,,Live,False,2,0,2026-11-30T12:20+08:00
+INT-GOV-01,UN Office on Drugs and Crime (UNODC),International,Foreign government & international body,unodc.org,,Live,False,6,0,2026-11-30T12:20+08:00
+INT-GOV-02,World Customs Organization (WCO) news,International,Foreign government & international body,wcoomd.org,,Live,False,0,0,2026-11-30T12:20+08:00
+INT-GOV-03,INTERPOL,International,Foreign government & international body,interpol.int,,Live,False,0,0,2026-11-30T12:20+08:00
+INT-GOV-04,U.S. Customs and Border Protection,United States,Foreign government & international body,cbp.gov,,Live,False,0,0,2026-11-30T12:20+08:00
+INT-GOV-05,U.S. Department of Justice,United States,Foreign government & international body,justice.gov,,Live,False,2,0,2026-11-30T12:20+08:00
+INT-GOV-06,Australian Border Force,Australia,Foreign government & international body,abf.gov.au,,Live,False,2,0,2026-11-30T12:20+08:00
+INT-GOV-07,Australian Federal Police,Australia,Foreign government & international body,afp.gov.au,,Live,False,10,0,2026-11-30T12:20+08:00
+INT-GOV-08,Hong Kong SAR Government press releases (incl. Customs),Hong Kong,Foreign government & international body,info.gov.hk,,Live,False,12,0,2026-11-30T12:20+08:00
+INT-GOV-09,Royal Malaysian Customs Department,Malaysia,Foreign government & international body,customs.gov.my,,Live,False,0,0,2026-11-30T12:20+08:00
+INT-GOV-10,Central Narcotics Bureau (Singapore),Singapore,Foreign government & international body,cnb.gov.sg,,Live,False,2,0,2026-11-30T12:20+08:00
+INT-GOV-11,UK Government (Border Force),United Kingdom,Foreign government & international body,gov.uk,,Live,False,30,0,2026-11-30T12:20+08:00
+INT-GOV-12,New Zealand Customs Service,New Zealand,Foreign government & international body,customs.govt.nz,,Live,False,0,0,2026-11-30T12:20+08:00
+INT-GOV-13,Europol,International,Foreign government & international body,europol.europa.eu,,Live,False,0,0,2026-11-30T12:20+08:00
+W-EU-01,Deutsche Welle,Germany,International media,dw.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-02,Euronews,International,International media,euronews.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-03,The Independent,United Kingdom,International media,independent.co.uk,,Live,False,1,0,2026-11-30T12:20+08:00
+W-EU-04,The Telegraph,United Kingdom,International media,telegraph.co.uk,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-05,Sky News,United Kingdom,International media,news.sky.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-06,The Irish Times,Ireland,International media,irishtimes.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-07,RTÉ,Ireland,International media,rte.ie,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-08,NL Times,Netherlands,International media,nltimes.nl,,Live,False,1,0,2026-11-30T12:20+08:00
+W-EU-09,DutchNews,Netherlands,International media,dutchnews.nl,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-10,The Brussels Times,Belgium,International media,brusselstimes.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-11,ANSA,Italy,International news agency,ansa.it,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-12,Kathimerini,Greece,International media,ekathimerini.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-13,Kyiv Independent,Ukraine,International media,kyivindependent.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-14,SWI swissinfo.ch,Switzerland,International media,swissinfo.ch,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-15,RFE/RL,International,International media,rferl.org,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-16,Politico Europe,International,International media,politico.eu,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-17,The Local,International,International media,thelocal.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-18,Anadolu Agency,Turkey,International news agency,aa.com.tr,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-EU-19,Hürriyet Daily News,Turkey,International media,hurriyetdailynews.com,,Live,False,1,0,2026-11-30T12:20+08:00
+W-AM-01,CNN,United States,International media,cnn.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-02,The Washington Post,United States,International media,washingtonpost.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-03,NBC News,United States,International media,nbcnews.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-04,CBS News,United States,International media,cbsnews.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-05,NPR,United States,International media,npr.org,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-06,Los Angeles Times,United States,International media,latimes.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-07,Bloomberg,United States,International media,bloomberg.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-08,Financial Times,United Kingdom,International media,ft.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-09,CBC News,Canada,International media,cbc.ca,,Live,False,1,0,2026-11-30T12:20+08:00
+W-AM-10,The Globe and Mail,Canada,International media,theglobeandmail.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-11,MercoPress,International,International media,en.mercopress.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-12,Buenos Aires Times,Argentina,International media,batimes.com.ar,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-13,The Tico Times,Costa Rica,International media,ticotimes.net,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-14,Fox News,United States,International media,foxnews.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-15,ABC News (US),United States,International media,abcnews.go.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AM-16,USA Today,United States,International media,usatoday.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-01,Sydney Morning Herald,Australia,International media,smh.com.au,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-02,The Age,Australia,International media,theage.com.au,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-03,NZ Herald,New Zealand,International media,nzherald.co.nz,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-04,RNZ,New Zealand,International media,rnz.co.nz,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-05,Stuff,New Zealand,International media,stuff.co.nz,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-06,The Times of India,India,International media,indiatimes.com,,Live,False,6,1,2026-11-30T12:20+08:00
+W-AP-07,Hindustan Times,India,International media,hindustantimes.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-08,The Hindu,India,International media,thehindu.com,,Live,False,2,0,2026-11-30T12:20+08:00
+W-AP-09,The Indian Express,India,International media,indianexpress.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-10,NDTV,India,International media,ndtv.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-11,Dawn,Pakistan,International media,dawn.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-12,The Daily Star,Bangladesh,International media,thedailystar.net,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-13,Daily Mirror,Sri Lanka,International media,dailymirror.lk,,Live,False,1,0,2026-11-30T12:20+08:00
+W-AP-14,The Kathmandu Post,Nepal,International media,kathmandupost.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-15,The Mainichi,Japan,International media,mainichi.jp,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-16,Nikkei Asia,Japan,International media,asia.nikkei.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-17,The Korea Times,South Korea,International media,koreatimes.co.kr,,Live,False,1,0,2026-11-30T12:20+08:00
+W-AP-18,Korea JoongAng Daily,South Korea,International media,koreajoongangdaily.joins.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-19,The Standard (HK),Hong Kong,International media,thestandard.com.hk,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-20,RTHK,Hong Kong,International media,rthk.hk,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-21,Taiwan News,Taiwan,International media,taiwannews.com.tw,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-22,Viet Nam News,Vietnam,International media,vietnamnews.vn,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-23,Tuoi Tre News,Vietnam,International media,tuoitrenews.vn,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-24,The Nation Thailand,Thailand,International media,nationthailand.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-25,Khmer Times,Cambodia,International media,khmertimeskh.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-26,The Phnom Penh Post,Cambodia,International media,phnompenhpost.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-27,The Irrawaddy,Myanmar,International media,irrawaddy.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-28,ANTARA News,Indonesia,International news agency,antaranews.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-29,Tempo English,Indonesia,International media,tempo.co,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-30,Malay Mail,Malaysia,International media,malaymail.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-31,Free Malaysia Today,Malaysia,International media,freemalaysiatoday.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-32,TODAY (Singapore),Singapore,International media,todayonline.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-33,Borneo Post,Malaysia,International media,theborneopost.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-34,Daily Express (Sabah),Malaysia,International media,dailyexpress.com.my,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AP-36,Guam Pacific Daily News,United States,International media,guampdn.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-ME-01,The National (UAE),United Arab Emirates,International media,thenationalnews.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-ME-02,The Times of Israel,Israel,International media,timesofisrael.com,,Live,False,1,0,2026-11-30T12:20+08:00
+W-ME-03,Gulf Times,Qatar,International media,gulf-times.com,,Live,False,2,0,2026-11-30T12:20+08:00
+W-ME-04,Saudi Gazette,Saudi Arabia,International media,saudigazette.com.sa,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AF-01,News24,South Africa,International media,news24.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AF-02,TimesLIVE,South Africa,International media,timeslive.co.za,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AF-03,Nation (Kenya),Kenya,International media,nation.africa,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AF-04,Premium Times,Nigeria,International media,premiumtimesng.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AF-05,Punch,Nigeria,International media,punchng.com,,Live,False,2,0,2026-11-30T12:20+08:00
+W-AF-06,The Guardian Nigeria,Nigeria,International media,guardian.ng,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AF-07,Graphic Online,Ghana,International media,graphic.com.gh,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AF-08,The EastAfrican,Kenya,International media,theeastafrican.co.ke,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AF-09,Africanews,International,International media,africanews.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-AF-10,Sahara Reporters,Nigeria,International media,saharareporters.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-SP-01,InSight Crime,International,Specialist trade & maritime media,insightcrime.org,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-SP-02,OCCRP,International,Specialist trade & maritime media,occrp.org,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-SP-03,The Maritime Executive,International,Specialist trade & maritime media,maritime-executive.com,,Live,False,1,0,2026-11-30T12:20+08:00
+W-SP-04,TRAFFIC (wildlife trade monitoring),International,Specialist trade & maritime media,traffic.org,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-SP-05,Mongabay,International,Specialist trade & maritime media,mongabay.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+W-SP-06,Splash247,International,Specialist trade & maritime media,splash247.com,,Searched via news index,False,0,0,2026-11-30T12:20+08:00
+AUTO-inp.polri.go.id,inp.polri.go.id,Indonesia,Foreign government & international body,inp.polri.go.id,,Live,True,1,0,2026-11-30T12:20+08:00

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T10:25+08:00",
+ "generated": "2026-11-30T12:20+08:00",
  "rows": [
   {
    "id": "PH-GOV-01",
@@ -11,9 +11,10 @@
     "https://customs.gov.ph/feed/"
    ],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-02",
@@ -23,9 +24,10 @@
    "domain": "pdea.gov.ph",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-03",
@@ -35,9 +37,10 @@
    "domain": "pna.gov.ph",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 40,
-   "records": 2,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "auto": false,
+   "articles_scanned": 55,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-04",
@@ -47,9 +50,10 @@
    "domain": "pco.gov.ph",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-05",
@@ -59,9 +63,10 @@
    "domain": "coastguard.gov.ph",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-06",
@@ -71,9 +76,10 @@
    "domain": "pnp.gov.ph",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-07",
@@ -83,9 +89,10 @@
    "domain": "da.gov.ph",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 2,
+   "auto": false,
+   "articles_scanned": 3,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-08",
@@ -95,9 +102,10 @@
    "domain": "dof.gov.ph",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-09",
@@ -107,9 +115,10 @@
    "domain": "nbi.gov.ph",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-10",
@@ -119,9 +128,10 @@
    "domain": "navy.mil.ph",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-11",
@@ -131,9 +141,10 @@
    "domain": "ppa.com.ph",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-12",
@@ -143,9 +154,10 @@
    "domain": "bfar.da.gov.ph",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-GOV-13",
@@ -155,9 +167,10 @@
    "domain": "denr.gov.ph",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-01",
@@ -169,9 +182,10 @@
     "https://newsinfo.inquirer.net/feed"
    ],
    "status": "Live (RSS)",
-   "articles_scanned": 238,
-   "records": 14,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "auto": false,
+   "articles_scanned": 356,
+   "records": 7,
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-02",
@@ -183,9 +197,10 @@
     "https://www.philstar.com/rss/nation"
    ],
    "status": "Live (RSS)",
-   "articles_scanned": 127,
+   "auto": false,
+   "articles_scanned": 189,
    "records": 6,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-03",
@@ -195,9 +210,10 @@
    "domain": "mb.com.ph",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 18,
+   "auto": false,
+   "articles_scanned": 26,
    "records": 13,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-04",
@@ -209,9 +225,10 @@
     "https://data.gmanetwork.com/gno/rss/news/nation/feed.xml"
    ],
    "status": "Live (RSS)",
-   "articles_scanned": 54,
+   "auto": false,
+   "articles_scanned": 79,
    "records": 3,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-05",
@@ -221,9 +238,10 @@
    "domain": "abs-cbn.com",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 49,
+   "auto": false,
+   "articles_scanned": 75,
    "records": 1,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-06",
@@ -235,9 +253,10 @@
     "https://www.rappler.com/feed/"
    ],
    "status": "Live (RSS)",
-   "articles_scanned": 30,
+   "auto": false,
+   "articles_scanned": 45,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-07",
@@ -249,9 +268,10 @@
     "https://www.manilatimes.net/news/feed/"
    ],
    "status": "Live (RSS)",
-   "articles_scanned": 179,
-   "records": 6,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "auto": false,
+   "articles_scanned": 262,
+   "records": 3,
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-08",
@@ -261,9 +281,10 @@
    "domain": "tribune.net.ph",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 224,
-   "records": 27,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "auto": false,
+   "articles_scanned": 318,
+   "records": 21,
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-09",
@@ -273,9 +294,10 @@
    "domain": "sunstar.com.ph",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 10,
+   "auto": false,
+   "articles_scanned": 15,
    "records": 6,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-10",
@@ -287,9 +309,10 @@
     "https://www.bworldonline.com/feed/"
    ],
    "status": "Live (RSS)",
-   "articles_scanned": 72,
+   "auto": false,
+   "articles_scanned": 108,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-11",
@@ -301,9 +324,10 @@
     "https://businessmirror.com.ph/feed/"
    ],
    "status": "Live",
-   "articles_scanned": 162,
+   "auto": false,
+   "articles_scanned": 245,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-12",
@@ -313,9 +337,10 @@
    "domain": "news.tv5.com.ph",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 4,
+   "auto": false,
+   "articles_scanned": 7,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-13",
@@ -327,9 +352,10 @@
     "https://www.mindanews.com/feed/"
    ],
    "status": "Live (RSS)",
-   "articles_scanned": 50,
+   "auto": false,
+   "articles_scanned": 100,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "PH-MED-14",
@@ -341,9 +367,10 @@
     "https://portcalls.com/feed/"
    ],
    "status": "Live (RSS)",
-   "articles_scanned": 22,
+   "auto": false,
+   "articles_scanned": 33,
    "records": 3,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-WIRE-01",
@@ -353,9 +380,10 @@
    "domain": "reuters.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 26,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-WIRE-02",
@@ -365,9 +393,10 @@
    "domain": "apnews.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 200,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-WIRE-03",
@@ -377,9 +406,10 @@
    "domain": "france24.com",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 2,
+   "auto": false,
+   "articles_scanned": 3,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-WIRE-04",
@@ -389,9 +419,10 @@
    "domain": "bernama.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 23,
-   "records": 1,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-WIRE-05",
@@ -401,9 +432,10 @@
    "domain": "kyodonews.net",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-WIRE-06",
@@ -413,9 +445,10 @@
    "domain": "yna.co.kr",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 2,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-WIRE-07",
@@ -425,9 +458,10 @@
    "domain": "focustaiwan.tw",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-01",
@@ -437,9 +471,10 @@
    "domain": "bbc.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 43,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-02",
@@ -449,9 +484,10 @@
    "domain": "aljazeera.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 24,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-03",
@@ -461,9 +497,10 @@
    "domain": "scmp.com",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 22,
+   "auto": false,
+   "articles_scanned": 23,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-04",
@@ -473,9 +510,10 @@
    "domain": "straitstimes.com",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 90,
+   "auto": false,
+   "articles_scanned": 95,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-05",
@@ -485,9 +523,10 @@
    "domain": "channelnewsasia.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 28,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-06",
@@ -497,9 +536,10 @@
    "domain": "thestar.com.my",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 178,
+   "auto": false,
+   "articles_scanned": 179,
    "records": 1,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-07",
@@ -509,9 +549,10 @@
    "domain": "nst.com.my",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 200,
+   "auto": false,
+   "articles_scanned": 202,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-08",
@@ -521,9 +562,10 @@
    "domain": "bangkokpost.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 4,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-09",
@@ -533,9 +575,10 @@
    "domain": "vnexpress.net",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 2,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-10",
@@ -545,9 +588,10 @@
    "domain": "japantimes.co.jp",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 2,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-11",
@@ -557,9 +601,10 @@
    "domain": "koreaherald.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 4,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-12",
@@ -569,9 +614,10 @@
    "domain": "abc.net.au",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 8,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-13",
@@ -581,9 +627,10 @@
    "domain": "theguardian.com",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 24,
+   "auto": false,
+   "articles_scanned": 25,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-14",
@@ -593,9 +640,10 @@
    "domain": "nytimes.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 24,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-15",
@@ -605,9 +653,10 @@
    "domain": "arabnews.com",
    "feeds": [],
    "status": "Live",
-   "articles_scanned": 59,
+   "auto": false,
+   "articles_scanned": 60,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-16",
@@ -617,9 +666,10 @@
    "domain": "arabnews.pk",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 6,
    "records": 1,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-17",
@@ -629,9 +679,10 @@
    "domain": "gulfnews.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 30,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-18",
@@ -641,9 +692,10 @@
    "domain": "khaleejtimes.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 200,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-19",
@@ -653,9 +705,10 @@
    "domain": "thejakartapost.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 37,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-MED-20",
@@ -665,9 +718,10 @@
    "domain": "taipeitimes.com",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 2,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-01",
@@ -677,9 +731,10 @@
    "domain": "unodc.org",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 6,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-02",
@@ -689,9 +744,10 @@
    "domain": "wcoomd.org",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-03",
@@ -701,9 +757,10 @@
    "domain": "interpol.int",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-04",
@@ -713,9 +770,10 @@
    "domain": "cbp.gov",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-05",
@@ -725,9 +783,10 @@
    "domain": "justice.gov",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 2,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-06",
@@ -737,9 +796,10 @@
    "domain": "abf.gov.au",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 2,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-07",
@@ -749,9 +809,10 @@
    "domain": "afp.gov.au",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 10,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-08",
@@ -761,9 +822,10 @@
    "domain": "info.gov.hk",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 12,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-09",
@@ -773,9 +835,10 @@
    "domain": "customs.gov.my",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-10",
@@ -785,9 +848,10 @@
    "domain": "cnb.gov.sg",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 2,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-11",
@@ -797,9 +861,10 @@
    "domain": "gov.uk",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 30,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-12",
@@ -809,9 +874,10 @@
    "domain": "customs.govt.nz",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
   },
   {
    "id": "INT-GOV-13",
@@ -821,9 +887,1193 @@
    "domain": "europol.europa.eu",
    "feeds": [],
    "status": "Live",
+   "auto": false,
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-11-30T10:25+08:00"
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-01",
+   "name": "Deutsche Welle",
+   "country": "Germany",
+   "type": "International media",
+   "domain": "dw.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-02",
+   "name": "Euronews",
+   "country": "International",
+   "type": "International media",
+   "domain": "euronews.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-03",
+   "name": "The Independent",
+   "country": "United Kingdom",
+   "type": "International media",
+   "domain": "independent.co.uk",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 1,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-04",
+   "name": "The Telegraph",
+   "country": "United Kingdom",
+   "type": "International media",
+   "domain": "telegraph.co.uk",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-05",
+   "name": "Sky News",
+   "country": "United Kingdom",
+   "type": "International media",
+   "domain": "news.sky.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-06",
+   "name": "The Irish Times",
+   "country": "Ireland",
+   "type": "International media",
+   "domain": "irishtimes.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-07",
+   "name": "RTÉ",
+   "country": "Ireland",
+   "type": "International media",
+   "domain": "rte.ie",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-08",
+   "name": "NL Times",
+   "country": "Netherlands",
+   "type": "International media",
+   "domain": "nltimes.nl",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 1,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-09",
+   "name": "DutchNews",
+   "country": "Netherlands",
+   "type": "International media",
+   "domain": "dutchnews.nl",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-10",
+   "name": "The Brussels Times",
+   "country": "Belgium",
+   "type": "International media",
+   "domain": "brusselstimes.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-11",
+   "name": "ANSA",
+   "country": "Italy",
+   "type": "International news agency",
+   "domain": "ansa.it",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-12",
+   "name": "Kathimerini",
+   "country": "Greece",
+   "type": "International media",
+   "domain": "ekathimerini.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-13",
+   "name": "Kyiv Independent",
+   "country": "Ukraine",
+   "type": "International media",
+   "domain": "kyivindependent.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-14",
+   "name": "SWI swissinfo.ch",
+   "country": "Switzerland",
+   "type": "International media",
+   "domain": "swissinfo.ch",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-15",
+   "name": "RFE/RL",
+   "country": "International",
+   "type": "International media",
+   "domain": "rferl.org",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-16",
+   "name": "Politico Europe",
+   "country": "International",
+   "type": "International media",
+   "domain": "politico.eu",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-17",
+   "name": "The Local",
+   "country": "International",
+   "type": "International media",
+   "domain": "thelocal.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-18",
+   "name": "Anadolu Agency",
+   "country": "Turkey",
+   "type": "International news agency",
+   "domain": "aa.com.tr",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-EU-19",
+   "name": "Hürriyet Daily News",
+   "country": "Turkey",
+   "type": "International media",
+   "domain": "hurriyetdailynews.com",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 1,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-01",
+   "name": "CNN",
+   "country": "United States",
+   "type": "International media",
+   "domain": "cnn.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-02",
+   "name": "The Washington Post",
+   "country": "United States",
+   "type": "International media",
+   "domain": "washingtonpost.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-03",
+   "name": "NBC News",
+   "country": "United States",
+   "type": "International media",
+   "domain": "nbcnews.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-04",
+   "name": "CBS News",
+   "country": "United States",
+   "type": "International media",
+   "domain": "cbsnews.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-05",
+   "name": "NPR",
+   "country": "United States",
+   "type": "International media",
+   "domain": "npr.org",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-06",
+   "name": "Los Angeles Times",
+   "country": "United States",
+   "type": "International media",
+   "domain": "latimes.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-07",
+   "name": "Bloomberg",
+   "country": "United States",
+   "type": "International media",
+   "domain": "bloomberg.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-08",
+   "name": "Financial Times",
+   "country": "United Kingdom",
+   "type": "International media",
+   "domain": "ft.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-09",
+   "name": "CBC News",
+   "country": "Canada",
+   "type": "International media",
+   "domain": "cbc.ca",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 1,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-10",
+   "name": "The Globe and Mail",
+   "country": "Canada",
+   "type": "International media",
+   "domain": "theglobeandmail.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-11",
+   "name": "MercoPress",
+   "country": "International",
+   "type": "International media",
+   "domain": "en.mercopress.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-12",
+   "name": "Buenos Aires Times",
+   "country": "Argentina",
+   "type": "International media",
+   "domain": "batimes.com.ar",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-13",
+   "name": "The Tico Times",
+   "country": "Costa Rica",
+   "type": "International media",
+   "domain": "ticotimes.net",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-14",
+   "name": "Fox News",
+   "country": "United States",
+   "type": "International media",
+   "domain": "foxnews.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-15",
+   "name": "ABC News (US)",
+   "country": "United States",
+   "type": "International media",
+   "domain": "abcnews.go.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AM-16",
+   "name": "USA Today",
+   "country": "United States",
+   "type": "International media",
+   "domain": "usatoday.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-01",
+   "name": "Sydney Morning Herald",
+   "country": "Australia",
+   "type": "International media",
+   "domain": "smh.com.au",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-02",
+   "name": "The Age",
+   "country": "Australia",
+   "type": "International media",
+   "domain": "theage.com.au",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-03",
+   "name": "NZ Herald",
+   "country": "New Zealand",
+   "type": "International media",
+   "domain": "nzherald.co.nz",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-04",
+   "name": "RNZ",
+   "country": "New Zealand",
+   "type": "International media",
+   "domain": "rnz.co.nz",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-05",
+   "name": "Stuff",
+   "country": "New Zealand",
+   "type": "International media",
+   "domain": "stuff.co.nz",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-06",
+   "name": "The Times of India",
+   "country": "India",
+   "type": "International media",
+   "domain": "indiatimes.com",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 6,
+   "records": 1,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-07",
+   "name": "Hindustan Times",
+   "country": "India",
+   "type": "International media",
+   "domain": "hindustantimes.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-08",
+   "name": "The Hindu",
+   "country": "India",
+   "type": "International media",
+   "domain": "thehindu.com",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 2,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-09",
+   "name": "The Indian Express",
+   "country": "India",
+   "type": "International media",
+   "domain": "indianexpress.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-10",
+   "name": "NDTV",
+   "country": "India",
+   "type": "International media",
+   "domain": "ndtv.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-11",
+   "name": "Dawn",
+   "country": "Pakistan",
+   "type": "International media",
+   "domain": "dawn.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-12",
+   "name": "The Daily Star",
+   "country": "Bangladesh",
+   "type": "International media",
+   "domain": "thedailystar.net",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-13",
+   "name": "Daily Mirror",
+   "country": "Sri Lanka",
+   "type": "International media",
+   "domain": "dailymirror.lk",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 1,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-14",
+   "name": "The Kathmandu Post",
+   "country": "Nepal",
+   "type": "International media",
+   "domain": "kathmandupost.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-15",
+   "name": "The Mainichi",
+   "country": "Japan",
+   "type": "International media",
+   "domain": "mainichi.jp",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-16",
+   "name": "Nikkei Asia",
+   "country": "Japan",
+   "type": "International media",
+   "domain": "asia.nikkei.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-17",
+   "name": "The Korea Times",
+   "country": "South Korea",
+   "type": "International media",
+   "domain": "koreatimes.co.kr",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 1,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-18",
+   "name": "Korea JoongAng Daily",
+   "country": "South Korea",
+   "type": "International media",
+   "domain": "koreajoongangdaily.joins.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-19",
+   "name": "The Standard (HK)",
+   "country": "Hong Kong",
+   "type": "International media",
+   "domain": "thestandard.com.hk",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-20",
+   "name": "RTHK",
+   "country": "Hong Kong",
+   "type": "International media",
+   "domain": "rthk.hk",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-21",
+   "name": "Taiwan News",
+   "country": "Taiwan",
+   "type": "International media",
+   "domain": "taiwannews.com.tw",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-22",
+   "name": "Viet Nam News",
+   "country": "Vietnam",
+   "type": "International media",
+   "domain": "vietnamnews.vn",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-23",
+   "name": "Tuoi Tre News",
+   "country": "Vietnam",
+   "type": "International media",
+   "domain": "tuoitrenews.vn",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-24",
+   "name": "The Nation Thailand",
+   "country": "Thailand",
+   "type": "International media",
+   "domain": "nationthailand.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-25",
+   "name": "Khmer Times",
+   "country": "Cambodia",
+   "type": "International media",
+   "domain": "khmertimeskh.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-26",
+   "name": "The Phnom Penh Post",
+   "country": "Cambodia",
+   "type": "International media",
+   "domain": "phnompenhpost.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-27",
+   "name": "The Irrawaddy",
+   "country": "Myanmar",
+   "type": "International media",
+   "domain": "irrawaddy.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-28",
+   "name": "ANTARA News",
+   "country": "Indonesia",
+   "type": "International news agency",
+   "domain": "antaranews.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-29",
+   "name": "Tempo English",
+   "country": "Indonesia",
+   "type": "International media",
+   "domain": "tempo.co",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-30",
+   "name": "Malay Mail",
+   "country": "Malaysia",
+   "type": "International media",
+   "domain": "malaymail.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-31",
+   "name": "Free Malaysia Today",
+   "country": "Malaysia",
+   "type": "International media",
+   "domain": "freemalaysiatoday.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-32",
+   "name": "TODAY (Singapore)",
+   "country": "Singapore",
+   "type": "International media",
+   "domain": "todayonline.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-33",
+   "name": "Borneo Post",
+   "country": "Malaysia",
+   "type": "International media",
+   "domain": "theborneopost.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-34",
+   "name": "Daily Express (Sabah)",
+   "country": "Malaysia",
+   "type": "International media",
+   "domain": "dailyexpress.com.my",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AP-36",
+   "name": "Guam Pacific Daily News",
+   "country": "United States",
+   "type": "International media",
+   "domain": "guampdn.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-ME-01",
+   "name": "The National (UAE)",
+   "country": "United Arab Emirates",
+   "type": "International media",
+   "domain": "thenationalnews.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-ME-02",
+   "name": "The Times of Israel",
+   "country": "Israel",
+   "type": "International media",
+   "domain": "timesofisrael.com",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 1,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-ME-03",
+   "name": "Gulf Times",
+   "country": "Qatar",
+   "type": "International media",
+   "domain": "gulf-times.com",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 2,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-ME-04",
+   "name": "Saudi Gazette",
+   "country": "Saudi Arabia",
+   "type": "International media",
+   "domain": "saudigazette.com.sa",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AF-01",
+   "name": "News24",
+   "country": "South Africa",
+   "type": "International media",
+   "domain": "news24.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AF-02",
+   "name": "TimesLIVE",
+   "country": "South Africa",
+   "type": "International media",
+   "domain": "timeslive.co.za",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AF-03",
+   "name": "Nation (Kenya)",
+   "country": "Kenya",
+   "type": "International media",
+   "domain": "nation.africa",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AF-04",
+   "name": "Premium Times",
+   "country": "Nigeria",
+   "type": "International media",
+   "domain": "premiumtimesng.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AF-05",
+   "name": "Punch",
+   "country": "Nigeria",
+   "type": "International media",
+   "domain": "punchng.com",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 2,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AF-06",
+   "name": "The Guardian Nigeria",
+   "country": "Nigeria",
+   "type": "International media",
+   "domain": "guardian.ng",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AF-07",
+   "name": "Graphic Online",
+   "country": "Ghana",
+   "type": "International media",
+   "domain": "graphic.com.gh",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AF-08",
+   "name": "The EastAfrican",
+   "country": "Kenya",
+   "type": "International media",
+   "domain": "theeastafrican.co.ke",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AF-09",
+   "name": "Africanews",
+   "country": "International",
+   "type": "International media",
+   "domain": "africanews.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-AF-10",
+   "name": "Sahara Reporters",
+   "country": "Nigeria",
+   "type": "International media",
+   "domain": "saharareporters.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-SP-01",
+   "name": "InSight Crime",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "insightcrime.org",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-SP-02",
+   "name": "OCCRP",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "occrp.org",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-SP-03",
+   "name": "The Maritime Executive",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "maritime-executive.com",
+   "feeds": [],
+   "status": "Live",
+   "auto": false,
+   "articles_scanned": 1,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-SP-04",
+   "name": "TRAFFIC (wildlife trade monitoring)",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "traffic.org",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-SP-05",
+   "name": "Mongabay",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "mongabay.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "W-SP-06",
+   "name": "Splash247",
+   "country": "International",
+   "type": "Specialist trade & maritime media",
+   "domain": "splash247.com",
+   "feeds": [],
+   "status": "Searched via news index",
+   "auto": false,
+   "articles_scanned": 0,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
+  },
+  {
+   "id": "AUTO-inp.polri.go.id",
+   "name": "inp.polri.go.id",
+   "country": "Indonesia",
+   "type": "Foreign government & international body",
+   "domain": "inp.polri.go.id",
+   "feeds": [],
+   "status": "Live",
+   "auto": true,
+   "articles_scanned": 1,
+   "records": 0,
+   "last_checked": "2026-11-30T12:20+08:00"
   }
  ]
 }
