@@ -1,0 +1,69 @@
+name: Update seizure data & deploy portal
+
+on:
+  schedule:
+    # GitHub cron runs in UTC. Philippine Time = UTC+8.
+    - cron: "0 16 * * *"   # 00:00 (12:00 AM) Asia/Manila
+    - cron: "0 4 * * *"    # 12:00 (12:00 PM) Asia/Manila
+  workflow_dispatch: {}     # "Run workflow" button for manual updates
+  push:
+    branches: [main]        # redeploy when pages or config are edited
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover tests
+      - name: Collect seizures from reputable sources
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional; leave unset for rule-based extraction
+        run: python collector/collect.py
+      - name: Commit updated data
+        run: |
+          git config user.name "boc-osint-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "data: scheduled update $(TZ=Asia/Manila date '+%Y-%m-%d %H:%M') PHT"
+            git push
+          fi
+
+  deploy:
+    needs: [collect]
+    if: always() && (needs.collect.result == 'success' || needs.collect.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main            # pick up the data commit made by the collect job
+      - uses: actions/configure-pages@v5
+      - name: Assemble site (public files only)
+        run: |
+          mkdir -p _site
+          cp -r index.html .nojekyll assets data seizure-register source-register _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
