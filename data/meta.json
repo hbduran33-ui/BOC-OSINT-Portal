@@ -1,0 +1,10 @@
+{
+ "last_updated": "2026-11-30T09:22+08:00",
+ "next_scheduled": "2026-11-30T12:00+08:00",
+ "schedule": "Daily at 00:00 and 12:00 Philippine Time (UTC+8)",
+ "records_total": 44,
+ "records_added_last_run": 0,
+ "candidates_last_run": 0,
+ "sources_total": 67,
+ "mode": "rebuild"
+}
