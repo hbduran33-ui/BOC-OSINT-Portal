@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>World Seizures — RMO OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=12" />
-  <script src="../assets/portal.js?v=12"></script>
+  <link rel="stylesheet" href="../assets/portal.css?v=15" />
+  <script src="../assets/portal.js?v=15"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
@@ -156,7 +156,7 @@
       const back = n => { const out = []; for (let i = 0; i < n; i++) { const d = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - i, 1)); out.push(d.toISOString().slice(0, 7)); } return out; };
       if (p === 'last3') return back(3);
       if (p === 'last12') return back(12);
-      if (p === 'all') return IDX.map(m => m.month);
+      if (p === 'all') return back(37);   // the whole 3-year window, every month
       if (p.startsWith('y')) return IDX.map(m => m.month).filter(m => m.startsWith(p.slice(1)));
       return [p.slice(1)];
     }
@@ -223,6 +223,7 @@
       const n = filtered.length;
       const val = filtered.reduce((s, r) => s + Number(r.value_usd || 0), 0);
       $('k-total').textContent = n.toLocaleString();
+      const per = $('f-period'); $('k-total-sub').textContent = `${per.options[per.selectedIndex] ? per.options[per.selectedIndex].text : ''} · with your filters`;
       $('k-countries').textContent = new Set(filtered.map(country).filter(Boolean)).size.toLocaleString();
       $('k-value').textContent = P.usd(val);
       const nv = filtered.filter(r => r.value_usd).length;
@@ -314,7 +315,9 @@
       PHROWS = d.rows.map(r => Object.assign(r, { scope: r.scope || 'Philippines', seizure_country: r.seizure_country || 'Philippines', value_usd: r.value_usd ?? (r.value_php ? r.value_php * 0.0172 : null) }));
       IDX = w.months || [];
       if (IDX.length) $('dl-month').href = `../data/world/${IDX[0].month}.csv`; else $('dl-month').style.display = 'none';
-      periods(); load();
+      periods();
+      $('f-period').value = 'all';   // same 3-year window as the Overview
+      load();
     }).catch(e => { $('tbody').innerHTML = '<tr><td colspan="8" class="empty-note">Could not load data. Serve the folder over HTTP (e.g. GitHub Pages).</td></tr>'; console.error(e); });
     document.getElementById('rep-legend').innerHTML = P.repLegend();
     P.onTheme(() => rows && render());

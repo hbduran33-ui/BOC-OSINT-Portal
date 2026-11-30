@@ -40,7 +40,10 @@ GitHub Actions (cron 16:00 & 04:00 UTC = 00:00 & 12:00 PHT)
   └─ collector/collect.py
        1. reads collector/config/sources.json (the whitelist + topic queries)
        2. fetches direct RSS feeds, plus Google News RSS (Philippine queries: last 3 days;
-          world queries across 9 English-language editions: last 24 hours)
+          world queries across 17 English-language editions: last 24 hours; customs searches in
+          16 other languages); then a rotating slice of 180 worldwide sources is searched in its own
+          language (site: query, last 7 days) — the whole list of ~1,500 sources is covered every ~4 days.
+          Rotation position: data/rotation_state.json
        3. keeps only items from whitelisted publishers or official government websites (.gov, .gov.xx, .go.xx, ...)
        4. relevance filter → extraction (scope, country where seized, commodity, agency, value in any currency
           → approx. US$ and ₱, quantity, place → BOC district, origin, destination)
@@ -107,3 +110,11 @@ The portal keeps a **rolling 3-year window**. On every run, records whose seizur
 ## Data governance
 
 Every record comes from a publicly accessible report and links to it. **No restricted law-enforcement data is used or permitted.** That includes WCO CEN data, E2M or other BOC internal systems, and case files. `.gitignore` blocks common restricted-data file names. Values and quantities are as stated by the source, and districts for inland locations are approximate. Treat the register as open-source indicators, not official statistics.
+
+## Worldwide source register (credit)
+
+About 1,370 worldwide sources (customs, police and drug agencies, state news agencies, national media in 220
+countries and territories) build on the public **RDIPP OSINT Source Register** prepared by Sankha Karunasekara,
+Sri Lanka Customs (https://github.com/sankhaKarunasekara/RDIPP_OSINT). Entries marked Dead or DNS-failed there were
+left out; reputation tiers (A–D) were assigned by RMO. These sources carry `"origin": "RDIPP OSINT register"` in
+`collector/config/sources.json`. Headlines from local-language sources are stored in their original language.

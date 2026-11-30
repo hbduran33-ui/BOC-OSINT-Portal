@@ -4,20 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Source Register — RMO OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=12" />
-  <script src="../assets/portal.js?v=12"></script>
+  <link rel="stylesheet" href="../assets/portal.css?v=15" />
+  <script src="../assets/portal.js?v=15"></script>
 </head>
 <body>
   <div id="chrome" data-base=".." data-active="sources"></div>
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">Sources · checked at every update</div>
+      <div class="eyebrow">Sources · 220 countries &amp; territories · 140+ languages</div>
       <h1>Reputable Source Register</h1>
-      <p>The collector accepts reports only from the sources listed here: Philippine government agencies, Philippine national media,
-        international news agencies and media, specialist investigative outlets, and foreign government and international bodies.
-        Official government websites anywhere in the world (such as .gov, .gov.xx, .go.xx, .gouv.fr) are also accepted automatically
-        and appear here once they publish a seizure. Items from any other website are discarded.</p>
+      <p>The collector accepts reports only from the sources listed here: customs, police and drug agencies, state news agencies,
+        national newspapers and broadcasters, and specialist investigative outlets in every region. Philippine sources are searched at every
+        update; worldwide sources are searched in turn, a slice at each update, in their own language. Official government websites anywhere
+        (such as .gov, .gov.xx, .go.xx, .gouv.fr) are also accepted automatically. Items from any other website are discarded.</p>
+      <p class="sub" style="opacity:.85">Worldwide entries build on the public RDIPP OSINT Source Register prepared by Sankha Karunasekara (Sri Lanka Customs) —
+        <a href="https://github.com/sankhaKarunasekara/RDIPP_OSINT" target="_blank" rel="noopener" style="color:inherit">github.com/sankhaKarunasekara/RDIPP_OSINT</a>.
+        Unreachable entries were left out; reputation tiers were assigned by RMO.</p>
       <div class="hero-actions">
         <a class="btn btn-hero" href="#register">Browse sources ↓</a>
         <a class="btn btn-ghost" href="../data/sources.csv" download>Download CSV</a>
@@ -46,6 +49,8 @@
       <div class="filters">
         <div class="field"><label for="f-rep">Reputation</label><select id="f-rep"><option value="">All tiers</option></select></div>
         <div class="field"><label for="f-type">Source type</label><select id="f-type"><option value="">All types</option></select></div>
+        <div class="field"><label for="f-region">Region</label><select id="f-region"><option value="">All regions</option></select></div>
+        <div class="field"><label for="f-lang">Language</label><select id="f-lang"><option value="">All languages</option></select></div>
         <div class="field"><label for="f-country">Country</label><select id="f-country"><option value="">All countries</option></select></div>
         <div class="field"><label for="f-status">Status</label><select id="f-status"><option value="">All statuses</option></select></div>
         <div class="field" style="flex:2 1 240px"><label for="f-search">Search name or domain</label><input id="f-search" type="search" placeholder="e.g. Inquirer, gov.ph, Reuters…" /></div>
@@ -53,10 +58,11 @@
       </div>
       <div class="table-wrap">
         <table class="stack">
-          <thead><tr><th>ID</th><th>Source &amp; domain</th><th>Reputation</th><th>Type</th><th>Country</th><th>Status</th><th class="num">Items scanned</th><th class="num">Records</th><th>Portal</th></tr></thead>
+          <thead><tr><th>ID</th><th>Source &amp; domain</th><th>Reputation</th><th>Type</th><th>Country · language</th><th>Status</th><th class="num">Items scanned</th><th class="num">Records</th><th>Portal</th></tr></thead>
           <tbody id="tbody"><tr><td colspan="9" class="empty-note">Loading sources…</td></tr></tbody>
         </table>
       </div>
+      <div style="text-align:center;margin-top:12px"><button class="btn" id="more" style="display:none">Show more</button></div>
     </section>
 
   </main>
@@ -64,16 +70,17 @@
 
   <script>
     const P = PORTAL, $ = id => document.getElementById(id);
-    let D = null, filtered = [];
+    let D = null, filtered = [], limit = 100;
     function badge(s) {
       const l = (s || '').toLowerCase();
-      const cls = l.startsWith('live') ? 'pill pill-ok' : (l.includes('block') || l.includes('no recent') ? 'pill pill-warn' : (l.includes('not yet') ? 'pill' : 'pill pill-bad'));
+      const cls = l.startsWith('live') ? 'pill pill-ok' : (l.includes('block') || l.includes('no recent') ? 'pill pill-warn' : (l.includes('not yet') || l.includes('queued') ? 'pill' : 'pill pill-bad'));
       return `<span class="${cls}">${P.esc(s || 'Unknown')}</span>`;
     }
     function fill(id, vals) { const sel = $(id); [...new Set(vals.filter(Boolean))].sort().forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); }); }
     function apply() {
+      const rg = $('f-region').value, lg = $('f-lang').value;
       const t = $('f-type').value, c = $('f-country').value, s = $('f-status').value, rp = $('f-rep').value, q = $('f-search').value.trim().toLowerCase();
-      filtered = D.sources.filter(r => (!rp || r.reputation === rp) && (!t || r.type === t) && (!c || r.country === c) && (!s || r.status === s) && (!q || `${r.name} ${r.domain} ${r.id}`.toLowerCase().includes(q)));
+      filtered = D.sources.filter(r => (!rg || r.region === rg) && (!lg || r.language === lg) && (!rp || r.reputation === rp) && (!t || r.type === t) && (!c || r.country === c) && (!s || r.status === s) && (!q || `${r.name} ${r.domain} ${r.id}`.toLowerCase().includes(q)));
       const cnt = k => { const o = {}; filtered.forEach(r => o[r[k]] = (o[r[k]] || 0) + 1); return o; };
       $('k-total').textContent = filtered.length;
       $('k-countries').textContent = new Set(filtered.map(r => r.country)).size;
@@ -81,18 +88,23 @@
       $('k-rec').textContent = filtered.reduce((a, r) => a + (r.records || 0), 0).toLocaleString();
       P.bars($('chart-type'), cnt('reputation'), { selected: rp, onClick: k => { $('f-rep').value = rp === k ? '' : k; apply(); } });
       P.bars($('chart-status'), cnt('status'), { selected: s, onClick: k => { $('f-status').value = s === k ? '' : k; apply(); } });
-      $('tbody').innerHTML = filtered.map(r => `<tr>
+      const shown = filtered.slice(0, limit);
+      $('tbody').innerHTML = shown.map(r => `<tr>
         <td class="mono sub">${P.esc(r.id)}</td>
         <td><strong>${P.esc(r.name)}</strong><div class="sub">${P.esc(r.domain)}${r.feeds && r.feeds.length ? ' · RSS' : ''}${r.auto ? ' · <span class="pill">auto-accepted official site</span>' : ''}</div></td>
-        <td style="white-space:nowrap">${P.rep(r.reputation)}${P.esc((r.reputation || '').slice(4))}</td><td>${P.esc(r.type)}</td><td>${P.esc(r.country)}</td><td>${badge(r.status)}</td>
+        <td style="white-space:nowrap">${P.rep(r.reputation)}${P.esc((r.reputation || '').slice(4))}</td><td>${P.esc(r.type)}</td><td>${P.esc(r.country)}<div class="sub">${P.esc(r.region || '')}${r.language ? ' · ' + P.esc(r.language) : ''}</div></td><td>${badge(r.status)}</td>
         <td class="num">${(r.articles_scanned || 0).toLocaleString()}</td><td class="num">${(r.records || 0).toLocaleString()}</td>
         <td><a href="https://${P.esc(r.domain)}" target="_blank" rel="noopener">Visit ↗</a></td></tr>`).join('') || '<tr><td colspan="9" class="empty-note">No matching sources.</td></tr>';
+      $('more').style.display = filtered.length > limit ? '' : 'none';
+      $('more').textContent = `Show more (${(filtered.length - limit).toLocaleString()} remaining)`;
     }
-    ['f-rep', 'f-type', 'f-country', 'f-status'].forEach(id => $(id).addEventListener('change', apply));
-    $('f-search').addEventListener('input', apply);
-    $('btn-reset').addEventListener('click', () => { ['f-rep', 'f-type', 'f-country', 'f-status', 'f-search'].forEach(id => $(id).value = ''); apply(); });
-    $('btn-export').addEventListener('click', () => P.downloadCSV('rmo_osint_sources_filtered.csv', ['ID', 'Name', 'Domain', 'Reputation', 'Type', 'Country', 'Status', 'Items_scanned', 'Records', 'Last_checked'], filtered.map(r => [r.id, r.name, r.domain, r.reputation, r.type, r.country, r.status, r.articles_scanned, r.records, r.last_checked])));
-    P.loadData('..').then(d => { D = d; P.fillUpdateInfo(d.meta); fill('f-rep', d.sources.map(r => r.reputation)); fill('f-type', d.sources.map(r => r.type)); fill('f-country', d.sources.map(r => r.country)); fill('f-status', d.sources.map(r => r.status)); apply(); });
+    const reapply = () => { limit = 100; apply(); };
+    ['f-region', 'f-lang', 'f-rep', 'f-type', 'f-country', 'f-status'].forEach(id => $(id).addEventListener('change', reapply));
+    $('f-search').addEventListener('input', reapply);
+    $('more').addEventListener('click', () => { limit += 200; apply(); });
+    $('btn-reset').addEventListener('click', () => { ['f-region', 'f-lang', 'f-rep', 'f-type', 'f-country', 'f-status', 'f-search'].forEach(id => $(id).value = ''); apply(); });
+    $('btn-export').addEventListener('click', () => P.downloadCSV('rmo_osint_sources_filtered.csv', ['ID', 'Name', 'Domain', 'Reputation', 'Type', 'Country', 'Region', 'Language', 'Status', 'Items_scanned', 'Records', 'Last_checked'], filtered.map(r => [r.id, r.name, r.domain, r.reputation, r.type, r.country, r.region, r.language, r.status, r.articles_scanned, r.records, r.last_checked])));
+    P.loadData('..').then(d => { D = d; P.fillUpdateInfo(d.meta); fill('f-rep', d.sources.map(r => r.reputation)); fill('f-region', d.sources.map(r => r.region)); fill('f-lang', d.sources.map(r => r.language)); fill('f-type', d.sources.map(r => r.type)); fill('f-country', d.sources.map(r => r.country)); fill('f-status', d.sources.map(r => r.status)); apply(); });
     P.onTheme(() => D && apply());
   </script>
 </body>

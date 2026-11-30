@@ -1,0 +1,50 @@
+"""Same case reported from different angles must become one record; different seizures must stay separate."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "collector"))
+import collect as C  # noqa: E402
+import extract as X  # noqa: E402
+
+RATES = {k: v for k, v in json.load(open(ROOT / "collector/config/sources.json"))["usd_rates"].items() if not k.startswith("_")}
+
+
+def rec(i, date, headline, ph=True, country="Philippines"):
+    r = X.extract(headline, "", ph, country, RATES)
+    r.update(id=f"t{i}", date=date, year=int(date[:4]), month=date[:7], headline=headline, source_name=f"s{i}",
+             source_domain=f"s{i}.com", source_type="x", source_rep="C · Established national media",
+             url=f"https://s{i}.com/a", also_reported_by=[], method="auto (rules)", first_seen=date)
+    return r
+
+
+class DedupeTests(unittest.TestCase):
+    def test_laos_case_from_three_angles(self):
+        recs = [rec(1, "2026-10-11", "Filipino Arrested in Laos as Authorities Seize 521kg of Suspected Shabu"),
+                rec(2, "2026-10-10", "Filipino suspected of booking jet linked to 521-kg meth seizure in Laos"),
+                rec(3, "2026-10-09", "NCID: Filipino national paid US$49,500 to book private jet linked to 521kg meth seizure in Laos", False, "Malaysia")]
+        out, _ = C.dedupe_store(recs)
+        self.assertEqual(len(out), 1)
+        self.assertIn("Seize 521kg", out[0]["headline"])
+        self.assertIsNone(out[0]["value_usd"])          # the jet payment is not the seizure value
+
+    def test_laos_case_two_weeks_of_coverage_with_typo(self):
+        recs = [rec(1, "2026-10-01", "Laos police seize 521kg of methamphetamine from private jet bound for Manila carrying Filipino passenger"),
+                rec(2, "2026-10-11", "Filipino Arrested in Laos as Authorities Seize 521kg of Suspected Shabu"),
+                rec(3, "2026-10-14", "Filipino ex-pilot, compatriot linked to 52-kg Laos drug haul"),
+                rec(4, "2026-10-16", "PDEA links 521-kg Laos meth seizure to Filipino syndicate")]
+        out, _ = C.dedupe_store(recs)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["date"], "2026-10-01")
+
+    def test_different_seizures_stay_separate(self):
+        recs = [rec(1, "2026-10-12", "BOC seizes P30-M shabu at NAIA from Bangkok passenger"),
+                rec(2, "2026-10-13", "BOC seizes P12-M shabu at NAIA from Kuala Lumpur passenger")]
+        out, _ = C.dedupe_store(recs)
+        self.assertEqual(len(out), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

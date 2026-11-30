@@ -260,25 +260,59 @@ def tokens(s):
 
 
 def same_event(a, b):
+    """True when two reports describe the same seizure (possibly from different angles)."""
     try:
-        da, db = datetime.fromisoformat(a["date"]), datetime.fromisoformat(b["date"])
+        days = abs((datetime.fromisoformat(a["date"]) - datetime.fromisoformat(b["date"])).days)
     except ValueError:
         return False
-    if abs((da - db).days) > 4 or a["category"] != b["category"]:
+    rare = a.get("scope") == b.get("scope") == "From the Philippines"
+    qa, qb = a.get("qty_kg"), b.get("qty_kg")
+    same_qty = bool(qa and qb and abs(qa - qb) / max(qa, qb) <= 0.02)
+    # Big cases get follow-up coverage for weeks: same weight => allow 30 days; PH-origin cases abroad => 21 days.
+    window = 30 if (same_qty and qa >= 10) else (21 if rare else 4)
+    if days > window or a["category"] != b["category"]:
         return False
     if a.get("seizure_country") and b.get("seizure_country") and a["seizure_country"] != b["seizure_country"]:
         return False
-    va, vb = a.get("value_usd"), b.get("value_usd")
-    if va and vb:
-        # both state a value: same event only if the values agree
-        return abs(va - vb) / max(va, vb) < 0.03
-    qa, qb = a.get("qty_kg"), b.get("qty_kg")
-    if qa and qb and abs(qa - qb) / max(qa, qb) > 0.05:
-        return False
     if a.get("location") and b.get("location") and a["location"] != b["location"]:
+        return False
+    if same_qty:
+        return True                # same weight, same country, same commodity: same case
+    if qa and qb:
+        ratio = max(qa, qb) / min(qa, qb)
+        typo = rare and abs(ratio - 10) / 10 <= 0.02      # e.g. "52 kg" misreported for "521 kg"
+        if abs(qa - qb) / max(qa, qb) > 0.05 and not typo:
+            return False
+    va, vb = a.get("value_usd"), b.get("value_usd")
+    if va and vb and abs(va - vb) / max(va, vb) < 0.03:
+        return True
+    if rare:
+        return True                # PH-origin seizures abroad are rare: same country + commodity + week = same case
+    if va and vb:
         return False
     ta, tb = tokens(a["headline"]), tokens(b["headline"])
     return bool(ta and tb and len(ta & tb) / len(ta | tb) >= 0.6)
+
+
+def dedupe_store(store):
+    """Re-run the duplicate check over all stored records (rules may have improved since they were saved)."""
+    store.sort(key=lambda r: (r["date"], rank(r)))
+    out, by_date, merged = [], {}, 0
+    for r in store:
+        d0 = datetime.fromisoformat(r["date"])
+        near = [x for k in range(-30, 1) for x in by_date.get((d0 + timedelta(days=k)).date().isoformat(), [])]
+        hit = next((x for x in near if same_event(x, r)), None)
+        if hit:
+            m = merge(hit, r)
+            out[out.index(hit)] = m
+            lst = by_date[hit["date"]]
+            lst[lst.index(hit)] = m
+            merged += 1
+        else:
+            out.append(r)
+            by_date.setdefault(r["date"], []).append(r)
+    out.sort(key=lambda r: (r["date"], r.get("id", "")), reverse=True)
+    return out, merged
 
 
 def rank(r):
@@ -286,15 +320,27 @@ def rank(r):
     return "ABCD".index(rep[0]) if rep[:1] in "ABCD" and rep else 4 + TIER.get(r.get("source_type"), 5)
 
 
+SIDE_ANGLE_RE = re.compile(r"\bpaid\b|\bbook(?:ed|ing)?\b|\blinked to\b|\bsuspected of\b|\bprobe|\bregrets?\b|\bties?\b|\bbehind\b|\bwho\b|\bmastermind", re.I)
+
+
+def headline_score(r):
+    """Prefer headlines that report the seizure itself, with figures."""
+    h = r.get("headline", "")
+    return (2 if X.SEIZURE_RE.search(h.split(":")[-1][:60]) else 0) - (2 if SIDE_ANGLE_RE.search(h) else 0) + \
+        (1 if r.get("qty_kg") or r.get("quantity") else 0) + (1 if r.get("value_usd") else 0)
+
+
 def merge(primary, other):
-    """Keep the higher-tier source as primary; list the rest under also_reported_by."""
-    if rank(other) < rank(primary):
+    """Keep the higher-tier source as primary (ties: the more seizure-focused headline); list the rest under also_reported_by."""
+    if rank(other) < rank(primary) or (rank(other) == rank(primary) and headline_score(other) > headline_score(primary)):
         primary, other = dict(other), primary
         primary["also_reported_by"] = other.get("also_reported_by", []) + primary.get("also_reported_by", [])
         primary["id"] = other["id"]
         primary["first_seen"] = min(primary.get("first_seen", ""), other.get("first_seen", "")) or primary.get("first_seen", "")
         if other.get("method", "").startswith("manual"):
             primary["method"] = other["method"]
+    if other.get("date") and other["date"] < primary.get("date", "9999"):
+        primary["date"], primary["year"], primary["month"] = other["date"], other.get("year", primary.get("year")), other.get("month", primary.get("month"))
     seen = {primary["source_domain"]} | {x["domain"] for x in primary.get("also_reported_by", [])}
     for x in [{"name": other["source_name"], "domain": other["source_domain"], "url": other["url"]}] + other.get("also_reported_by", []):
         if x["domain"] not in seen:
@@ -375,7 +421,7 @@ def collect(cfg, fixtures=None, window=None, deadline=None):
     candidates = []
     jobs = []  # (kind, url, source_or_None)
     for s in sources:
-        if not window:
+        if not window and not s.get("rotate"):
             for f in s.get("feeds", []):
                 jobs.append(("feed", f, s))
         if s.get("ph_context"):
@@ -383,11 +429,32 @@ def collect(cfg, fixtures=None, window=None, deadline=None):
             jobs.append(("gnews-site", gnews(q, PH_EDITION), s))
     for q in cfg.get("topic_queries", []):
         jobs.append(("gnews-topic", gnews(f"{q} {ph_t}", PH_EDITION), None))
+    full = set(cfg.get("full_world_editions", [])) if not window else None
     for ed in world_editions:
         for q in cfg.get("ph_origin_queries", []):
             jobs.append(("gnews-origin", gnews(f"{q} {ph_t}", ed), None))
-        for q in cfg.get("world_queries", []):
+        wq = cfg.get("world_queries", []) if (full is None or ed[1] in full) else cfg.get("core_world_queries", cfg.get("world_queries", []))
+        for q in wq:
             jobs.append(("gnews-world", gnews(f"{q} {world_t}", ed), None))
+    langs = cfg.get("languages", {})
+    # Local-language searches (Spanish, Portuguese, French, Arabic, Chinese ...)
+    for lang, (hl, gl, ceid, _terms, qs) in langs.items():
+        for q in qs:
+            jobs.append(("gnews-world", gnews(f"{q} {world_t if not window else ph_t}", [hl, gl, ceid]), None))
+    # Rotating per-source searches: every worldwide source is visited in turn, a slice per run.
+    if not window and not fixtures:
+        pool = [s for s in sources if s.get("rotate")]
+        n = int(cfg.get("rotation_per_run", 180))
+        rot = load_json(DATA / "rotation_state.json", {"pos": 0})
+        pos = rot.get("pos", 0) % max(1, len(pool))
+        batch = (pool[pos:] + pool[:pos])[:n]
+        for s in batch:
+            for f in s.get("feeds", []):
+                jobs.append(("feed", f, s))
+            hl, gl, ceid, terms, _ = langs.get(s.get("language", "English"), langs.get("English", ["en-US", "US", "US:en", "(seized OR seizure OR customs)", []]))
+            jobs.append(("gnews-site", gnews(f'site:{s["domain"]} {terms} when:7d', [hl, gl, ceid]), s))
+        save_json(DATA / "rotation_state.json", {"pos": (pos + len(batch)) % max(1, len(pool)), "pool": len(pool),
+                                                 "updated": now_pht().isoformat(timespec="minutes")})
     if fixtures:
         jobs = [("fixture", str(p), None) for p in sorted(Path(fixtures).glob("*.xml"))]
 
@@ -473,7 +540,7 @@ def merge_into(store, new):
         if rec["url"] in by_url:
             continue
         d0 = datetime.fromisoformat(rec["date"])
-        near = [r for k in range(-4, 5) for r in by_date.get((d0 + timedelta(days=k)).date().isoformat(), [])]
+        near = [r for k in range(-30, 31) for r in by_date.get((d0 + timedelta(days=k)).date().isoformat(), [])]
         hit = next((r for r in near if same_event(r, rec)), None)
         if hit:
             merged = merge(hit, rec)
@@ -595,13 +662,14 @@ def write_outputs(store, cfg, status, auto, run_info):
         elif st and st["articles"]:
             access = "Live"
         else:
-            access = p.get("status") or ("Searched via news index" if not s.get("ph_context") else "Not yet checked")
+            access = p.get("status") or ("Queued (rotation)" if s.get("rotate") else "Not yet checked")
         rows.append({
-            "id": s["id"], "name": s["name"], "country": s["country"], "type": s["type"], "domain": s["domain"],
+            "id": s["id"], "name": s["name"], "country": s["country"], "region": s.get("region", ""), "language": s.get("language", "English"),
+            "type": s["type"], "domain": s["domain"], "origin": s.get("origin", ""),
             "feeds": s.get("feeds", []), "status": access, "auto": bool(s.get("auto")), "reputation": s.get("reputation", "A · Official" if s.get("auto") else ""),
             "articles_scanned": p.get("articles_scanned", 0) + (st["articles"] if st else 0),
             "records": cases.get(s["domain"], 0),
-            "last_checked": run_info["finished"] if st else p.get("last_checked", ""),
+            "last_checked": run_info["finished"] if (st and (st["feed_status"] or st["articles"])) else p.get("last_checked", ""),
         })
     save_json(DATA / "sources.json", {"generated": run_info["finished"], "rows": rows})
     with open(DATA / "sources.csv", "w", newline="", encoding="utf-8") as f:
@@ -697,6 +765,8 @@ def main():
                 added[k] += b_added[k]
             log(f"Backfill progress: {bstate['months_done']}/{bstate['months_total']} months")
     store, not_trade = apply_trade_scope(store)
+    store, n_merged = dedupe_store(store)
+    log(f"Duplicate check: merged {n_merged} report(s) into existing cases")
     log(f"Customs / international trade scope: removed {not_trade} record(s) with no customs or cross-border link")
     years = int(cfg.get("retention_years", 3))
     store, deleted, cutoff = apply_retention(store, years)

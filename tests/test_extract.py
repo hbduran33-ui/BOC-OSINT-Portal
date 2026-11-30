@@ -86,3 +86,20 @@ class ExtractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLocalLanguages(unittest.TestCase):
+    def test_foreign_language_customs_seizures_are_kept(self):
+        for t in ["Aduana de Panamá incauta 300 kilos de cocaína en contenedor",
+                  "Receita Federal apreende 1 tonelada de cocaína no Porto de Santos",
+                  "La douane saisit 2 tonnes de cannabis au port du Havre",
+                  "Bea Cukai gagalkan penyelundupan sabu 5 kg di Bandara Soekarno-Hatta",
+                  "香港海關檢獲約值8000萬元懷疑可卡因",
+                  "관세청, 필로폰 20kg 밀수 적발",
+                  "الجمارك تضبط 5 ملايين قرص كبتاجون في ميناء جدة",
+                  "Zoll stellt 3 Tonnen Kokain im Hamburger Hafen sicher"]:
+            self.assertTrue(X.is_relevant(t, "", False)[0], t)
+
+    def test_foreign_language_domestic_or_non_seizure_dropped(self):
+        for t in ["Polizei nimmt Drogendealer in Berliner Wohnung fest", "Alcalde inaugura nuevo mercado municipal"]:
+            self.assertFalse(X.is_relevant(t, "", False)[0], t)

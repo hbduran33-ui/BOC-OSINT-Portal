@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RMO OSINT Seizure Portal — Overview</title>
   <meta name="description" content="Open-source register of seizures in the Philippines, from the Philippines and worldwide, collected twice daily from reputable sources." />
-  <link rel="stylesheet" href="./assets/portal.css?v=12" />
-  <script src="./assets/portal.js?v=12"></script>
+  <link rel="stylesheet" href="./assets/portal.css?v=15" />
+  <script src="./assets/portal.js?v=15"></script>
   <style>
     .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
     @media (max-width: 1100px) { .sections { grid-template-columns: 1fr; } }
@@ -68,7 +68,7 @@
 
   <main class="container">
     <section class="kpi-grid five">
-      <div class="kpi"><div class="kpi-label">Philippine Seizures</div><div class="kpi-value" id="k-ph">—</div><div class="kpi-sub" id="k-ph-sub">Made in the Philippines</div></div>
+      <div class="kpi"><div class="kpi-label">Philippine Seizures</div><div class="kpi-value" id="k-ph">—</div><div class="kpi-sub" id="k-ph-sub">Last 3 years</div></div>
       <div class="kpi"><div class="kpi-label">BOC involved</div><div class="kpi-value" id="k-boc">—</div><div class="kpi-sub" id="k-boc-sub">Of Philippine Seizures</div></div>
       <div class="kpi"><div class="kpi-label">Seizures from the Philippines</div><div class="kpi-value" id="k-from">—</div><div class="kpi-sub" id="k-from-sub">Seized abroad, Philippine origin</div></div>
       <div class="kpi"><div class="kpi-label">World Seizures</div><div class="kpi-value" id="k-world">—</div><div class="kpi-sub" id="k-world-sub">Every country, incl. the Philippines</div></div>
@@ -169,20 +169,20 @@
       const live = sources.filter(s => /^Live/.test(s.status)).length;
 
       $('k-ph').textContent = ph.length.toLocaleString();
-      $('k-ph-sub').textContent = `${P.php(sum(ph, 'value_php'))} reported · ${ph.filter(r => r.date >= cutoff).length} in last 30 days`;
+      $('k-ph-sub').textContent = `Last 3 years · ${P.php(sum(ph, 'value_php'))} reported · ${ph.filter(r => r.date >= cutoff).length} in last 30 days`;
       $('k-boc').textContent = boc.toLocaleString();
       $('k-boc-sub').textContent = `${P.pct(boc, ph.length)} of Philippine Seizures`;
       $('k-from').textContent = from.length.toLocaleString();
-      $('k-from-sub').textContent = from.length ? `Seized in ${new Set(from.map(r => r.seizure_country)).size} countries` : 'Seized abroad, Philippine origin';
+      $('k-from-sub').textContent = from.length ? `Last 3 years · seized in ${new Set(from.map(r => r.seizure_country)).size} countries` : 'Seized abroad, Philippine origin';
       $('k-world').textContent = wTotal.toLocaleString();
-      $('k-world-sub').textContent = `${P.usd(wValue)} reported · every country, incl. the Philippines`;
+      $('k-world-sub').textContent = `Last 3 years · ${P.usd(wValue)} reported · every country, incl. the Philippines`;
       $('k-src').textContent = sources.length.toLocaleString();
       $('k-src-sub').textContent = live ? `${live} confirmed live on last check` : 'Reputable sources';
 
       section($('sec-ph'), {
         title: 'Philippine Seizures', sub: 'Made in the Philippines by BOC and all other agencies', tag: 'tag-ph', tagText: 'In the PH',
         href: './seizure-register/',
-        nums: [[ph.length.toLocaleString(), 'seizures'], [P.php(sum(ph, 'value_php')), 'reported value'], [boc.toLocaleString(), 'BOC involved']],
+        nums: [[ph.length.toLocaleString(), 'seizures (3 years)'], [P.php(sum(ph, 'value_php')), 'reported value'], [boc.toLocaleString(), 'BOC involved']],
         spark: spark(ph, meta.last_updated),
         lists: [list('Top commodities', count(ph, r => r.category)), list('Top BOC districts', count(ph, r => r.district ? shortDist(r.district) : ''))],
         latest: latest(ph),
@@ -190,7 +190,7 @@
       section($('sec-from'), {
         title: 'Seizures from the Philippines', sub: 'Seized abroad, goods originating from the Philippines', tag: 'tag-from', tagText: 'Abroad',
         href: './seizure-register/from-ph.html',
-        nums: [[from.length.toLocaleString(), 'seizures'], [P.usd(sum(from, 'value_usd')), 'reported value'], [new Set(from.map(r => r.seizure_country)).size.toLocaleString(), 'countries']],
+        nums: [[from.length.toLocaleString(), 'seizures (3 years)'], [P.usd(sum(from, 'value_usd')), 'reported value'], [new Set(from.map(r => r.seizure_country)).size.toLocaleString(), 'countries']],
         empty: from.length ? '' : 'No seizures of Philippine-origin goods abroad recorded yet. They are rarer than domestic seizures and are added as they are reported.',
         spark: spark(from, meta.last_updated),
         lists: [list('Top commodities', count(from, r => r.category)), list('Seized in', count(from, r => r.seizure_country))],
@@ -201,10 +201,10 @@
       section($('sec-world'), {
         title: 'World Seizures', sub: 'Every country, all commodities, incl. the Philippines', tag: 'tag-world', tagText: 'Worldwide',
         href: './seizure-register/world.html',
-        nums: [[wTotal.toLocaleString(), 'seizures'], [P.usd(wValue), 'reported value'], [new Set(world.map(r => r.seizure_country || 'Philippines')).size.toLocaleString(), 'countries (3 mo.)']],
+        nums: [[wTotal.toLocaleString(), 'seizures (3 years)'], [P.usd(wValue), 'reported value (3 years)'], [new Set(world.map(r => r.seizure_country || 'Philippines')).size.toLocaleString(), 'countries (last 3 months)']],
         empty: wIdx.length ? '' : 'Seizures from other countries are collected at every 00:00 and 12:00 PHT update and will appear here after the next run.',
         spark: spark([], meta.last_updated, wMonthCounts),
-        lists: [list('Top commodities (3 mo.)', count(world, r => r.category)), list('Top countries (3 mo.)', count(world, r => r.seizure_country || 'Philippines'))],
+        lists: [list('Top commodities (last 3 months)', count(world, r => r.category)), list('Top countries (last 3 months)', count(world, r => r.seizure_country || 'Philippines'))],
         latest: latest(world.slice().sort((a, b) => b.date.localeCompare(a.date))),
       });
 

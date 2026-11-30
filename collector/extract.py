@@ -10,15 +10,15 @@ import re
 # earliest in the headline wins; the summary is the fallback.
 # --------------------------------------------------------------------------
 CATEGORIES = [
-    ("Illegal drugs", r"shabu|methamphetamine|\bmeth\b|\bice\b(?= (?:drug|haul|worth|shipment))|fentanyl|opioids?|opium|captagon|tramadol|\bkhat\b|hashish|\bhash\b|cannabis resin|\bcrack\b|\bLSD\b|\bGHB\b|amphetamines?|yaba|stimulants?|psychotropic|prohibited drugs?|banned drugs?|illegal substances?|controlled substances?|heroine?\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
-    ("Vapes & e-cigarettes", r"\bvapes?\b|vaping|e-cigarettes?|vaporized nicotine|vape products?"),
-    ("Cigarettes & tobacco", r"cigarettes?|cigars?\b|cigarillos?|tobacco|\breams?\b|\bsigarilyo"),
+    ("Illegal drugs", r"cocaina|eroina|hashish|hachís|haxixe|kokaina|كبتاجون|كبتاغون|captagon|حبوب مخدرة|أقراص مخدرة|cocaína|cocaïne|kokain|kokaina|marihuana|maconha|heroína|héroïne|metanfetamina|méthamphétamine|stupéfiant|estupefaciente|\bsabu\b|ganja|narkoba|ma túy|毒品|冰毒|可卡因|大麻|海洛因|覚醒剤|コカイン|麻薬|마약|필로폰|코카인|مخدرات|كوكايين|حشيش|наркотик|кокаин|героин|uyuşturucu|Drogen|\bdroga\b|stupefacent|ยาเสพติด|ยาบ้า|ไอซ์|shabu|methamphetamine|\bmeth\b|\bice\b(?= (?:drug|haul|worth|shipment))|fentanyl|opioids?|opium|captagon|tramadol|\bkhat\b|hashish|\bhash\b|cannabis resin|\bcrack\b|\bLSD\b|\bGHB\b|amphetamines?|yaba|stimulants?|psychotropic|prohibited drugs?|banned drugs?|illegal substances?|controlled substances?|heroine?\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
+    ("Vapes & e-cigarettes", r"vapeador|cigarro eletrônico|cigarette électronique|rokok elektrik|thuốc lá điện tử|電子煙|电子烟|전자담배|электронн\w* сигарет|elektronik sigara|\bvapes?\b|vaping|e-cigarettes?|vaporized nicotine|vape products?"),
+    ("Cigarettes & tobacco", r"cigarrillos|tabaco|cigarros|cigarettes de contrebande|\btabac\b|\brokok\b|thuốc lá|香菸|香烟|卷烟|たばこ|담배|سجائر|تبغ|сигарет|\bsigara\b|sigaretten|Zigaretten|sigarette|บุหรี่|cigarettes?|cigars?\b|cigarillos?|tobacco|\breams?\b|\bsigarilyo"),
     ("Agricultural & food products", r"\brice\b|\bsugar\b|onions?|carrots?|garlic|mackerel|frozen (?:meat|fish|chicken|pork|food|agri)|\bpork\b|chicken|\bbeef\b|\bmeat\b|vegetables?|agri(?:cultural)?\b|agri-|fruits?|potato(?:es)?|ginger|food products?|\bfish\b|seafood"),
-    ("Fuel & petroleum", r"\bfuel\b|diesel|gasoline|petroleum|\bLPG\b|oil smuggling"),
-    ("Counterfeit & IPR goods", r"counterfeit|\bfake\b|imitation|\bIPR\b|knock-?offs?|pirated"),
-    ("Firearms & explosives", r"firearms?|\bguns?\b|rifles?|pistols?|ammunition|explosives?|bullets|grenades?"),
-    ("Wildlife & natural resources", r"wildlife|endangered|pangolin|turtles?|tortoises?|\bbirds?\b|reptiles?|ivory|lumber|timber|\blogs\b|corals?|sea cucumbers?|CITES|exotic animals?|giant clams?"),
-    ("Currency & precious metals", r"undeclared (?:cash|money|currency|dollars)|foreign currency|\bcash\b|\bgold\b|jewel(?:ry|lery)"),
+    ("Fuel & petroleum", r"combustible|gasolina|diésel|combustível|carburant|\bBBM\b|solar ilegal|xăng|燃油|柴油|軽油|유류|وقود|топлив|akaryakıt|brandstof|Kraftstoff|carburante|น้ำมันเถื่อน|\bfuel\b|diesel|gasoline|petroleum|\bLPG\b|oil smuggling"),
+    ("Counterfeit & IPR goods", r"falsificad|piratería|contrefaçon|contrefait|barang palsu|hàng giả|仿冒|假冒|偽物|위조|مقلد|контрафакт|sahte|namaak|Fälschung|contraffa|สินค้าปลอม|counterfeit|\bfake\b|imitation|\bIPR\b|knock-?offs?|pirated"),
+    ("Firearms & explosives", r"armas de fuego|\barmas\b|armes|senjata api|vũ khí|槍|枪|銃|총기|أسلحة|оружи|\bsilah|wapens|Waffen|\barmi\b|อาวุธปืน|firearms?|\bguns?\b|rifles?|pistols?|ammunition|explosives?|bullets|grenades?"),
+    ("Wildlife & natural resources", r"marfim|marfil|ivoire|pangolín|pangolim|trenggiling|tê tê|ngà voi|象牙|穿山甲|عاج|слонов\w* кост|fildişi|ivoor|Elfenbein|avorio|งาช้าง|นอแรด|vida silvestre|fauna silvestre|faune sauvage|satwa liar|動物|野生動物|wildlife|endangered|pangolin|turtles?|tortoises?|\bbirds?\b|reptiles?|ivory|lumber|timber|\blogs\b|corals?|sea cucumbers?|CITES|exotic animals?|giant clams?"),
+    ("Currency & precious metals", r"divisas|efectivo|dinero en efectivo|dinheiro|espèces|devises|uang tunai|ngoại tệ|現金|现金|외화|عملات|валют|döviz|contant geld|Bargeld|contanti|\boro\b|\bouro\b|emas|vàng|黃金|黄金|金塊|금괴|ذهب|золот|altın|goud|\bGold\b|undeclared (?:cash|money|currency|dollars)|foreign currency|\bcash\b|\bgold\b|jewel(?:ry|lery)"),
     ("Vehicles & machinery", r"vehicles?|luxury cars?|motorcycles?|\bcars\b|heavy equipment"),
     ("Pharmaceuticals & chemicals", r"pharmaceutical|medicines?|unregistered drugs|precursor|chemicals?"),
     ("General merchandise & misdeclared goods", r"used clothing|ukay|general merchandise|assorted goods|electronics?|misdeclared|undeclared goods|smuggled goods|contraband"),
@@ -253,6 +253,7 @@ def ph_origin_basis(text, org=""):
 
 _dem_alt = "|".join(re.escape(d) for d in sorted(DEMONYMS, key=len, reverse=True))
 LOC_RE = re.compile(r"\b(" + _country_alt + "|" + _dem_alt + r")\b", re.I)
+SEIZURE_PLACE_RE = re.compile(r"\b(" + _country_alt + r")\b[\w\s'-]{0,25}?\b(?:seizure|haul|bust|raid|interception|drug seizure)s?\b", re.I)
 IN_PLACE_RE = re.compile(r"\b(?:in|at|off|near)\s+(?:the\s+)?(" + _country_alt + r")\b", re.I)
 PH_PLACE_DEST_RE = re.compile(r"bound for\s+[A-Z][\w .'-]*(?:City|Cavite|Batangas|Pampanga|Philippines)", re.I)
 
@@ -285,11 +286,12 @@ CONVEYANCE = [
 ]
 CONVEYANCE_RE = [(n, re.compile(rx, re.I)) for n, rx in CONVEYANCE]
 
-SEIZURE_RE = re.compile(r"seiz|confiscat|intercept|\bnab|haul|foil|\bbust|recover|nasabat|kumpiska|apprehen|forfeit|thwart|uncover|\bfinds?\b|\bfound\b|discover|offload|detect|\bcaught\b|\braid", re.I)
+SEIZURE_RE = re.compile(r"incaut|decomis|aseguran|aseguró|asegura\b|interceptan|confiscan|apreend|apreensão|apreensões|saisi|saisie|confisqu|disita|menyita|penyitaan|digagalkan|menggagalkan|gagalkan|amankan|diamankan|dirampas|merampas|rampasan|thu giữ|tịch thu|bắt giữ|phát hiện|查獲|查获|緝獲|缉获|截獲|截获|檢獲|检获|起獲|起获|沒收|没收|押収|摘発|적발|압수|ضبط|حجز|مصادرة|إحباط|изъял|изъят|изъяти|задержан|пресечен|ele geçir|yakalandı|el konuldu|onderschept|in beslag|beslaglegging|aangetroffen|beschlagnahm|sichergestellt|abgefangen|stellt\b.{0,60}\bsicher\b|stellen\b.{0,60}\bsicher\b|Sicherstellung|sequestr|intercettat|ยึด|จับกุม|seiz|confiscat|intercept|\bnab|haul|foil|\bbust|recover|nasabat|kumpiska|apprehen|forfeit|thwart|uncover|\bfinds?\b|\bfound\b|discover|offload|detect|\bcaught\b|\braid", re.I)
 ARREST_RE = re.compile(r"arrest|nabbed|detained|charged", re.I)
 EXCLUDE_RE = re.compile(r"destroy|destruction|condemn|disposal|auction|\bburn|incinerat|donat|distribut", re.I)
 COURT_RE = re.compile(r"\bcourt\b|\btrial\b|convict|sentenc|\bjailed\b|\bacquit|\bverdict|\bappeal|\bplead|\bguilty\b|\bindict|\bextradit|\bICC\b", re.I)
 NOT_A_SEIZURE_RE = re.compile(r"\bvows?\b|\bwarns?\b|\burges?\b|\bplans?\b|\bseeks?\b|\beyes\b|\bintensif|crackdown|\bcampaign|\bdrive\b|"
+                              r"\bregrets?\b|\blaments?\b|\breacts?\b|\bdenies\b|\bdeny\b|\bcondemns?\b|\bslams?\b|\bprobe[ds]?\b|\bprobing\b|investigat|\blinked to\b.*\bprobed?\b|"
                               r"\btrial\b|\bcourt\b|\bICC\b|\bprobe\b|\bhearing\b|\bsenate\b|\bsenator|\bcongress|\bbill\b|\blaw\b|"
                               r"sentenc|convict|\bjail|acquit|\bverdict|\bappeal|\bpolicy|\bmeasures?\b|\bguidelines?\b|"
                               r"\bwebinar|\bforum\b|\bsummit|\bMOU\b|\bMOA\b|\bpartnership|\btraining\b|\bworkshop|\binterview|\bopinion|\beditorial|\bcolumn\b", re.I)
@@ -419,7 +421,9 @@ MONEY_PATTERNS = [
     ("ZAR", _NUM + _MUL + r"\s*rand\b"), ("CNY", _NUM + _MUL + r"\s*yuan\b"), ("VND", _NUM + _MUL + r"\s*(?:dong|VND)\b"),
     ("PKR", r"PKR\s?" + _NUM + _MUL),
 ]
-MONEY_RE = [(cur, re.compile(rx)) for cur, rx in MONEY_PATTERNS]
+MONEY_RE = [(cur, re.compile(r"(?<![A-Za-z])" + rx)) for cur, rx in MONEY_PATTERNS]
+# Amounts that are payments, not the value of the seized goods ("paid US$49,500 to book a jet").
+NOT_SEIZURE_VALUE_RE = re.compile(r"(?:\bpaid|\bpay(?:s|ing)?|\bbribes?|\bfined?|\bfines\b|\breward|\bbounty|\bfees?\b|\bbook(?:ing|ed)?\b|\bransom|\bbail|\bsalary|\bcost of)\W+(?:\w+\W+){0,3}$", re.I)
 DOLLAR_RE = re.compile(r"(?<![A-Z])\$\s?" + _NUM + _MUL)
 DOLLAR_BY_COUNTRY = {"Australia": "AUD", "New Zealand": "NZD", "Canada": "CAD", "Singapore": "SGD",
                      "Hong Kong": "HKD", "Taiwan": "TWD"}
@@ -447,15 +451,15 @@ def money(title, summary="", ph_context=True, source_country=""):
                 if not any(abs(h[0] - m.start()) <= 4 for h in hits):
                     num = float(m.group(1).replace(",", "")) * MULT.get((m.group(2) or "").lower(), 1)
                     hits.append((m.start(), num, "PHP"))
-        hits = [h for h in sorted(hits) if h[1] >= 1000]
+        hits = [h for h in sorted(hits) if h[1] >= 1000 and not NOT_SEIZURE_VALUE_RE.search(text[max(0, h[0] - 40):h[0]])]
         if hits:
             return round(hits[0][1], 2), hits[0][2]
     return None, ""
 
 
 WORLD_AGENCIES = [
-    ("Customs / border agency", r"[Cc]ustoms|Border Force|Border Protection|\bCBP\b|\bCBSA\b|\bABF\b|Border Guard|Revenue|\bHMRC\b|\bDRI\b|Bea Cukai"),
-    ("Police / drug agency", r"[Pp]olice|\bDEA\b|\bFBI\b|\bHSI\b|Narcotics|Drug Enforcement|\bNCB\b|\bCNB\b|\bNCA\b|Guardia Civil|Carabinieri|\bBNN\b|\bNDLEA\b|\bAADK\b|Anti-Narcotics|gendarmerie|Gendarmerie|Europol|Interpol|INTERPOL"),
+    ("Customs / border agency", r"[Aa]duana|[Aa]lfândega|[Rr]eceita [Ff]ederal|[Dd]ouane|[Bb]ea [Cc]ukai|[Kk]astam|[Hh]ải quan|海關|海关|税関|세관|관세청|جمارك|[Тт]аможн|[Gg]ümrük|[Zz]oll\b|[Dd]ogana|[Gg]uardia di [Ff]inanza|ศุลกากร|[Cc]ustoms|Border Force|Border Protection|\bCBP\b|\bCBSA\b|\bABF\b|Border Guard|Revenue|\bHMRC\b|\bDRI\b|Bea Cukai"),
+    ("Police / drug agency", r"[Pp]olic[ií]a|[Pp]olícia|[Pp]olizia|[Pp]olizei|[Pp]olitie|[Pp]olis|[Pp]olisi|công an|警方|警察|경찰|شرطة|[Пп]олици|[Пп]олиц|[Pp]olis\b|[Pp]olice|\bDEA\b|\bFBI\b|\bHSI\b|Narcotics|Drug Enforcement|\bNCB\b|\bCNB\b|\bNCA\b|Guardia Civil|Carabinieri|\bBNN\b|\bNDLEA\b|\bAADK\b|Anti-Narcotics|gendarmerie|Gendarmerie|Europol|Interpol|INTERPOL"),
     ("Navy / coast guard / military", r"[Nn]avy|[Nn]aval|[Cc]oast [Gg]uard|[Mm]ilitary|[Aa]rmy|[Mm]arines|[Aa]rmed [Ff]orces|Frontex"),
     ("Wildlife / environment agency", r"[Ww]ildlife (?:Service|Department|authority)|Forest Department|Fish and Wildlife|\bKWS\b"),
 ]
@@ -470,8 +474,17 @@ def world_agencies(text):
 def seizure_country(title, summary, ph_context, source_country, org="", dst=""):
     """Best guess of the country where the seizure was made."""
     text = f"{title}. {summary}"
+    # A place stated with the seizure itself wins ("Laos meth seizure", "seized in Laos", "at Rotterdam port").
+    m = SEIZURE_PLACE_RE.search(title)
+    if m:
+        c = COUNTRY_ALIASES.get(m.group(1).lower())
+        if c and c != "Philippines" and not place(title)["location"]:
+            return c
     if ph_context and place(title)["location"]:
         return "Philippines"
+    m = IN_PLACE_RE.search(title)
+    if m and COUNTRY_ALIASES[m.group(1).lower()] != "Philippines" and not ORIGIN_RE.search(title[max(0, m.start() - 15):m.end()]):
+        return COUNTRY_ALIASES[m.group(1).lower()]
     if PH_LOCATED_RE.search(title):
         return "Philippines"
     for rx, c in AGENCY_COUNTRY_RE:
@@ -512,6 +525,7 @@ TRADE_SIGNS = [
     ("Maritime interdiction", r"(?:off|waters off|at sea|high seas|vessel|motorboat|motorbanca|banca|watercraft|ship|boat)\b.{0,60}(?:intercept|seiz|board|apprehend)|(?:intercept|seiz)\w*.{0,60}(?:vessel|motorboat|motorbanca|watercraft|boat|ship)\b"),
     ("Cross-border route", r"bound for|destined (?:for|to)|en route to|originat\w* (?:from|in)|shipped from|arriv\w* from|flight from|from abroad|overseas|cross-border|transnational|international (?:drug|trafficking|syndicate|smuggling)"),
     ("Wildlife / CITES trade", r"CITES|wildlife traffick|ivory|pangolin|rhino horn|endangered species"),
+    ("Customs / cross-border (local language)", r"\bpuerto|\bporto\b|\bporti\b|\bport (?:de|du|d')|Guardia di Finanza|Guardia Civil|Receita|frontera|aduana|contrabando|aeropuerto|frontera|importaci|exportaci|cargamento|contenedor|alfândega|alfandega|receita federal|aeroporto|fronteira|contêiner|douane|contrebande|aéroport|frontière|conteneur|cargaison|bea cukai|kastam|penyelundupan|selundup|pelabuhan|bandara|lapangan terbang|perbatasan|sempadan|kontainer|hải quan|buôn lậu|cảng|sân bay|biên giới|海關|海关|走私|港口|機場|机场|邊境|边境|貨櫃|集装箱|進口|进口|税関|密輸|空港|세관|밀수|공항|항만|관세청|جمارك|الجمارك|تهريب|ميناء|مطار|منفذ|таможн|контрабанд|аэропорт|границ|gümrük|kaçak|liman|havalimanı|smokkel|haven|luchthaven|douane|zoll|schmuggel|hafen|flughafen|dogana|doganal|contrabbando|ศุลกากร|ลักลอบ|ท่าเรือ|สนามบิน|ชายแดน"),
 ]
 TRADE_SIGNS_RE = [(n, re.compile(rx, re.I)) for n, rx in TRADE_SIGNS]
 DOMESTIC_ONLY_RE = re.compile(r"buy-?bust|drug den|drug pusher|street[- ]level|sachets?|tokhang|marijuana (?:plantation|eradication)|cultivat|drug user|anti-illegal drugs? operation in (?:barangay|brgy)", re.I)
@@ -528,7 +542,10 @@ def trade_basis(text):
 def is_relevant(title, summary, ph_context=True, world=True):
     text = f"{title} {summary}"
     # The headline itself must report a seizure / interception (summaries can carry other stories).
-    if not SEIZURE_RE.search(title) and not (ARREST_RE.search(title) and (QTY_RE.search(title) or ph_origin_basis(title))):
+    # An arrest counts only with a stated quantity, or a Filipino carrying a clearly named contraband commodity.
+    strong = category(title) in ("Illegal drugs", "Cigarettes & tobacco", "Vapes & e-cigarettes", "Firearms & explosives",
+                                 "Wildlife & natural resources", "Currency & precious metals")
+    if not SEIZURE_RE.search(title) and not (ARREST_RE.search(title) and (QTY_RE.search(title) or (ph_origin_basis(title) and strong))):
         return False, "no seizure in headline"
     if COURT_RE.search(title):
         return False, "court / case news about an older seizure"
