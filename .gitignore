@@ -1,0 +1,43 @@
+# ============================================================
+# STRICT DATA-GOVERNANCE EXCLUSIONS (NO RESTRICTED / CEN DATA)
+# ============================================================
+# This repository is public and open-source only. Never commit WCO CEN
+# extracts, BOC internal systems data, case files or any restricted data.
+cen_*
+*_cen*
+*-cen*
+*CEN*
+*Cen_*
+*wco_*
+*WCO_*
+*restricted*
+*internal*
+*confidential*
+*e2m*
+*E2M*
+
+# Binary dumps, workbooks and drafts
+*.xlsx
+*.xls
+*.pkl
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+*.docx
+*.pdf
+
+# Secrets and local tooling
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.vscode/
+.idea/
+_site/
