@@ -4,26 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Source Register — RMO OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=6" />
-  <script src="../assets/portal.js?v=6"></script>
+  <link rel="stylesheet" href="../assets/portal.css?v=8" />
+  <script src="../assets/portal.js?v=8"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="../"><span class="brand-mark">RMO OSINT</span><span>Philippine Seizure Intelligence Portal</span></a>
-      <nav class="nav">
-        <a href="../">Overview</a>
-        <a href="../seizure-register/">Philippine Seizures</a>
-        <a href="../seizure-register/from-ph.html">Seizures from the Philippines</a>
-        <a href="../seizure-register/world.html">World Seizures</a>
-        <a class="active" href="./">Source Register</a>
-      </nav>
-    </div>
-  </header>
+  <div id="chrome" data-base=".." data-active="sources"></div>
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="eyebrow"><span class="live-dot"></span>Source Register · Checked <span id="u-last">—</span></div>
+      <div class="eyebrow">Sources · checked at every update</div>
       <h1>Reputable Source Register</h1>
       <p>The collector accepts reports only from the sources listed here: Philippine government agencies, Philippine national media,
         international news agencies and media, specialist investigative outlets, and foreign government and international bodies.
@@ -36,7 +25,7 @@
     </div>
   </section>
 
-  <main class="container container-overlap">
+  <main class="container">
     <section class="kpi-grid">
       <div class="kpi"><div class="kpi-label">Sources shown</div><div class="kpi-value" id="k-total">—</div><div class="kpi-sub">Matching filters</div></div>
       <div class="kpi"><div class="kpi-label">Countries &amp; bodies</div><div class="kpi-value" id="k-countries">—</div><div class="kpi-sub">Publisher jurisdictions</div></div>
@@ -52,7 +41,7 @@
     <section class="card" id="register">
       <div class="card-header">
         <div><h2 class="card-title">Source register</h2><p class="card-sub">To add or remove a source, edit <code>collector/config/sources.json</code> in the repository.</p></div>
-        <button class="btn btn-sm btn-primary" id="btn-export">Export filtered CSV</button>
+        <button class="btn btn-primary" id="btn-export">Export what I'm viewing (CSV)</button>
       </div>
       <div class="filters">
         <div class="field"><label for="f-type">Source type</label><select id="f-type"><option value="">All types</option></select></div>
@@ -62,18 +51,15 @@
         <button class="btn" id="btn-reset">Reset</button>
       </div>
       <div class="table-wrap">
-        <table>
+        <table class="stack">
           <thead><tr><th>ID</th><th>Source &amp; domain</th><th>Type</th><th>Country</th><th>Status</th><th class="num">Items scanned</th><th class="num">Records</th><th>Portal</th></tr></thead>
           <tbody id="tbody"><tr><td colspan="8" class="empty-note">Loading sources…</td></tr></tbody>
         </table>
       </div>
     </section>
 
-    <footer class="footer">
-      <span>RMO OSINT Seizure Portal · Source Register</span>
-      <span>"Items scanned" counts all items from the source seen by the collector, relevant or not</span>
-    </footer>
   </main>
+  <div id="site-footer"></div>
 
   <script>
     const P = PORTAL, $ = id => document.getElementById(id);

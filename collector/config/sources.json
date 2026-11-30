@@ -1457,7 +1457,16 @@
   "\"from Manila\" customs seized",
   "Philippine-origin shipment seized",
   "Filipino arrested smuggling airport",
-  "\"Philippines\" customs seized parcel"
+  "\"Philippines\" customs seized parcel",
+  "Filipina arrested drugs airport",
+  "Filipino national arrested drugs",
+  "Filipino courier drugs arrested",
+  "Philippine passport holder arrested drugs",
+  "\"Philippine Airlines\" passenger drugs seized",
+  "\"Cebu Pacific\" passenger seized",
+  "\"flight from Manila\" seized",
+  "\"Philippine-flagged\" vessel seized",
+  "OFW arrested drugs abroad"
  ],
  "world_queries": [
   "customs seized",
@@ -1474,7 +1483,24 @@
   "firearms seized smuggling",
   "fuel smuggling seized",
   "drug haul seized",
-  "seized at airport luggage"
+  "seized at airport luggage",
+  "heroin seized",
+  "ketamine seized",
+  "cannabis seized smuggling",
+  "methamphetamine seizure",
+  "cocaine seizure port",
+  "ivory seized",
+  "pangolin scales seized",
+  "rhino horn seized",
+  "gold smuggling seized airport",
+  "vape smuggling seized",
+  "tobacco smuggling seized",
+  "weapons seized border",
+  "ammunition smuggling seized",
+  "counterfeit seized",
+  "diesel smuggling seized",
+  "cash smuggling seized customs",
+  "seized shipment container drugs"
  ],
  "gnews_editions": [
   [
@@ -1521,6 +1547,46 @@
    "en-PH",
    "PH",
    "PH:en"
+  ],
+  [
+   "en-MY",
+   "MY",
+   "MY:en"
+  ],
+  [
+   "en-NZ",
+   "NZ",
+   "NZ:en"
+  ],
+  [
+   "en-IE",
+   "IE",
+   "IE:en"
+  ],
+  [
+   "en-KE",
+   "KE",
+   "KE:en"
+  ],
+  [
+   "en-PK",
+   "PK",
+   "PK:en"
+  ],
+  [
+   "en-GH",
+   "GH",
+   "GH:en"
+  ],
+  [
+   "en-BW",
+   "BW",
+   "BW:en"
+  ],
+  [
+   "en-HK",
+   "HK",
+   "HK:en"
   ]
  ],
  "usd_rates": {

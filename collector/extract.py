@@ -10,7 +10,7 @@ import re
 # earliest in the headline wins; the summary is the fallback.
 # --------------------------------------------------------------------------
 CATEGORIES = [
-    ("Illegal drugs", r"shabu|methamphetamine|\bmeth\b|\bice\b(?= (?:drug|haul|worth|shipment))|fentanyl|opioids?|opium|captagon|tramadol|\bkhat\b|hashish|\bhash\b|cannabis resin|\bcrack\b|\bLSD\b|\bGHB\b|amphetamines?|yaba|heroine?\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
+    ("Illegal drugs", r"shabu|methamphetamine|\bmeth\b|\bice\b(?= (?:drug|haul|worth|shipment))|fentanyl|opioids?|opium|captagon|tramadol|\bkhat\b|hashish|\bhash\b|cannabis resin|\bcrack\b|\bLSD\b|\bGHB\b|amphetamines?|yaba|stimulants?|psychotropic|prohibited drugs?|banned drugs?|illegal substances?|controlled substances?|heroine?\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
     ("Vapes & e-cigarettes", r"\bvapes?\b|vaping|e-cigarettes?|vaporized nicotine|vape products?"),
     ("Cigarettes & tobacco", r"cigarettes?|tobacco|\breams?\b"),
     ("Agricultural & food products", r"\brice\b|\bsugar\b|onions?|carrots?|garlic|mackerel|frozen (?:meat|fish|chicken|pork|food|agri)|\bpork\b|chicken|\bbeef\b|\bmeat\b|vegetables?|agri(?:cultural)?\b|agri-|fruits?|potato(?:es)?|ginger|food products?|\bfish\b|seafood"),
@@ -33,7 +33,7 @@ DRUG_TYPES = [
     ("Ketamine", r"ketamine"),
     ("Heroin", r"heroin"),
     ("Fentanyl / opioids", r"fentanyl|opioids?|opium|tramadol"),
-    ("Captagon / amphetamines", r"captagon|amphetamines?|yaba"),
+    ("Captagon / amphetamines", r"captagon|(?<!meth)amphetamines?|yaba"),
     ("Cannabis resin / hashish", r"hashish|\bhash\b|cannabis resin"),
 ]
 
@@ -231,6 +231,26 @@ PH_LINK_RE = re.compile(r"Philippin|Filipin|\bPinoy|\bPinay|Manila|Mindanao|Cebu
 PH_LOCATED_RE = re.compile(r"in (?:the )?Philippines|in Manila|Philippine (?:Customs|authorities|police|coast guard|navy|drug|port)|"
                            r"Bureau of Customs|\bPDEA\b|\bPNP\b|\bNAIA\b|\bPCG\b|Philippine National Police", re.I)
 PH_ORIGIN_RE = re.compile(r"(?:from|originat\w* (?:from|in)|shipped from|exported from|sent from|left|departed)\s+(?:the\s+)?(?:Philippines|Manila|Cebu|Davao|Clark)", re.I)
+# Signs that a seizure abroad has a Philippine origin even when the report never says "from the Philippines".
+PH_ORIGIN_SIGNS = [
+    ("Route via the Philippines", r"(?:flight|flew|arriv\w*|travel\w*|came|coming|departed|transit\w*|stopover|connecting)\s+(?:\w+\s+){0,3}(?:from|via|through|in)\s+(?:Manila|Cebu|Clark|Davao|Iloilo|the Philippines)|via Manila|Manila-(?:originating|origin)|from NAIA"),
+    ("Philippine carrier", r"Philippine Airlines|\bPAL flight|Cebu Pacific|PAL Express|AirAsia Philippines"),
+    ("Philippine-flagged vessel / crew", r"Philippine-flagged|Philippine[- ]registered|Filipino crew|Philippine crew"),
+    ("Philippine national involved", r"\bFilipin[oa]s?\b|\bPinoy\b|\bPinay\b|Philippine (?:national|citizen|passport|man|woman|courier|passenger|traveller|traveler)s?|\bOFWs?\b|overseas Filipino"),
+]
+PH_ORIGIN_SIGNS_RE = [(n, re.compile(rx, re.I)) for n, rx in PH_ORIGIN_SIGNS]
+
+
+def ph_origin_basis(text, org=""):
+    """Why a foreign seizure counts as 'from the Philippines' ('' if it does not)."""
+    if org == "Philippines":
+        return "Stated origin: the Philippines"
+    for name, rx in PH_ORIGIN_SIGNS_RE:
+        if rx.search(text or ""):
+            return name
+    return ""
+
+
 _dem_alt = "|".join(re.escape(d) for d in sorted(DEMONYMS, key=len, reverse=True))
 LOC_RE = re.compile(r"\b(" + _country_alt + "|" + _dem_alt + r")\b", re.I)
 IN_PLACE_RE = re.compile(r"\b(?:in|at|off|near)\s+(?:the\s+)?(" + _country_alt + r")\b", re.I)
@@ -475,9 +495,34 @@ def seizure_country(title, summary, ph_context, source_country, org="", dst=""):
     return source_country if source_country and source_country != "International" else ""
 
 
+# --------------------------------------------------------------------------
+# Customs / international illicit trade test. A record is kept only when the
+# report shows a customs, border or cross-border trade dimension.
+# --------------------------------------------------------------------------
+TRADE_SIGNS = [
+    ("Customs / border agency", r"Bureau of Customs|\bBOC\b|\bBoC\b|[Cc]ustoms|Border Force|Border Protection|\bCBP\b|\bCBSA\b|\bABF\b|Border Guard|border police|port police|Revenue Service|\bHMRC\b|\bDRI\b|Bea Cukai"),
+    ("Smuggling / contraband", r"smuggl|contraband|misdeclar|undeclared|illicit trade|illegal(?:ly)? import|technical smuggling|economic sabotage|unregistered imported|untaxed|without (?:import )?permits?"),
+    ("Import / export shipment", r"\bimport|\bexport|shipment|consignment|containers?\b|container vans?|cargo|parcel|courier|balikbayan|freight|bill of lading|transship|re-export"),
+    ("Port / airport / border", r"\bports?\b|seaport|airport|\bNAIA\b|terminal [1-3]|wharf|pier\b|harbou?r|border crossing|\bborder\b|checkpoint at the border|free ?port|freeport|international container"),
+    ("Maritime interdiction", r"(?:off|waters off|at sea|high seas|vessel|motorboat|motorbanca|banca|watercraft|ship|boat)\b.{0,60}(?:intercept|seiz|board|apprehend)|(?:intercept|seiz)\w*.{0,60}(?:vessel|motorboat|motorbanca|watercraft|boat|ship)\b"),
+    ("Cross-border route", r"bound for|destined (?:for|to)|en route to|originat\w* (?:from|in)|shipped from|arriv\w* from|flight from|from abroad|overseas|cross-border|transnational|international (?:drug|trafficking|syndicate|smuggling)"),
+    ("Wildlife / CITES trade", r"CITES|wildlife traffick|ivory|pangolin|rhino horn|endangered species"),
+]
+TRADE_SIGNS_RE = [(n, re.compile(rx, re.I)) for n, rx in TRADE_SIGNS]
+DOMESTIC_ONLY_RE = re.compile(r"buy-?bust|drug den|drug pusher|street[- ]level|sachets?|tokhang|marijuana (?:plantation|eradication)|cultivat|drug user|anti-illegal drugs? operation in (?:barangay|brgy)", re.I)
+
+
+def trade_basis(text):
+    """Why a seizure is customs / international-trade related ('' if it is not)."""
+    for name, rx in TRADE_SIGNS_RE:
+        if rx.search(text or ""):
+            return name
+    return ""
+
+
 def is_relevant(title, summary, ph_context=True, world=True):
     text = f"{title} {summary}"
-    if not SEIZURE_RE.search(text) and not (ARREST_RE.search(text) and QTY_RE.search(text)):
+    if not SEIZURE_RE.search(text) and not (ARREST_RE.search(text) and (QTY_RE.search(text) or ph_origin_basis(text))):
         return False, "no seizure verb"
     if EXCLUDE_RE.search(title) and not re.search(r"seiz|intercept|confiscat", title, re.I):
         return False, "destruction/disposal"
@@ -490,6 +535,11 @@ def is_relevant(title, summary, ph_context=True, world=True):
     cat = category(title, summary)
     if cat == "Other / unspecified" and not re.search(r"smuggl|contraband", text, re.I):
         return False, "no commodity"
+    basis = trade_basis(text) or ph_origin_basis(text)
+    if not basis:
+        return False, "no customs / international trade link"
+    if DOMESTIC_ONLY_RE.search(title) and not re.search(r"smuggl|customs|import|shipment|port|airport|border|vessel", text, re.I):
+        return False, "domestic enforcement only"
     return True, ""
 
 
@@ -509,6 +559,7 @@ def extract(title, summary, ph_context=True, source_country="", rates=None):
         {"location": "", "lat": None, "lon": None, "district": "", "island_group": ""}
     if in_ph and org == "Philippines":
         org = ""
+    basis = "" if in_ph else ph_origin_basis(text, org)
     ags = agencies(text, domestic=ph_context or in_ph) if in_ph else world_agencies(text)
     amount, cur = money(title, summary, ph_context=ph_context or in_ph, source_country=source_country)
     usd = round(amount * rates[cur], 2) if amount and cur in rates else None
@@ -518,7 +569,7 @@ def extract(title, summary, ph_context=True, source_country="", rates=None):
     if in_ph:
         scope = "Philippines"
         link = "Inbound to the Philippines" if org else "Domestic (within the Philippines)"
-    elif org == "Philippines":
+    elif basis:
         scope, link = "From the Philippines", "Seized abroad, originating from the Philippines"
     else:
         scope = "World"
@@ -536,4 +587,6 @@ def extract(title, summary, ph_context=True, source_country="", rates=None):
         "conveyance": conveyance(text),
         "link_type": link,
         "ph_bound": dst == "Philippines",
+        "ph_origin_basis": basis,
+        "trade_basis": trade_basis(text) or (basis and "Cross-border route") or "",
     }

@@ -4,49 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seizures from the Philippines — RMO OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=6" />
-  <script src="../assets/portal.js?v=6"></script>
+  <link rel="stylesheet" href="../assets/portal.css?v=8" />
+  <script src="../assets/portal.js?v=8"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="../"><span class="brand-mark">RMO OSINT</span><span>Philippine Seizure Intelligence Portal</span></a>
-      <nav class="nav">
-        <a href="../">Overview</a>
-        <a href="./">Philippine Seizures</a>
-        <a class="active" href="./from-ph.html">Seizures from the Philippines</a>
-        <a href="./world.html">World Seizures</a>
-        <a href="../source-register/">Source Register</a>
-      </nav>
-    </div>
-  </header>
+  <div id="chrome" data-base=".." data-active="from"></div>
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="eyebrow"><span class="live-dot"></span>Seizures from the Philippines · Updated <span id="u-last">—</span></div>
+      <div class="eyebrow">Section 2 of 3 · Abroad, Philippine origin</div>
       <h1>Seizures from the Philippines</h1>
-      <p>Seizures made by <strong>other countries</strong> of goods that <strong>originated from the Philippines</strong> (shipped, posted or carried from the Philippines), for all commodities,
-        from reputable sources only. Values are shown in US dollars (approximate) and in the currency reported.</p>
+      <p>Customs and illicit-trade seizures made by <strong>other countries</strong> with a <strong>Philippine origin</strong>, for all commodities, from reputable sources only.
+        A record counts when the report states the goods came from the Philippines, <em>or</em> shows a Philippine connection: a Filipino national or courier,
+        a flight or route from Manila, Cebu, Clark or Davao, a Philippine carrier, or a Philippine-flagged vessel or crew. The <strong>Basis</strong> column shows which.</p>
       <div class="hero-actions">
-        <a class="btn btn-hero" href="#world-table">Jump to table ↓</a>
+        <a class="btn btn-hero" href="#world-table">Go to the records ↓</a>
         <a class="btn btn-ghost" href="../data/seizures.csv" download>Download CSV (incl. this section)</a>
       </div>
     </div>
   </section>
 
-  <main class="container container-overlap">
+  <main class="container">
+
+    <details class="help">
+      <summary>How to read this page</summary>
+      <ul>
+        <li>This page lists seizures <strong>made by other countries</strong> with a <strong>Philippine origin</strong>.</li>
+        <li>The <strong>Basis</strong> column says why each record counts. Green means the report states the goods came from the Philippines. Amber means it was inferred from a Philippine connection (a Filipino national, a Manila flight, a Philippine carrier or vessel).</li>
+        <li><strong>Values</strong> are converted to US dollars at approximate rates, for comparison only.</li>
+        <li><strong>Click</strong> a country on the map, or any bar, to filter by it. Remove a filter with its ✕ in the yellow-edged strip.</li>
+      </ul>
+    </details>
+
     <section class="kpi-grid">
       <div class="kpi"><div class="kpi-label">Seizures abroad</div><div class="kpi-value" id="k-total">—</div><div class="kpi-sub" id="k-total-sub">With current filters</div></div>
       <div class="kpi"><div class="kpi-label">Countries</div><div class="kpi-value" id="k-countries">—</div><div class="kpi-sub">That seized PH-origin goods</div></div>
       <div class="kpi"><div class="kpi-label">Reported value</div><div class="kpi-value" id="k-value">—</div><div class="kpi-sub" id="k-value-sub">Approx. US$, where stated</div></div>
       <div class="kpi"><div class="kpi-label">Illegal drugs</div><div class="kpi-value" id="k-ph">—</div><div class="kpi-sub" id="k-ph-sub">Of matching seizures</div></div>
     </section>
-
-    <section class="card">
+    <section class="card" aria-label="Filters">
       <div class="chip-row" id="quick-chips">
-        <span class="chip-label">Quick filter:</span>
+        <span class="chip-label">Quick filter</span>
         <button class="chip active" data-preset="all">All</button>
         <button class="chip" data-preset="drugs">Illegal drugs</button>
         <button class="chip" data-preset="cig">Cigarettes &amp; tobacco</button>
@@ -56,21 +56,30 @@
         <button class="chip" data-preset="fuel">Fuel</button>
         <button class="chip" data-preset="asean">ASEAN countries</button>
       </div>
-      <div class="filters">
-        <div class="field"><label for="f-period">Period</label><select id="f-period"></select></div>
-        <div class="field"><label for="f-category">Commodity</label><select id="f-category"><option value="">All commodities</option></select></div>
-        <div class="field"><label for="f-country">Seized in</label><select id="f-country"><option value="">All countries</option></select></div>
-        <div class="field"><label for="f-origin">Destination</label><select id="f-origin"><option value="">All destinations</option></select></div>
-        <div class="field"><label for="f-agency">Agency type</label><select id="f-agency"><option value="">All agencies</option></select></div>
-      </div>
-      <div class="filters" style="margin-bottom:0">
-        <div class="field"><label for="f-stype">Source type</label><select id="f-stype"><option value="">All source types</option></select></div>
-        <div class="field" style="flex:3 1 280px"><label for="f-search">Search headline, commodity, country or source</label><input id="f-search" type="search" placeholder="e.g. cocaine, Rotterdam, pangolin, Reuters…" /></div>
-        <button class="btn" id="btn-reset">Reset all</button>
+      <div class="filter-groups">
+        <fieldset class="fgroup"><legend>What</legend>
+          <div class="field"><label for="f-category">Commodity</label><select id="f-category"><option value="">All commodities</option></select></div>
+          <div class="field"><label for="f-search">Keyword</label><input id="f-search" type="search" placeholder="e.g. cocaine, pangolin, Reuters…" /></div>
+        </fieldset>
+        <fieldset class="fgroup"><legend>Where</legend>
+          <div class="field"><label for="f-country">Seized in</label><select id="f-country"><option value="">All countries</option></select></div>
+          <div class="field"><label for="f-origin">Destination</label><select id="f-origin"><option value="">All destinations</option></select></div>
+        </fieldset>
+        <fieldset class="fgroup"><legend>Who</legend>
+          <div class="field"><label for="f-agency">Agency type</label><select id="f-agency"><option value="">All agencies</option></select></div>
+          <div class="field"><label for="f-stype">Source type</label><select id="f-stype"><option value="">All source types</option></select></div>
+          <div class="field"><label for="f-basis">Basis (why it counts)</label><select id="f-basis"><option value="">All bases</option></select></div>
+        </fieldset>
+        <fieldset class="fgroup"><legend>When</legend>
+          <div class="field"><label for="f-period">Period</label><select id="f-period"></select></div>
+        </fieldset>
       </div>
       <p class="note" id="load-note"></p>
     </section>
 
+    <div class="activebar" id="activebar" aria-live="polite"></div>
+
+    <div class="section-label">Where and what</div>
     <section class="card">
       <div class="card-header">
         <div><h2 class="card-title">Where shipments from the Philippines were seized</h2><p class="card-sub">Click a country to filter; click again to clear. Gold outline marks the Philippines (origin).</p></div>
@@ -89,6 +98,7 @@
       </div>
     </section>
 
+    <div class="section-label">Over time</div>
     <section class="card">
       <div class="card-header">
         <div><h2 class="card-title">Seizures per month</h2><p class="card-sub">Within the selected period and filters</p></div>
@@ -97,15 +107,16 @@
       <div id="chart-months"></div>
     </section>
 
+    <div class="section-label">Records</div>
     <section class="card" id="world-table">
       <div class="card-header">
         <div><h2 class="card-title">Seizures of Philippine-origin goods</h2><p class="card-sub">Newest first. Each row links to its original public report.</p></div>
-        <button class="btn btn-sm btn-primary" id="btn-export">Export filtered CSV</button>
+        <button class="btn btn-primary" id="btn-export">Export what I'm viewing (CSV)</button>
       </div>
       <div class="table-wrap">
-        <table>
-          <thead><tr><th>Date</th><th>Seized in</th><th>Commodity</th><th class="num">Quantity</th><th class="num">Value</th><th>Agency</th><th>Route</th><th>Headline &amp; source</th></tr></thead>
-          <tbody id="tbody"><tr><td colspan="8" class="empty-note">Loading world seizures…</td></tr></tbody>
+        <table class="stack">
+          <thead><tr><th>Date</th><th>Seized in</th><th>Basis</th><th>Commodity</th><th class="num">Quantity</th><th class="num">Value</th><th>Agency</th><th>Route</th><th>Headline &amp; source</th></tr></thead>
+          <tbody id="tbody"><tr><td colspan="9" class="empty-note">Loading world seizures…</td></tr></tbody>
         </table>
       </div>
       <div class="pager">
@@ -114,18 +125,15 @@
       </div>
     </section>
 
-    <footer class="footer">
-      <span>RMO OSINT Seizure Portal · Seizures from the Philippines · Auto-updated daily at 00:00 &amp; 12:00 PHT</span>
-      <span>Rolling 3-year window (<span id="u-window">last 3 years</span>) · Values converted to US$ at approximate rates</span>
-    </footer>
   </main>
+  <div id="site-footer"></div>
   <div class="map-tooltip" id="tooltip"></div>
 
   <script>
   {
-    const P = PORTAL, PAGE = 50, $ = id => document.getElementById(id);
+    const P = PORTAL, PAGE = (window.matchMedia && matchMedia('(max-width: 760px)').matches) ? 15 : 50, $ = id => document.getElementById(id);
     const ASEAN = ['Brunei', 'Cambodia', 'Indonesia', 'Laos', 'Malaysia', 'Myanmar', 'Philippines', 'Singapore', 'Thailand', 'Vietnam', 'Timor-Leste'];
-    const SELECTS = ['f-category', 'f-country', 'f-origin', 'f-agency', 'f-stype'];
+    const SELECTS = ['f-category', 'f-country', 'f-origin', 'f-agency', 'f-basis', 'f-stype'];
     let IDX = [], PHROWS = [], META = {}, rows = [], filtered = [], page = 1, mapMetric = 'count', monthMetric = 'count', asean = false;
     const cache = {};
 
@@ -166,6 +174,7 @@
       fill('f-origin', rows.map(r => r.destination), 'All destinations');
       fill('f-agency', rows.flatMap(r => r.agencies || []), 'All agencies');
       fill('f-stype', rows.map(r => r.source_type), 'All source types');
+      fill('f-basis', rows.map(r => r.ph_origin_basis || 'Stated origin: the Philippines'), 'All bases');
       SELECTS.forEach(id => { if (keep[id] && [...$(id).options].some(o => o.value === keep[id])) $(id).value = keep[id]; });
     }
 
@@ -177,10 +186,14 @@
         if (v('f-origin') && r.destination !== v('f-origin')) return false;
         if (v('f-agency') && !(r.agencies || []).includes(v('f-agency'))) return false;
         if (v('f-stype') && r.source_type !== v('f-stype')) return false;
+        if (v('f-basis') && (r.ph_origin_basis || 'Stated origin: the Philippines') !== v('f-basis')) return false;
         if (asean && !ASEAN.includes(country(r))) return false;
         if (q && !`${r.headline} ${r.category} ${r.detail} ${country(r)} ${r.origin} ${r.source_name} ${r.source_domain}`.toLowerCase().includes(q)) return false;
         return true;
       });
+      const extra = asean ? [{ label: 'ASEAN countries only', clear: () => { asean = false; clearChips(); apply(); } }] : [];
+      P.activeBar($('activebar'), { count: filtered.length, unit: ['seizure', 'seizures'], items: extra.concat(P.fieldItems(SELECTS.concat('f-search'))),
+        onReset: () => { resetAll(); clearChips(); document.querySelector('#quick-chips [data-preset="all"]').classList.add('active'); apply(); } });
       page = 1; render();
     }
 
@@ -234,15 +247,16 @@
         return `<tr>
           <td class="mono" style="white-space:nowrap">${P.fmtDate(r.date)}</td>
           <td style="max-width:160px">${tag}<strong>${P.esc(country(r) || '—')}</strong>${loc}</td>
+          <td style="max-width:170px"><span class="pill ${(r.ph_origin_basis || '').startsWith('Stated') || !r.ph_origin_basis ? 'pill-ok' : 'pill-warn'}" style="white-space:normal;border-radius:8px">${P.esc(r.ph_origin_basis || 'Stated origin: the Philippines')}</span></td>
           <td><span class="pill pill-accent">${P.esc(r.category)}</span>${r.detail ? `<div class="sub" style="margin-top:4px;max-width:200px">${P.esc(r.detail)}</div>` : ''}</td>
           <td class="num" style="white-space:nowrap">${P.qty(r)}</td>
           <td class="num" style="white-space:nowrap;font-weight:600">${P.usd(r.value_usd)}${r.currency && r.currency !== 'USD' ? `<div class="sub" style="font-weight:400">${P.esc(P.local(r.value_local, r.currency))}</div>` : ''}</td>
           <td style="max-width:150px">${P.esc((r.agencies || []).join(', ') || 'Unspecified')}</td>
-          <td style="white-space:nowrap">${r.origin || (r.destination && r.destination !== country(r)) ? `${P.esc(r.origin || '?')} → ${P.esc(r.destination || '?')}` : '<span class="sub">—</span>'}</td>
+          <td style="white-space:nowrap">${r.origin || (r.destination && r.destination !== country(r)) ? `${P.esc(r.origin || '?')} → ${P.esc(r.destination || country(r) || '?')}` : '<span class="sub">—</span>'}</td>
           <td style="min-width:300px;max-width:380px"><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)} ↗</a>
             <div class="sub">${P.esc(r.source_name)}${also.length ? ` · also reported by ${also.map(a => `<a href="${P.esc(a.url)}" target="_blank" rel="noopener">${P.esc(a.domain)}</a>`).join(', ')}` : ''}</div></td>
         </tr>`;
-      }).join('') : `<tr><td colspan="8" class="empty-note">${rows.length ? 'No matching seizures. Try clearing some filters.' : 'No seizures of Philippine-origin goods abroad recorded for this period yet. They are added at every 00:00 and 12:00 PHT update.'}</td></tr>`;
+      }).join('') : `<tr><td colspan="9" class="empty-note">${rows.length ? 'No matching seizures. Try clearing some filters.' : 'No seizures of Philippine-origin goods abroad recorded for this period yet. They are added at every 00:00 and 12:00 PHT update.'}</td></tr>`;
       $('pager-info').textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + PAGE, filtered.length)} of ${filtered.length.toLocaleString()} records`;
       $('page-num').textContent = `Page ${page} of ${pages}`;
       $('btn-prev').disabled = page <= 1; $('btn-next').disabled = page >= pages;
@@ -267,7 +281,6 @@
     SELECTS.forEach(id => $(id).addEventListener('change', () => { clearChips(); apply(); }));
     $('f-search').addEventListener('input', () => { clearChips(); apply(); });
     $('f-period').addEventListener('change', load);
-    $('btn-reset').addEventListener('click', () => { resetAll(); clearChips(); document.querySelector('#quick-chips [data-preset="all"]').classList.add('active'); apply(); });
     $('btn-prev').addEventListener('click', () => { if (page > 1) { page--; renderTable(); } });
     $('btn-next').addEventListener('click', () => { page++; renderTable(); });
     const seg = (id, fn) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener('click', () => {
@@ -276,8 +289,8 @@
     seg('map-metric', m => mapMetric = m);
     seg('month-metric', m => monthMetric = m);
     $('btn-export').addEventListener('click', () => {
-      const h = ['ID', 'Date', 'Seized_in', 'PH_scope', 'Bound_for_PH', 'Commodity', 'Detail', 'Quantity', 'Unit', 'Quantity_kg', 'Value_local', 'Currency', 'Value_USD_approx', 'Agencies', 'Origin', 'Destination', 'Conveyance', 'Headline', 'Source', 'Source_type', 'URL', 'Also_reported_by'];
-      P.downloadCSV('rmo_osint_seizures_from_ph_filtered.csv', h, filtered.map(r => [r.id, r.date, country(r), r.scope === 'World' ? '' : r.scope, r.ph_bound ? 'Yes' : 'No', r.category, r.detail, r.quantity, r.unit, r.qty_kg, r.value_local, r.currency, r.value_usd, (r.agencies || []).join('; '), r.origin, r.destination, r.conveyance, r.headline, r.source_name, r.source_type, r.url, (r.also_reported_by || []).map(a => a.url).join(' | ')]));
+      const h = ['ID', 'Date', 'Seized_in', 'PH_origin_basis', 'PH_scope', 'Bound_for_PH', 'Commodity', 'Detail', 'Quantity', 'Unit', 'Quantity_kg', 'Value_local', 'Currency', 'Value_USD_approx', 'Agencies', 'Origin', 'Destination', 'Conveyance', 'Headline', 'Source', 'Source_type', 'URL', 'Also_reported_by'];
+      P.downloadCSV('rmo_osint_seizures_from_ph_filtered.csv', h, filtered.map(r => [r.id, r.date, country(r), r.ph_origin_basis || 'Stated origin: the Philippines', r.scope === 'World' ? '' : r.scope, r.ph_bound ? 'Yes' : 'No', r.category, r.detail, r.quantity, r.unit, r.qty_kg, r.value_local, r.currency, r.value_usd, (r.agencies || []).join('; '), r.origin, r.destination, r.conveyance, r.headline, r.source_name, r.source_type, r.url, (r.also_reported_by || []).map(a => a.url).join(' | ')]));
     });
     let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => filtered && P.monthly($('chart-months'), filtered, monthMetric, META.last_updated, Math.max(3, Math.min(36, monthsFor($('f-period').value).length))), 150); });
 
@@ -291,7 +304,7 @@
       load();
       const u = new URLSearchParams(location.search);
       if (u.get('country')) { $('f-country').value = u.get('country'); clearChips(); apply(); }
-    }).catch(e => { $('tbody').innerHTML = '<tr><td colspan="8" class="empty-note">Could not load data. Serve the folder over HTTP (e.g. GitHub Pages).</td></tr>'; console.error(e); });
+    }).catch(e => { $('tbody').innerHTML = '<tr><td colspan="9" class="empty-note">Could not load data. Serve the folder over HTTP (e.g. GitHub Pages).</td></tr>'; console.error(e); });
     P.onTheme(() => rows && render());
   }
   </script>

@@ -1,4 +1,4 @@
-/* RMO OSINT Seizure Portal — shared UI: theme, data loading, formatters, maps and charts.
+/* RMO OSINT Seizure Portal — shared UI: agency header + menu, theme, data loading, formatters, maps and charts.
    Loaded in <head> so the saved theme applies before first paint. Requires d3 + topojson for maps. */
 (function () {
   const KEY = 'rmo-osint-theme';
@@ -16,8 +16,58 @@
   const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
   let btn = null;
   function syncBtn() { if (!btn) return; btn.innerHTML = isDark() ? SUN : MOON; btn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme'); btn.title = btn.getAttribute('aria-label'); }
+  /* ---------------- agency header, menu bar, footer (same on every page) ---------------- */
+  const NAV = [
+    ['overview', '', 'Overview', ''],
+    ['ph', 'seizure-register/', 'Philippine Seizures', ''],
+    ['from', 'seizure-register/from-ph.html', 'Seizures from the Philippines', ''],
+    ['world', 'seizure-register/world.html', 'World Seizures', ''],
+    ['sources', 'source-register/', 'Sources', 'minor'],
+  ];
+  function pst() {
+    return new Date().toLocaleString('en-PH', { timeZone: 'Asia/Manila', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+  }
+  function chrome() {
+    const host = document.getElementById('chrome');
+    if (!host) return;
+    const base = (host.dataset.base || '.').replace(/\/$/, '');
+    const active = host.dataset.active;
+    const href = p => `${base}/${p}`;
+    host.outerHTML = `
+      <header class="agency"><div class="agency-inner">
+        <span class="agency-mark" aria-hidden="true"><b>RMO</b></span>
+        <a class="agency-name" href="${href('')}">
+          <small>Republic of the Philippines · Bureau of Customs</small>
+          <span>Risk Management Office · Research and Analysis Unit</span>
+          <strong>RMO OSINT Seizure Portal</strong>
+        </a>
+        <div class="agency-time">Philippine Standard Time:<br><b id="pst-clock">${pst()}</b><br><span class="upd" id="h-upd">Data updated daily at 12:00 AM &amp; 12:00 PM</span></div>
+      </div></header>
+      <nav class="menubar" aria-label="Main"><div class="menubar-inner">
+        ${NAV.map(([k, p, l, c]) => `<a class="${[c, k === active ? 'active' : ''].join(' ')}" href="${href(p)}"${k === active ? ' aria-current="page"' : ''}>${l}</a>`).join('')}
+        <span class="spacer"></span>
+      </div></nav>`;
+    setInterval(() => { const c = document.getElementById('pst-clock'); if (c) c.textContent = pst(); }, 20000);
+    const f = document.getElementById('site-footer');
+    if (f) f.outerHTML = `<footer class="site-footer"><div class="site-footer-inner">
+        <span><b>RMO OSINT Seizure Portal</b> · Research and Analysis Unit, Risk Management Office, Bureau of Customs<br>
+        100% open-source information · every record links to its original public report · no restricted law-enforcement data</span>
+        <span>Updated daily at 12:00 AM and 12:00 PM Philippine Standard Time<br>Rolling 3-year data window · <a href="${href('source-register/')}">Reputable sources</a></span>
+      </div></footer>`;
+  }
+
+  /* label table cells so rows become readable cards on phones */
+  new MutationObserver(() => {
+    for (const td of document.querySelectorAll('table.stack td:not([data-l])')) {
+      let i = 0, p = td; while ((p = p.previousElementSibling)) i += p.colSpan;
+      const th = td.closest('table').tHead?.rows[0]?.cells[i];
+      td.dataset.l = th ? th.textContent : '';
+    }
+  }).observe(document, { childList: true, subtree: true });
+
   document.addEventListener('DOMContentLoaded', () => {
-    const nav = document.querySelector('.topbar .nav'); if (!nav) return;
+    chrome();
+    const nav = document.querySelector('.menubar-inner'); if (!nav) return;
     btn = document.createElement('button'); btn.type = 'button'; btn.className = 'theme-toggle';
     btn.addEventListener('click', () => {
       const next = isDark() ? 'light' : 'dark';
@@ -108,6 +158,8 @@
     set('u-last', fmtDateTime(meta.last_updated));
     set('u-next', fmtDateTime(meta.next_scheduled));
     set('u-added', meta.records_added_last_run != null ? String(meta.records_added_last_run) : '—');
+    const nx = meta.next_scheduled ? new Date(meta.next_scheduled).toLocaleString('en-PH', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit', hour12: true }) : '';
+    set('h-upd', meta.last_updated ? `Data updated ${fmtDateTime(meta.last_updated)}${nx ? ' · next update ' + nx : ''}` : '');
     set('u-window', meta.retention_from ? `${fmtDate(meta.retention_from)} – today (${meta.retention_years || 3} years)` : 'Last 3 years');
   }
 
@@ -303,11 +355,34 @@
     });
   }
 
+  /* sticky "active filters" strip: items = [{label, clear}] */
+  function activeBar(el, o) {
+    if (!el) return;
+    const items = o.items || [];
+    el.innerHTML = `<span class="count">${o.count.toLocaleString()} ${o.count === 1 ? o.unit[0] : o.unit[1]}</span>` +
+      (items.length ? items.map((it, i) => `<button type="button" class="fchip" data-i="${i}" title="Remove this filter">${esc(it.label)} <i aria-hidden="true">✕</i></button>`).join('')
+        : `<span class="none">No filters — showing everything</span>`) +
+      (items.length ? `<button type="button" class="btn btn-sm reset">Clear all</button>` : '');
+    el.querySelectorAll('.fchip').forEach(b => b.addEventListener('click', () => items[+b.dataset.i].clear()));
+    const r = el.querySelector('.reset'); if (r) r.addEventListener('click', o.onReset);
+  }
+  // Items for plain <select>/<input> filters: label = field label + chosen option.
+  function fieldItems(ids, after) {
+    const out = [];
+    for (const id of ids) {
+      const el = document.getElementById(id); if (!el || !el.value) continue;
+      const lab = (document.querySelector(`label[for="${id}"]`)?.textContent || '').replace(/\s*\(.*\)$/, '');
+      const val = el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : `"${el.value}"`;
+      out.push({ label: `${lab}: ${val}`, clear: () => { el.value = ''; el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input')); after && after(); } });
+    }
+    return out;
+  }
+
   function downloadCSV(filename, header, rows) {
     const lines = [header.join(',')].concat(rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')));
     const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
   }
 
-  window.PORTAL = { esc, num, php, usd, local, loadWorldIndex, loadWorldMonths, pct, fmtDate, fmtDateTime, qty, route, tooltip, tok, loadData, fillUpdateInfo, phMap, worldMap, bars, monthly, downloadCSV, onTheme: fn => listeners.push(fn), isDark };
+  window.PORTAL = { activeBar, fieldItems, esc, num, php, usd, local, loadWorldIndex, loadWorldMonths, pct, fmtDate, fmtDateTime, qty, route, tooltip, tok, loadData, fillUpdateInfo, phMap, worldMap, bars, monthly, downloadCSV, onTheme: fn => listeners.push(fn), isDark };
 })();

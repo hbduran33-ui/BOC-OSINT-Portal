@@ -4,49 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Philippine Seizures — RMO OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=6" />
-  <script src="../assets/portal.js?v=6"></script>
+  <link rel="stylesheet" href="../assets/portal.css?v=8" />
+  <script src="../assets/portal.js?v=8"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="../"><span class="brand-mark">RMO OSINT</span><span>Philippine Seizure Intelligence Portal</span></a>
-      <nav class="nav">
-        <a href="../">Overview</a>
-        <a class="active" href="./">Philippine Seizures</a>
-        <a href="./from-ph.html">Seizures from the Philippines</a>
-        <a href="./world.html">World Seizures</a>
-        <a href="../source-register/">Source Register</a>
-      </nav>
-    </div>
-  </header>
+  <div id="chrome" data-base=".." data-active="ph"></div>
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="eyebrow"><span class="live-dot"></span>Seizure Register · Updated <span id="u-last">—</span></div>
-      <h1>Philippine Seizures: Map &amp; Table</h1>
-      <p>Seizures made <strong>in the Philippines</strong> by BOC, PDEA, PNP, PCG, the Navy and every other agency, for all commodities.
-        Use the quick filters, the drop-downs or the map, then open the original report from any row or export your selection to CSV.</p>
+      <div class="eyebrow">Section 1 of 3 · In the Philippines</div>
+      <h1>Philippine Seizures</h1>
+      <p>Customs and illicit-trade seizures made <strong>in the Philippines</strong> by BOC, PDEA, PNP, PCG, the Navy and other agencies, for all commodities:
+        smuggling, imports and exports, ports, airports, borders and interceptions at sea. Purely domestic enforcement (for example, street-level drug busts) is excluded.</p>
       <div class="hero-actions">
-        <a class="btn btn-hero" href="#seizure-table">Jump to table ↓</a>
-        <a class="btn btn-ghost" href="../data/seizures.csv" download>Download full CSV</a>
+        <a class="btn btn-hero" href="#seizure-table">Go to the records ↓</a>
+        <a class="btn btn-ghost" href="../data/seizures.csv" download>Download all (CSV)</a>
       </div>
     </div>
   </section>
 
-  <main class="container container-overlap">
+  <main class="container">
+    <details class="help">
+      <summary>How to read this page</summary>
+      <ul>
+        <li><strong>Filter</strong> with the quick buttons or the What · Where · Who · When boxes. Every number, chart and map below updates.</li>
+        <li><strong>Click</strong> a bubble on the map, or any bar, to filter by it. Click it again, or the ✕ in the yellow-edged strip, to remove the filter.</li>
+        <li><strong>Values</strong> are as stated in each report. The BOC district is the nearest district, so it is approximate for inland locations.</li>
+        <li><strong>Scope:</strong> every record has a customs or international-trade link (a customs or border agency, smuggling, an import or export shipment, a port, airport or border, an interception at sea, or a cross-border route). Domestic-only operations are left out.</li>
+        <li><strong>Export</strong> downloads exactly what you are viewing.</li>
+      </ul>
+    </details>
+
     <section class="kpi-grid">
-      <div class="kpi"><div class="kpi-label">Matching records</div><div class="kpi-value" id="k-total">—</div><div class="kpi-sub">With current filters</div></div>
+      <div class="kpi"><div class="kpi-label">Seizures</div><div class="kpi-value" id="k-total">—</div><div class="kpi-sub">Matching your filters</div></div>
       <div class="kpi"><div class="kpi-label">Reported value</div><div class="kpi-value" id="k-value">—</div><div class="kpi-sub" id="k-value-sub">As stated in reports</div></div>
       <div class="kpi"><div class="kpi-label">Drugs by weight</div><div class="kpi-value" id="k-kg">—</div><div class="kpi-sub">Where weight was reported</div></div>
-      <div class="kpi"><div class="kpi-label">BOC involved</div><div class="kpi-value" id="k-boc">—</div><div class="kpi-sub" id="k-boc-sub">Of matching records</div></div>
+      <div class="kpi"><div class="kpi-label">BOC involved</div><div class="kpi-value" id="k-boc">—</div><div class="kpi-sub" id="k-boc-sub">Of matching seizures</div></div>
     </section>
 
-    <section class="card">
+    <section class="card" aria-label="Filters">
       <div class="chip-row" id="quick-chips">
-        <span class="chip-label">Quick filter:</span>
+        <span class="chip-label">Quick filter</span>
         <button class="chip active" data-preset="all">All seizures</button>
         <button class="chip" data-preset="boc">BOC operations</button>
         <button class="chip" data-preset="drugs">Illegal drugs</button>
@@ -56,59 +56,72 @@
         <button class="chip" data-preset="inbound">Inbound shipments</button>
         <button class="chip" data-preset="d30">Last 30 days</button>
       </div>
-      <div class="filters">
-        <div class="field"><label for="f-category">Commodity</label><select id="f-category"><option value="">All commodities</option></select></div>
-        <div class="field"><label for="f-agency">Agency involved</label><select id="f-agency"><option value="">All agencies</option></select></div>
-        <div class="field"><label for="f-district">BOC district</label><select id="f-district"><option value="">All districts</option></select></div>
-        <div class="field"><label for="f-origin">Origin country</label><select id="f-origin"><option value="">All countries</option></select></div>
-        <div class="field"><label for="f-link">Route type</label><select id="f-link"><option value="">All routes</option></select></div>
-        <div class="field" style="max-width:120px"><label for="f-year">Year</label><select id="f-year"><option value="">All years</option></select></div>
-      </div>
-      <div class="filters" style="margin-bottom:0">
-        <div class="field"><label for="f-stype">Source type</label><select id="f-stype"><option value="">All source types</option></select></div>
-        <div class="field" style="flex:3 1 300px"><label for="f-search">Search headline, location, detail or source</label><input id="f-search" type="search" placeholder="e.g. NAIA, shabu, Zamboanga, onions, Inquirer…" /></div>
-        <div style="display:flex;gap:8px;align-items:flex-end"><span id="loc-chip" class="pill pill-accent" style="display:none;margin-bottom:8px"></span><button class="btn" id="btn-reset">Reset all</button></div>
+      <div class="filter-groups">
+        <fieldset class="fgroup"><legend>What</legend>
+          <div class="field"><label for="f-category">Commodity</label><select id="f-category"><option value="">All commodities</option></select></div>
+          <div class="field"><label for="f-search">Keyword</label><input id="f-search" type="search" placeholder="e.g. shabu, onions, Inquirer…" /></div>
+        </fieldset>
+        <fieldset class="fgroup"><legend>Where</legend>
+          <div class="field"><label for="f-district">BOC district</label><select id="f-district"><option value="">All districts</option></select></div>
+          <div class="field"><label for="f-origin">Origin country</label><select id="f-origin"><option value="">All origins</option></select></div>
+        </fieldset>
+        <fieldset class="fgroup"><legend>Who</legend>
+          <div class="field"><label for="f-agency">Agency</label><select id="f-agency"><option value="">All agencies</option></select></div>
+          <div class="field"><label for="f-stype">Source type</label><select id="f-stype"><option value="">All source types</option></select></div>
+        </fieldset>
+        <fieldset class="fgroup"><legend>When &amp; how</legend>
+          <div class="field"><label for="f-year">Year</label><select id="f-year"><option value="">All years</option></select></div>
+          <div class="field"><label for="f-link">Route type</label><select id="f-link"><option value="">All routes</option></select></div>
+        </fieldset>
       </div>
     </section>
 
+    <div class="activebar" id="activebar" aria-live="polite"></div>
+
+    <div class="section-label">Where and what</div>
     <section class="grid-map">
       <div class="card">
         <div class="card-header">
-          <div><h2 class="card-title">Seizure locations</h2><p class="card-sub">Click a bubble to filter by location; click again to clear.</p></div>
+          <div><h2 class="card-title">Seizure locations</h2><p class="card-sub">Bubble size shows seizures at each place. Click a bubble to filter.</p></div>
           <div class="seg" id="ph-metric"><button class="on" data-m="count">Count</button><button data-m="value">Value</button></div>
         </div>
         <div class="map-wrap"><svg id="ph-map" viewBox="0 0 440 560" style="width:100%;height:auto;display:block;max-height:600px"></svg></div>
         <div class="map-legend" id="ph-legend"></div>
       </div>
       <div class="card">
-        <div class="card-header"><div><h2 class="card-title">Breakdown of selection</h2><p class="card-sub">Click any row to filter</p></div></div>
-        <div id="chart-cat" style="margin-bottom:18px"></div>
-        <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:18px" id="chart-agency"></div>
+        <div class="card-header"><div><h2 class="card-title">BOC collection districts</h2><p class="card-sub">Nearest district · click to filter</p></div></div>
+        <div id="chart-districts"></div>
+      </div>
+    </section>
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Commodities</h2><p class="card-sub">Click to filter</p></div></div>
+        <div id="chart-cat"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Agencies &amp; origins</h2><p class="card-sub">Joint operations count once per agency · click to filter</p></div></div>
+        <div id="chart-agency" style="margin-bottom:18px"></div>
         <div style="border-top:1px solid var(--border);padding-top:14px" id="chart-origin"></div>
       </div>
     </section>
 
-    <section class="grid-2">
-      <div class="card">
-        <div class="card-header"><div><h2 class="card-title">BOC collection districts</h2><p class="card-sub">Nearest BOC district (approximate for inland locations) · click to filter</p></div></div>
-        <div id="chart-districts"></div>
+    <div class="section-label">Over time</div>
+    <section class="card">
+      <div class="card-header">
+        <div><h2 class="card-title">Seizures per month</h2><p class="card-sub">Last 12 months, within your filters. Hover a month for details.</p></div>
+        <div class="seg" id="month-metric"><button class="on" data-m="count">Records</button><button data-m="value">Value (₱)</button></div>
       </div>
-      <div class="card">
-        <div class="card-header">
-          <div><h2 class="card-title">Seizures per month</h2><p class="card-sub">Last 12 months, within the current filters</p></div>
-          <div class="seg" id="month-metric"><button class="on" data-m="count">Records</button><button data-m="value">Value (₱)</button></div>
-        </div>
-        <div id="chart-months"></div>
-      </div>
+      <div id="chart-months"></div>
     </section>
 
+    <div class="section-label">Records</div>
     <section class="card" id="seizure-table">
       <div class="card-header">
-        <div><h2 class="card-title">Seizure records</h2><p class="card-sub">Newest first. Each row links to its original public report; extra coverage is listed under "also reported by".</p></div>
-        <button class="btn btn-sm btn-primary" id="btn-export">Export filtered CSV</button>
+        <div><h2 class="card-title">Seizure records</h2><p class="card-sub">Newest first. Open any headline to read the original report.</p></div>
+        <button class="btn btn-primary" id="btn-export">Export what I'm viewing (CSV)</button>
       </div>
       <div class="table-wrap">
-        <table>
+        <table class="stack">
           <thead><tr>
             <th>Date</th><th>Commodity</th><th class="num">Quantity</th><th class="num">Value</th>
             <th>Agency</th><th>Location / BOC district</th><th>Route</th><th>Headline &amp; source</th>
@@ -118,19 +131,15 @@
       </div>
       <div class="pager">
         <div id="pager-info">—</div>
-        <div class="pager-btns"><button class="btn btn-sm" id="btn-prev">← Previous</button><span id="page-num" style="font-weight:600;color:var(--fg-2)">Page 1</span><button class="btn btn-sm" id="btn-next">Next →</button></div>
+        <div class="pager-btns"><button class="btn btn-sm" id="btn-prev">← Previous</button><span id="page-num" style="font-weight:700;color:var(--fg-2)">Page 1</span><button class="btn btn-sm" id="btn-next">Next →</button></div>
       </div>
     </section>
-
-    <footer class="footer">
-      <span>RMO OSINT Seizure Register · Auto-updated daily at 00:00 &amp; 12:00 PHT</span>
-      <span>Rolling 3-year window (<span id="u-window">last 3 years</span>) · Values as reported · Inland districts approximate</span>
-    </footer>
   </main>
+  <div id="site-footer"></div>
   <div class="map-tooltip" id="tooltip"></div>
 
   <script>
-    const P = PORTAL, PAGE = 50;
+    const P = PORTAL, PAGE = (window.matchMedia && matchMedia('(max-width: 760px)').matches) ? 15 : 50;
     let D = null, filtered = [], page = 1, location_ = '', metric = 'count', monthMetric = 'count', bocOnly = false, last30 = false;
     const $ = id => document.getElementById(id);
     const SELECTS = ['f-category', 'f-agency', 'f-district', 'f-origin', 'f-link', 'f-year', 'f-stype'];
@@ -166,9 +175,12 @@
         }
         return true;
       });
-      const chip = $('loc-chip');
-      chip.style.display = location_ ? 'inline-flex' : 'none';
-      chip.textContent = location_ ? `Location: ${location_} ✕` : '';
+      const extra = [];
+      if (bocOnly) extra.push({ label: 'BOC operations only', clear: () => { bocOnly = false; clearChips(); apply(); } });
+      if (last30) extra.push({ label: 'Last 30 days', clear: () => { last30 = false; clearChips(); apply(); } });
+      if (location_) extra.push({ label: `Location: ${location_}`, clear: () => { location_ = ''; apply(); } });
+      P.activeBar($('activebar'), { count: filtered.length, unit: ['seizure', 'seizures'], items: extra.concat(P.fieldItems(SELECTS.concat('f-search'))),
+        onReset: () => { resetAll(); clearChips(); document.querySelector('#quick-chips [data-preset="all"]').classList.add('active'); apply(); } });
       page = 1; render();
     }
 
@@ -181,14 +193,15 @@
       const boc = filtered.filter(r => r.boc_involved).length;
       $('k-total').textContent = n.toLocaleString();
       $('k-value').textContent = P.php(val);
-      $('k-value-sub').textContent = `From ${filtered.filter(r => r.value_php).length} records stating a value`;
+      const nv = filtered.filter(r => r.value_php).length;
+      $('k-value-sub').textContent = `From ${nv} record${nv === 1 ? '' : 's'} stating a value`;
       $('k-kg').textContent = kg ? (kg >= 1000 ? (kg / 1000).toFixed(2) + ' t' : kg.toLocaleString('en-PH', { maximumFractionDigits: 1 }) + ' kg') : '—';
       $('k-boc').textContent = boc.toLocaleString();
       $('k-boc-sub').textContent = n ? `${P.pct(boc, n)} of matching records` : '';
 
       P.phMap({ svg: $('ph-map'), rows: filtered, metric, selected: location_, legendEl: $('ph-legend'), onClick: loc => { location_ = location_ === loc ? '' : loc; clearChips(); apply(); } });
       const pick = (id, k) => { $(id).value = $(id).value === k ? '' : k; clearChips(); apply(); };
-      P.bars($('chart-cat'), sumBy(filtered, r => r.category), { title: 'Commodity', total: n, selected: $('f-category').value, onClick: k => pick('f-category', k) });
+      P.bars($('chart-cat'), sumBy(filtered, r => r.category), { total: n, selected: $('f-category').value, onClick: k => pick('f-category', k) });
       P.bars($('chart-agency'), sumBy(filtered, r => r.agencies), { title: 'Agency involved', limit: 8, total: n, selected: $('f-agency').value, onClick: k => pick('f-agency', k) });
       P.bars($('chart-origin'), sumBy(filtered.filter(r => r.scope === 'Philippines'), r => r.origin), { title: 'Origin of shipments seized in the Philippines', limit: 8, selected: $('f-origin').value, onClick: k => pick('f-origin', k) });
       P.bars($('chart-districts'), sumBy(filtered, r => r.district), { ranks: true, total: n, selected: $('f-district').value, fmt: v => v.toLocaleString(),
@@ -237,9 +250,6 @@
     }));
     SELECTS.forEach(id => $(id).addEventListener('change', () => { clearChips(); apply(); }));
     $('f-search').addEventListener('input', () => { clearChips(); apply(); });
-    $('loc-chip').addEventListener('click', () => { location_ = ''; apply(); });
-    $('loc-chip').style.cursor = 'pointer';
-    $('btn-reset').addEventListener('click', () => { resetAll(); clearChips(); document.querySelector('#quick-chips [data-preset="all"]').classList.add('active'); apply(); });
     $('btn-prev').addEventListener('click', () => { if (page > 1) { page--; renderTable(); } });
     $('btn-next').addEventListener('click', () => { page++; renderTable(); });
     document.querySelectorAll('#ph-metric button').forEach(b => b.addEventListener('click', () => {

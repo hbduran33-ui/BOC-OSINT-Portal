@@ -4,49 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>World Seizures — RMO OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=6" />
-  <script src="../assets/portal.js?v=6"></script>
+  <link rel="stylesheet" href="../assets/portal.css?v=8" />
+  <script src="../assets/portal.js?v=8"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="../"><span class="brand-mark">RMO OSINT</span><span>Philippine Seizure Intelligence Portal</span></a>
-      <nav class="nav">
-        <a href="../">Overview</a>
-        <a href="./">Philippine Seizures</a>
-        <a href="./from-ph.html">Seizures from the Philippines</a>
-        <a class="active" href="./world.html">World Seizures</a>
-        <a href="../source-register/">Source Register</a>
-      </nav>
-    </div>
-  </header>
+  <div id="chrome" data-base=".." data-active="world"></div>
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="eyebrow"><span class="live-dot"></span>World Seizures · Updated <span id="u-last">—</span></div>
+      <div class="eyebrow">Section 3 of 3 · Worldwide</div>
       <h1>World Seizures: Map &amp; Table</h1>
-      <p>Seizures by customs, police, coast guards and other agencies around the world, for all commodities, from reputable sources only.
-        Values are converted to US dollars at approximate rates for comparison. Seizures involving the Philippines are included and marked.</p>
+      <p>Customs and international illicit-trade seizures in every country (smuggling, imports and exports, ports, airports, borders, interceptions at sea and cross-border trafficking), for all commodities and with no
+        Philippine link required, from reputable sources only. Seizures in or from the Philippines are included and marked.
+        Values are converted to US dollars at approximate rates for comparison.</p>
       <div class="hero-actions">
-        <a class="btn btn-hero" href="#world-table">Jump to table ↓</a>
+        <a class="btn btn-hero" href="#world-table">Go to the records ↓</a>
         <a class="btn btn-ghost" id="dl-month" href="#" download>Download latest month (CSV)</a>
       </div>
     </div>
   </section>
 
-  <main class="container container-overlap">
+  <main class="container">
+
+    <details class="help">
+      <summary>How to read this page</summary>
+      <ul>
+        <li>This page lists <strong>customs and international illicit-trade seizures in every country</strong>, for all commodities. No Philippine link is needed. Records that do involve the Philippines are tagged. Purely domestic police operations are left out.</li>
+        <li><strong>Period</strong> controls how many months are loaded. Start with the last 3 months and widen it if you need more.</li>
+        <li><strong>Values</strong> are converted to US dollars at approximate rates, for comparison only. The original amount is shown underneath.</li>
+        <li><strong>Click</strong> a country on the map, or any bar, to filter by it. Remove a filter with its ✕ in the yellow-edged strip.</li>
+      </ul>
+    </details>
+
     <section class="kpi-grid">
       <div class="kpi"><div class="kpi-label">Matching seizures</div><div class="kpi-value" id="k-total">—</div><div class="kpi-sub" id="k-total-sub">With current filters</div></div>
       <div class="kpi"><div class="kpi-label">Countries</div><div class="kpi-value" id="k-countries">—</div><div class="kpi-sub">Where seizures were made</div></div>
       <div class="kpi"><div class="kpi-label">Reported value</div><div class="kpi-value" id="k-value">—</div><div class="kpi-sub" id="k-value-sub">Approx. US$, where stated</div></div>
       <div class="kpi"><div class="kpi-label">Philippine link</div><div class="kpi-value" id="k-ph">—</div><div class="kpi-sub" id="k-ph-sub">In, from or bound for the Philippines</div></div>
     </section>
-
-    <section class="card">
+    <section class="card" aria-label="Filters">
       <div class="chip-row" id="quick-chips">
-        <span class="chip-label">Quick filter:</span>
+        <span class="chip-label">Quick filter</span>
         <button class="chip active" data-preset="all">All</button>
         <button class="chip" data-preset="drugs">Illegal drugs</button>
         <button class="chip" data-preset="cig">Cigarettes &amp; tobacco</button>
@@ -57,24 +57,32 @@
         <button class="chip" data-preset="asean">ASEAN countries</button>
         <button class="chip" data-preset="phlink">Philippine link only</button>
       </div>
-      <div class="filters">
-        <div class="field"><label for="f-period">Period</label><select id="f-period"></select></div>
-        <div class="field"><label for="f-category">Commodity</label><select id="f-category"><option value="">All commodities</option></select></div>
-        <div class="field"><label for="f-country">Seized in</label><select id="f-country"><option value="">All countries</option></select></div>
-        <div class="field"><label for="f-origin">Origin country</label><select id="f-origin"><option value="">All origins</option></select></div>
-        <div class="field"><label for="f-agency">Agency type</label><select id="f-agency"><option value="">All agencies</option></select></div>
-      </div>
-      <div class="filters" style="margin-bottom:0">
-        <div class="field"><label for="f-ph">Philippine link</label><select id="f-ph">
-          <option value="">Any</option><option value="any">Any Philippine link</option><option value="Philippines">Seized in the Philippines</option>
-          <option value="From the Philippines">Originating from the Philippines</option><option value="bound">Bound for the Philippines</option><option value="none">No Philippine link</option></select></div>
-        <div class="field"><label for="f-stype">Source type</label><select id="f-stype"><option value="">All source types</option></select></div>
-        <div class="field" style="flex:3 1 280px"><label for="f-search">Search headline, commodity, country or source</label><input id="f-search" type="search" placeholder="e.g. cocaine, Rotterdam, pangolin, Reuters…" /></div>
-        <button class="btn" id="btn-reset">Reset all</button>
+      <div class="filter-groups">
+        <fieldset class="fgroup"><legend>What</legend>
+          <div class="field"><label for="f-category">Commodity</label><select id="f-category"><option value="">All commodities</option></select></div>
+          <div class="field"><label for="f-search">Keyword</label><input id="f-search" type="search" placeholder="e.g. cocaine, pangolin, Reuters…" /></div>
+        </fieldset>
+        <fieldset class="fgroup"><legend>Where</legend>
+          <div class="field"><label for="f-country">Seized in</label><select id="f-country"><option value="">All countries</option></select></div>
+          <div class="field"><label for="f-origin">Origin country</label><select id="f-origin"><option value="">All origins</option></select></div>
+        </fieldset>
+        <fieldset class="fgroup"><legend>Who</legend>
+          <div class="field"><label for="f-agency">Agency type</label><select id="f-agency"><option value="">All agencies</option></select></div>
+          <div class="field"><label for="f-stype">Source type</label><select id="f-stype"><option value="">All source types</option></select></div>
+        </fieldset>
+        <fieldset class="fgroup"><legend>When &amp; link</legend>
+          <div class="field"><label for="f-period">Period</label><select id="f-period"></select></div>
+          <div class="field"><label for="f-ph">Philippine link</label><select id="f-ph">
+            <option value="">Any</option><option value="any">Any Philippine link</option><option value="Philippines">Seized in the Philippines</option>
+            <option value="From the Philippines">Originating from the Philippines</option><option value="bound">Bound for the Philippines</option><option value="none">No Philippine link</option></select></div>
+        </fieldset>
       </div>
       <p class="note" id="load-note"></p>
     </section>
 
+    <div class="activebar" id="activebar" aria-live="polite"></div>
+
+    <div class="section-label">Where and what</div>
     <section class="card">
       <div class="card-header">
         <div><h2 class="card-title">Where seizures were made</h2><p class="card-sub">Click a country to filter; click again to clear. Gold outline marks the Philippines.</p></div>
@@ -93,6 +101,7 @@
       </div>
     </section>
 
+    <div class="section-label">Over time</div>
     <section class="card">
       <div class="card-header">
         <div><h2 class="card-title">Seizures per month</h2><p class="card-sub">Within the selected period and filters</p></div>
@@ -101,13 +110,14 @@
       <div id="chart-months"></div>
     </section>
 
+    <div class="section-label">Records</div>
     <section class="card" id="world-table">
       <div class="card-header">
         <div><h2 class="card-title">World seizure records</h2><p class="card-sub">Newest first. Each row links to its original public report.</p></div>
-        <button class="btn btn-sm btn-primary" id="btn-export">Export filtered CSV</button>
+        <button class="btn btn-primary" id="btn-export">Export what I'm viewing (CSV)</button>
       </div>
       <div class="table-wrap">
-        <table>
+        <table class="stack">
           <thead><tr><th>Date</th><th>Seized in</th><th>Commodity</th><th class="num">Quantity</th><th class="num">Value</th><th>Agency</th><th>Route</th><th>Headline &amp; source</th></tr></thead>
           <tbody id="tbody"><tr><td colspan="8" class="empty-note">Loading world seizures…</td></tr></tbody>
         </table>
@@ -118,16 +128,13 @@
       </div>
     </section>
 
-    <footer class="footer">
-      <span>RMO OSINT Seizure Portal · World Seizures · Auto-updated daily at 00:00 &amp; 12:00 PHT</span>
-      <span>Rolling 3-year window (<span id="u-window">last 3 years</span>) · Values converted to US$ at approximate rates</span>
-    </footer>
   </main>
+  <div id="site-footer"></div>
   <div class="map-tooltip" id="tooltip"></div>
 
   <script>
   {
-    const P = PORTAL, PAGE = 50, $ = id => document.getElementById(id);
+    const P = PORTAL, PAGE = (window.matchMedia && matchMedia('(max-width: 760px)').matches) ? 15 : 50, $ = id => document.getElementById(id);
     const ASEAN = ['Brunei', 'Cambodia', 'Indonesia', 'Laos', 'Malaysia', 'Myanmar', 'Philippines', 'Singapore', 'Thailand', 'Vietnam', 'Timor-Leste'];
     const SELECTS = ['f-category', 'f-country', 'f-origin', 'f-agency', 'f-ph', 'f-stype'];
     let IDX = [], PHROWS = [], META = {}, rows = [], filtered = [], page = 1, mapMetric = 'count', monthMetric = 'count', asean = false;
@@ -198,6 +205,9 @@
         if (q && !`${r.headline} ${r.category} ${r.detail} ${country(r)} ${r.origin} ${r.source_name} ${r.source_domain}`.toLowerCase().includes(q)) return false;
         return true;
       });
+      const extra = asean ? [{ label: 'ASEAN countries only', clear: () => { asean = false; clearChips(); apply(); } }] : [];
+      P.activeBar($('activebar'), { count: filtered.length, unit: ['seizure', 'seizures'], items: extra.concat(P.fieldItems(SELECTS.concat('f-search'))),
+        onReset: () => { resetAll(); clearChips(); document.querySelector('#quick-chips [data-preset="all"]').classList.add('active'); apply(); } });
       page = 1; render();
     }
 
@@ -255,7 +265,7 @@
           <td class="num" style="white-space:nowrap">${P.qty(r)}</td>
           <td class="num" style="white-space:nowrap;font-weight:600">${P.usd(r.value_usd)}${r.currency && r.currency !== 'USD' ? `<div class="sub" style="font-weight:400">${P.esc(P.local(r.value_local, r.currency))}</div>` : ''}</td>
           <td style="max-width:150px">${P.esc((r.agencies || []).join(', ') || 'Unspecified')}</td>
-          <td style="white-space:nowrap">${r.origin || (r.destination && r.destination !== country(r)) ? `${P.esc(r.origin || '?')} → ${P.esc(r.destination || '?')}` : '<span class="sub">—</span>'}</td>
+          <td style="white-space:nowrap">${r.origin || (r.destination && r.destination !== country(r)) ? `${P.esc(r.origin || '?')} → ${P.esc(r.destination || country(r) || '?')}` : '<span class="sub">—</span>'}</td>
           <td style="min-width:300px;max-width:380px"><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)} ↗</a>
             <div class="sub">${P.esc(r.source_name)}${also.length ? ` · also reported by ${also.map(a => `<a href="${P.esc(a.url)}" target="_blank" rel="noopener">${P.esc(a.domain)}</a>`).join(', ')}` : ''}</div></td>
         </tr>`;
@@ -285,7 +295,6 @@
     SELECTS.forEach(id => $(id).addEventListener('change', () => { clearChips(); apply(); }));
     $('f-search').addEventListener('input', () => { clearChips(); apply(); });
     $('f-period').addEventListener('change', load);
-    $('btn-reset').addEventListener('click', () => { resetAll(); clearChips(); document.querySelector('#quick-chips [data-preset="all"]').classList.add('active'); apply(); });
     $('btn-prev').addEventListener('click', () => { if (page > 1) { page--; renderTable(); } });
     $('btn-next').addEventListener('click', () => { page++; renderTable(); });
     const seg = (id, fn) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener('click', () => {

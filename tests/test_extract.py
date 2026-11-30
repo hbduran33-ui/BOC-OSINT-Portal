@@ -55,6 +55,23 @@ class ExtractTests(unittest.TestCase):
         e = X.extract("Indian customs seize gold worth Rs 2.5 crore at Mumbai airport", "", False, "India", R)
         self.assertEqual((e["seizure_country"], e["value_local"]), ("India", 25_000_000))
         self.assertEqual(X.category("Police seize contraband cigarettes"), "Cigarettes & tobacco")
+
+    def test_customs_trade_scope(self):
+        self.assertFalse(X.is_relevant("P455.6M worth of shabu seized in Zamboanga City drug bust", "buy-bust operation", True)[0])
+        self.assertFalse(X.is_relevant("Police seize 2kg cannabis in Leeds house raid", "", False)[0])
+        self.assertTrue(X.is_relevant("PCG nabs motorbanca with P5.2-M smuggled cigarettes", "", True)[0])
+        self.assertTrue(X.is_relevant("Police seize €50 million of cocaine in Rotterdam port", "", False)[0])
+        self.assertTrue(X.is_relevant("BOC seizes P12.5-M shabu at NAIA", "", True)[0])
+
+    def test_ph_origin_without_explicit_mention(self):
+        R = {"USD": 1, "PHP": 0.0172}
+        e = X.extract("Filipino arrested in Taiwan after customs find 3kg meth in luggage", "", False, "Taiwan", R)
+        self.assertEqual((e["scope"], e["ph_origin_basis"]), ("From the Philippines", "Philippine national involved"))
+        e = X.extract("Customs seize Philippine-flagged vessel carrying smuggled fuel off Sabah", "", False, "Malaysia", R)
+        self.assertEqual(e["scope"], "From the Philippines")
+        e = X.extract("Police seize cocaine in Rotterdam port", "", False, "Netherlands", R)
+        self.assertEqual((e["scope"], e["ph_origin_basis"]), ("World", ""))
+        self.assertTrue(X.is_relevant("Two Filipinas arrested at Narita with stimulants", "", False)[0])
         self.assertTrue(X.is_relevant("Hong Kong Customs seizes cocaine bound for the Philippines", "", False)[0])
         self.assertTrue(X.is_relevant("PCG nabs P5.2-M smuggled cigarettes", "", True)[0])
 

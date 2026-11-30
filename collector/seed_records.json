@@ -30,110 +30,8 @@
   "source_type": "Philippine national media",
   "url": "https://www.sunstar.com.ph/pampanga/boc-seizes-p807-k-high-grade-marijuana-concealed-in-labubu-toys",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
- },
- {
-  "id": "PH-PDEA-20261115-F16863",
-  "date": "2026-11-15",
-  "year": 2026,
-  "month": "2026-11",
-  "category": "Illegal drugs",
-  "detail": "Methamphetamine (shabu) in Chinese tea bags",
-  "quantity": 2,
-  "unit": "kg",
-  "qty_kg": 2,
-  "value_php": 13400000,
-  "agencies": [
-   "PDEA",
-   "Navy / AFP",
-   "PNP"
-  ],
-  "agency": "Joint: PDEA, Navy / AFP, PNP",
-  "boc_involved": false,
-  "location": "Tawi-Tawi",
-  "lat": 5.0292,
-  "lon": 119.7729,
-  "district": "Port of Zamboanga",
-  "island_group": "Mindanao",
-  "origin": "",
-  "destination": "Philippines",
-  "conveyance": "Land / warehouse",
-  "link_type": "Domestic (within the Philippines)",
-  "headline": "Philippine authorities seize US$209,600 worth of shabu in Tawi-Tawi bust",
-  "source_name": "Bernama",
-  "source_domain": "bernama.com",
-  "source_type": "International news agency",
-  "url": "https://bernama.com/en/world/news.php?id=2635172",
-  "also_reported_by": [],
-  "method": "manual (verified seed)"
- },
- {
-  "id": "PH-PNP-20261111-A4DC8B",
-  "date": "2026-11-11",
-  "year": 2026,
-  "month": "2026-11",
-  "category": "Illegal drugs",
-  "detail": "Methamphetamine (shabu), buy-bust",
-  "quantity": 67,
-  "unit": "kg",
-  "qty_kg": 67,
-  "value_php": 455600000,
-  "agencies": [
-   "PNP",
-   "PDEA"
-  ],
-  "agency": "Joint: PNP, PDEA",
-  "boc_involved": false,
-  "location": "Zamboanga City",
-  "lat": 6.9214,
-  "lon": 122.079,
-  "district": "Port of Zamboanga",
-  "island_group": "Mindanao",
-  "origin": "",
-  "destination": "Philippines",
-  "conveyance": "Land / warehouse",
-  "link_type": "Domestic (within the Philippines)",
-  "headline": "P455.6M worth of shabu seized in Zamboanga City drug bust",
-  "source_name": "Daily Tribune",
-  "source_domain": "tribune.net.ph",
-  "source_type": "Philippine national media",
-  "url": "https://tribune.net.ph/2026/11/12/p4556m-worth-of-shabu-seized-in-zamboanga-city-drug-bust",
-  "also_reported_by": [],
-  "method": "manual (verified seed)"
- },
- {
-  "id": "PH-PDEA-20261109-7DCF37",
-  "date": "2026-11-09",
-  "year": 2026,
-  "month": "2026-11",
-  "category": "Illegal drugs",
-  "detail": "Methamphetamine (shabu), drug den",
-  "quantity": 6,
-  "unit": "g",
-  "qty_kg": 0.006,
-  "value_php": 40800,
-  "agencies": [
-   "PDEA",
-   "PNP"
-  ],
-  "agency": "Joint: PDEA, PNP",
-  "boc_involved": false,
-  "location": "Batangas",
-  "lat": 13.7565,
-  "lon": 121.0453,
-  "district": "Port of Batangas",
-  "island_group": "Luzon",
-  "origin": "",
-  "destination": "Philippines",
-  "conveyance": "Land / warehouse",
-  "link_type": "Domestic (within the Philippines)",
-  "headline": "3 nabbed as PDEA, PNP bust Batangas drug den",
-  "source_name": "Daily Tribune",
-  "source_domain": "tribune.net.ph",
-  "source_type": "Philippine national media",
-  "url": "https://tribune.net.ph/2026/11/10/3-nabbed-as-pdea-pnp-bust-batangas-drug-den",
-  "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20261107-C45B0C",
@@ -166,7 +64,8 @@
   "source_type": "Philippine national media",
   "url": "https://newsinfo.inquirer.net/2337647/boc-p4-1m-illegal-cigarettes-seized-in-negros-occidental",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-PDEA-20261104-451F9E",
@@ -217,7 +116,8 @@
     "url": "https://www.philstar.com/nation/2026/11/05/2567886/p136-billion-shabu-vietnam-seized"
    }
   ],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20261022-667389",
@@ -250,7 +150,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/11/03/boc-seizes-two-shipments-containing-p994-m-ketamine",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20261002-454C83",
@@ -284,7 +185,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/10/05/boc-naia-seizes-p4964m-shabu-hidden-in-machinery",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20261002-E969CD",
@@ -317,7 +219,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/10/02/p67m-frozen-chicken-seized-in-subic",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260914-B75768",
@@ -350,7 +253,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/09/14/boc-seizes-over-p1997-m-illegal-drugs-at-pasay-warehouse",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-AFP-20260824-75FB7F",
@@ -383,7 +287,8 @@
   "source_type": "International media",
   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/08/27/philippine-navy-seizes-p147mil-of-smuggled-fuel-cigarettes-in-zamboanga-peninsula",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Smuggling / contraband"
  },
  {
   "id": "PH-BOC-20260810-9FBC7D",
@@ -416,7 +321,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/08/10/boc-seizes-p116-m-shabu-concealed-in-car-parts",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-PCG-20260807-D71146",
@@ -449,7 +355,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/08/08/p3m-smuggled-cigarettes-seized-in-zamboanga-port",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Smuggling / contraband"
  },
  {
   "id": "PH-PCG-20260727-0B6501",
@@ -488,7 +395,8 @@
     "url": "https://www.philstar.com/nation/2026/07/28/2545161/pcg-pnp-seize-over-p325-million-smuggled-cigarettes"
    }
   ],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Smuggling / contraband"
  },
  {
   "id": "PH-PCG-20260723-C10CE2",
@@ -521,7 +429,8 @@
   "source_type": "Philippine national media",
   "url": "https://mb.com.ph/2026/07/24/p71-m-smuggled-cigarettes-recovered-in-zamboanga-city",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Smuggling / contraband"
  },
  {
   "id": "PH-BOC-20260721-EC6499",
@@ -554,7 +463,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/07/21/boc-seizes-p23-m-worth-of-misdeclared-frozen-agricultural-products",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-AFP-20260719-F2D708",
@@ -588,7 +498,8 @@
   "source_type": "Philippine national media",
   "url": "https://mb.com.ph/2026/07/22/p234-m-smuggled-cigarettes-seized-in-zamboanga-sibugay",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260717-330C9E",
@@ -622,7 +533,8 @@
   "source_type": "Philippine national media",
   "url": "https://www.philstar.com/balita/2026/07/18/2542830/boc-intercepts-p41-million-drug-shipments-naia",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260711-AA0123",
@@ -656,7 +568,8 @@
   "source_type": "Philippine national media",
   "url": "https://www.sunstar.com.ph/cebu/boc-widens-anti-smugglingdrive-after-p3b-cigarette-seizure",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260708-389033",
@@ -690,7 +603,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/07/10/boc-seizes-p14-m-shabu-at-naia",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260708-E8FBE0",
@@ -723,7 +637,8 @@
   "source_type": "Philippine national media",
   "url": "https://www.philstar.com/nation/2026/07/09/2540943/p137-million-smuggled-vapes-china-seized",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-PCG-20260623-77BDA4",
@@ -765,40 +680,8 @@
     "url": "https://newsinfo.inquirer.net/?p=2251154"
    }
   ],
-  "method": "manual (verified seed)"
- },
- {
-  "id": "PH-PDEA-20260618-25AA05",
-  "date": "2026-06-18",
-  "year": 2026,
-  "month": "2026-06",
-  "category": "Illegal drugs",
-  "detail": "Methamphetamine (shabu), separate operations",
-  "quantity": null,
-  "unit": "",
-  "qty_kg": null,
-  "value_php": 4400000,
-  "agencies": [
-   "PDEA"
-  ],
-  "agency": "PDEA",
-  "boc_involved": false,
-  "location": "Cavite",
-  "lat": 14.4791,
-  "lon": 120.897,
-  "district": "Port of Manila",
-  "island_group": "Luzon",
-  "origin": "",
-  "destination": "Philippines",
-  "conveyance": "Land / warehouse",
-  "link_type": "Domestic (within the Philippines)",
-  "headline": "PDEA seizes P4.4-M shabu; arrests 3 suspects in Cavite, Batangas",
-  "source_name": "Philippine Daily Inquirer",
-  "source_domain": "inquirer.net",
-  "source_type": "Philippine national media",
-  "url": "https://newsinfo.inquirer.net/?p=2249352",
-  "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260611-3F2956",
@@ -831,7 +714,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/06/17/boc-intercepts-p2754-m-worth-of-shabu-at-clark",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260605-196A94",
@@ -876,7 +760,8 @@
     "url": "https://portcalls.com/boc-seizes-p7m-smuggled-carrots-at-port-of-manila/"
    }
   ],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260601-1B8694",
@@ -917,7 +802,8 @@
     "url": "https://tribune.net.ph/2026/06/02/boc-seizes-p354m-worth-of-smuggled-agri-products-in-nueva-ecija"
    }
   ],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260519-7F353B",
@@ -951,7 +837,8 @@
   "source_type": "Specialist trade & maritime media",
   "url": "https://portcalls.com/boc-naia-seizes-p8-4m-shabu-from-abandoned-shipment/",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-AFP-20260515-9E0D1C",
@@ -985,7 +872,8 @@
   "source_type": "Philippine national media",
   "url": "https://newsinfo.inquirer.net/?p=2230350",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260512-285CAB",
@@ -1018,7 +906,8 @@
   "source_type": "Philippine national media",
   "url": "https://mb.com.ph/2026/05/12/boc-seizes-33-billion-smuggled-cigarettes-tobacco-in-agusan-del-norte-crackdown",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260506-38A353",
@@ -1063,7 +952,8 @@
     "url": "https://www.sunstar.com.ph/manila/p566m-shabu-seized-at-naia-2-passengers-arrested"
    }
   ],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260505-F286E5",
@@ -1096,7 +986,8 @@
   "source_type": "Philippine national media",
   "url": "https://www.philstar.com/nation/2026/05/06/2525899/p136-million-fake-agricultural-products-seized",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260428-813113",
@@ -1129,7 +1020,8 @@
   "source_type": "Philippine national media",
   "url": "https://mb.com.ph/2026/04/28/p249-m-shabu-from-mexico-seized-at-naia",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260409-42C53C",
@@ -1168,7 +1060,8 @@
     "url": "https://www.sunstar.com.ph/davao/boc-confiscates-1564-m-smuggled-cigarettes-in-barmm"
    }
   ],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260331-4DFD9E",
@@ -1208,7 +1101,8 @@
     "url": "https://portcalls.com/boc-naia-nets-p38-7m-illegal-drugs-from-inbound-parcels-in-march-crackdown"
    }
   ],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260327-5919F4",
@@ -1242,7 +1136,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/03/27/p47m-misdeclared-food-shipments-seized-at-subic-port",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260325-FE3497",
@@ -1275,7 +1170,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/03/26/boc-clark-seizes-p35m-shabu-hidden-in-vehicle-filter",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260324-8615E5",
@@ -1308,7 +1204,8 @@
   "source_type": "Philippine national media",
   "url": "https://mb.com.ph/2026/03/24/boc-seizes-over-1-billion-illicit-cigarettes-vapes-in-largest-haul-to-date",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260321-33D5E8",
@@ -1341,7 +1238,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/03/23/p14-b-illegal-vapes-seized",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-PDEA-20260314-20DB2D",
@@ -1374,7 +1272,8 @@
   "source_type": "Philippine national media",
   "url": "https://mb.com.ph/2026/03/15/pdea-nets-p35m-shabu-in-twin-anti-drug-operations",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Port / airport / border"
  },
  {
   "id": "PH-BOC-20260313-DCEC34",
@@ -1407,7 +1306,8 @@
   "source_type": "Philippine national media",
   "url": "https://mb.com.ph/2026/03/14/boc-seizes-p235-m-illicit-cigarette-shipment",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260307-C9116D",
@@ -1441,7 +1341,8 @@
   "source_type": "Philippine national media",
   "url": "https://mb.com.ph/2026/03/07/boc-seizes-p119-m-shabu-concealed-in-countertops",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260227-724ADE",
@@ -1475,7 +1376,8 @@
   "source_type": "Philippine national media",
   "url": "https://mb.com.ph/2026/02/27/massive-one-day-sweep-hits-smugglers-in-western-mindanao",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260114-61932B",
@@ -1508,7 +1410,8 @@
   "source_type": "Philippine national media",
   "url": "https://tribune.net.ph/2026/01/27/p1068m-marijuana-seized-in-clark",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  },
  {
   "id": "PH-BOC-20260108-9ED573",
@@ -1542,6 +1445,7 @@
   "source_type": "Philippine national media",
   "url": "https://www.sunstar.com.ph/manila/boc-pdea-seize-p278-m-shabu-shipment-from-afghanistan",
   "also_reported_by": [],
-  "method": "manual (verified seed)"
+  "method": "manual (verified seed)",
+  "trade_basis": "Customs / border agency"
  }
 ]

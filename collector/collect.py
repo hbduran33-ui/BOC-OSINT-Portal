@@ -72,7 +72,7 @@ TLD_COUNTRY = {"ph": "Philippines", "uk": "United Kingdom", "au": "Australia", "
 FULL_FIELDS = ["id", "scope", "date", "year", "month", "seizure_country", "category", "detail", "quantity", "unit",
                "qty_kg", "value_local", "currency", "value_usd", "value_php", "agency", "agencies", "boc_involved",
                "district", "location", "island_group", "lat", "lon", "origin", "destination", "ph_bound", "conveyance",
-               "link_type", "headline", "source_name", "source_domain", "source_type", "url", "also_reported_by",
+               "link_type", "ph_origin_basis", "trade_basis", "headline", "source_name", "source_domain", "source_type", "url", "also_reported_by",
                "method", "first_seen"]
 # Compact columns for the (much larger) world files.
 WORLD_COLS = ["id", "date", "seizure_country", "category", "detail", "quantity", "unit", "qty_kg", "value_local",
@@ -237,7 +237,10 @@ def llm_refine(title, summary, rec, rates):
 def set_scope(rec):
     if rec.get("seizure_country") == "Philippines":
         rec["scope"] = "Philippines"
-    elif rec.get("origin") == "Philippines":
+        rec["ph_origin_basis"] = ""
+    elif rec.get("origin") == "Philippines" or rec.get("ph_origin_basis"):
+        if rec.get("origin") == "Philippines":
+            rec["ph_origin_basis"] = "Stated origin: the Philippines"
         rec["scope"] = "From the Philippines"
         rec["link_type"] = "Seized abroad, originating from the Philippines"
     else:
@@ -376,7 +379,7 @@ def collect(cfg, fixtures=None):
                 raw = Path(url).read_bytes()
             else:
                 _, raw = fetch(url)
-                time.sleep(0.8)   # be polite
+                time.sleep(0.5)   # be polite
             items = parse_feed(raw)
             st = "Live (RSS)" if kind == "feed" else "Live"
         except urllib.error.HTTPError as e:
@@ -471,6 +474,24 @@ def retention_cutoff(years):
         return today.replace(year=today.year - years)
     except ValueError:  # 29 February
         return today.replace(year=today.year - years, day=28)
+
+
+def apply_trade_scope(store):
+    """Drop stored records with no customs / international-trade link (re-checked on every run)."""
+    kept, dropped = [], 0
+    for r in store:
+        # Only evidence from the report itself: headline, commodity detail, agencies named, stated origin.
+        # (The nearest-district label is assigned by the collector, so it is not evidence; the location is.)
+        text = " ".join(str(r.get(k) or "") for k in ("headline", "detail", "location")) + " " + \
+            " ".join(a for a in (r.get("agencies") or []) if a in ("BOC", "Customs / border agency")) + \
+            (f" originating from {r['origin']}" if r.get("origin") and r.get("origin") != r.get("seizure_country") else "")
+        basis = X.trade_basis(text) or (r.get("ph_origin_basis") or "")
+        if not basis or (X.DOMESTIC_ONLY_RE.search(r.get("headline", "")) and not X.trade_basis(text)):
+            dropped += 1
+            continue
+        r["trade_basis"] = r.get("trade_basis") or basis
+        kept.append(r)
+    return kept, dropped
 
 
 def apply_retention(store, years):
@@ -577,6 +598,8 @@ def main():
         new = build_records(cands, rates)
         added = merge_into(store, new)
         log(f"{n_cand} items from reputable sources, {len(new)} seizure reports, new events: {added}")
+    store, not_trade = apply_trade_scope(store)
+    log(f"Customs / international trade scope: removed {not_trade} record(s) with no customs or cross-border link")
     years = int(cfg.get("retention_years", 3))
     store, deleted, cutoff = apply_retention(store, years)
     log(f"Retention: keeping records from {cutoff} ({years} years); deleted {deleted} older record(s)")

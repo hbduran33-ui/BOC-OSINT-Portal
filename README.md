@@ -14,10 +14,21 @@ Modelled on the RDIPP OSINT Portal (Sri Lanka Customs) and adapted for the Burea
 
 ## What counts as a record
 
+**Customs administration and international illicit trade only.** A seizure is kept only when the report shows a customs or cross-border trade link:
+- a customs or border agency
+- smuggling, contraband or misdeclared goods
+- an import, export, shipment, container, cargo or parcel
+- a port, airport, seaport or border
+- an interception at sea
+- a cross-border route
+- international wildlife trafficking
+
+Purely domestic enforcement, such as street-level drug buy-busts, drug den raids and cultivation or eradication, is excluded. Stored records are re-checked on every run. The reason a record qualifies is saved in `trade_basis`.
+
 Single seizure events, in one of three scopes:
 - **Philippines:** seizures made in the Philippines by BOC, PDEA, PNP, PCG, the Navy/AFP, NBI, DA and others.
-- **From the Philippines:** seizures made by other countries of goods that originated from the Philippines.
-- **World:** seizures made anywhere else. Those bound for the Philippines are flagged.
+- **From the Philippines:** seizures made by other countries with a Philippine origin. A record counts when the report says the goods came from the Philippines, or shows a Philippine connection (a Filipino national or courier, a flight or route from Manila, Cebu, Clark or Davao, a Philippine carrier, or a Philippine-flagged vessel or crew). The reason is stored in `ph_origin_basis`.
+- **World:** every seizure in every country, with no Philippine link needed. Those bound for the Philippines are flagged. The World page and the Overview's World count also include the two sections above.
 - **Commodities:** illegal drugs, cigarettes and tobacco, vapes, agricultural and food products, fuel, counterfeit goods, firearms, wildlife, currency, vehicles, pharmaceuticals and chemicals, general or misdeclared merchandise.
 - **Excluded automatically:** annual or year-to-date totals, destruction and condemnation events, auctions and donations, items with no seizure, and anything not published by a whitelisted source.
 - **Duplicates:** the same event reported by several outlets is merged into one record. Official sources take priority as the primary link, and the other outlets are kept under *also reported by*.
