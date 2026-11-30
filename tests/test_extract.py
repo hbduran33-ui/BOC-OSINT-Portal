@@ -63,6 +63,14 @@ class ExtractTests(unittest.TestCase):
         self.assertTrue(X.is_relevant("Police seize €50 million of cocaine in Rotterdam port", "", False)[0])
         self.assertTrue(X.is_relevant("BOC seizes P12.5-M shabu at NAIA", "", True)[0])
 
+    def test_not_seizures(self):
+        for h in ["Duterte's trial litmus test for ICC", "BOC vows to intensify crackdown on smuggling",
+                  "Customs intensifies anti-smuggling drive ahead of holidays", "Senate probes P3B cigarette smuggling",
+                  "Court convicts smuggler over 2024 shabu shipment seized at MICP"]:
+            self.assertFalse(X.is_relevant(h, "", True)[0], h)
+        self.assertTrue(X.is_relevant("P24.35-M smuggled cigars seized", "", True)[0])
+        self.assertEqual(X.category("P24.35-M smuggled cigars seized"), "Cigarettes & tobacco")
+
     def test_ph_origin_without_explicit_mention(self):
         R = {"USD": 1, "PHP": 0.0172}
         e = X.extract("Filipino arrested in Taiwan after customs find 3kg meth in luggage", "", False, "Taiwan", R)

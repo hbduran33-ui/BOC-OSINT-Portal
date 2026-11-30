@@ -44,6 +44,8 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extract as X  # noqa: E402
 
+START = time.monotonic()
+RUN_BUDGET_MIN = 25          # GitHub job limit is 30 min; leave time to save and commit
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "collector" / "config" / "sources.json"
 SEED = ROOT / "collector" / "seed_records.json"
@@ -267,10 +269,16 @@ def same_event(a, b):
     if a.get("seizure_country") and b.get("seizure_country") and a["seizure_country"] != b["seizure_country"]:
         return False
     va, vb = a.get("value_usd"), b.get("value_usd")
-    if va and vb and abs(va - vb) / max(va, vb) < 0.03:
-        return True
+    if va and vb:
+        # both state a value: same event only if the values agree
+        return abs(va - vb) / max(va, vb) < 0.03
+    qa, qb = a.get("qty_kg"), b.get("qty_kg")
+    if qa and qb and abs(qa - qb) / max(qa, qb) > 0.05:
+        return False
+    if a.get("location") and b.get("location") and a["location"] != b["location"]:
+        return False
     ta, tb = tokens(a["headline"]), tokens(b["headline"])
-    return bool(ta and tb and len(ta & tb) / len(ta | tb) >= 0.5)
+    return bool(ta and tb and len(ta & tb) / len(ta | tb) >= 0.6)
 
 
 def merge(primary, other):
@@ -350,30 +358,39 @@ def load_store(rates):
 
 
 # ----------------------------------------------------------------------------- collection
-def collect(cfg, fixtures=None):
+def collect(cfg, fixtures=None, window=None, deadline=None):
+    """window=(after, before) ISO dates for a historical month; None = latest news.
+    deadline = time.monotonic() value after which remaining queries are skipped."""
     sources = cfg["sources"]
+    ph_t = f"after:{window[0]} before:{window[1]}" if window else "when:3d"
+    world_t = f"after:{window[0]} before:{window[1]}" if window else "when:1d"
+    world_editions = cfg.get("backfill_editions", [["en-US", "US", "US:en"], ["en-GB", "GB", "GB:en"]]) if window else cfg.get("gnews_editions", [PH_EDITION])
     auto = {}
     status = {s["id"]: {"feed_status": [], "articles": 0} for s in sources}
     candidates = []
     jobs = []  # (kind, url, source_or_None)
     for s in sources:
-        for f in s.get("feeds", []):
-            jobs.append(("feed", f, s))
+        if not window:
+            for f in s.get("feeds", []):
+                jobs.append(("feed", f, s))
         if s.get("ph_context"):
-            q = f'site:{s["domain"]} (seized OR seizes OR intercepted OR smuggled OR confiscated) when:3d'
+            q = f'site:{s["domain"]} (seized OR seizes OR intercepted OR smuggled OR confiscated OR nabbed OR foiled) {ph_t}'
             jobs.append(("gnews-site", gnews(q, PH_EDITION), s))
     for q in cfg.get("topic_queries", []):
-        jobs.append(("gnews-topic", gnews(f"{q} when:3d", PH_EDITION), None))
-    for ed in cfg.get("gnews_editions", [PH_EDITION]):
+        jobs.append(("gnews-topic", gnews(f"{q} {ph_t}", PH_EDITION), None))
+    for ed in world_editions:
         for q in cfg.get("ph_origin_queries", []):
-            jobs.append(("gnews-origin", gnews(f"{q} when:3d", ed), None))
+            jobs.append(("gnews-origin", gnews(f"{q} {ph_t}", ed), None))
         for q in cfg.get("world_queries", []):
-            jobs.append(("gnews-world", gnews(f"{q} when:1d", ed), None))
+            jobs.append(("gnews-world", gnews(f"{q} {world_t}", ed), None))
     if fixtures:
         jobs = [("fixture", str(p), None) for p in sorted(Path(fixtures).glob("*.xml"))]
 
     seen_links = set()
     for i, (kind, url, src) in enumerate(jobs):
+        if deadline and time.monotonic() > deadline:
+            log(f"  time budget reached after {i}/{len(jobs)} queries")
+            return candidates, status, auto, False
         try:
             if kind == "fixture":
                 raw = Path(url).read_bytes()
@@ -403,25 +420,27 @@ def collect(cfg, fixtures=None):
             st_ = status.setdefault(s["id"], {"feed_status": ["Live"], "articles": 0})
             st_["articles"] += 1
             title = strip_publisher(it["title"], it["source_name"])
-            summary = it["summary"]
+            # Google News descriptions only repeat the headline or list *other* stories, so ignore them.
+            summary = "" if kind.startswith("gnews") else it["summary"]
             if summary.startswith(title):
                 summary = summary[len(title):]
             summary = strip_publisher(summary, it["source_name"]) if it["source_name"] else summary
             candidates.append((title, summary, it, s))
         if i and i % 50 == 0:
             log(f"  {i}/{len(jobs)} queries, {len(candidates)} candidate items")
-    return candidates, status, auto
+    return candidates, status, auto, True
 
 
-def build_records(candidates, rates):
+def build_records(candidates, rates, min_date=None):
     out = []
     t_now = now_pht()
+    min_date = min_date or (t_now - timedelta(days=10)).date()
     for title, summary, it, s in candidates:
         ok, _ = X.is_relevant(title, summary, s["ph_context"])
         if not ok:
             continue
         d = parse_date(it["published"]) or t_now
-        if d < t_now - timedelta(days=10):
+        if d.date() < min_date:
             continue
         rec = X.extract(title, summary, ph_context=s["ph_context"], source_country=s["country"], rates=rates)
         rec.update({
@@ -489,6 +508,14 @@ def apply_trade_scope(store):
         if not basis or (X.DOMESTIC_ONLY_RE.search(r.get("headline", "")) and not X.trade_basis(text)):
             dropped += 1
             continue
+        if str(r.get("method", "")).startswith("auto"):
+            ok, _ = X.is_relevant(r.get("headline", ""), "", True)
+            if not ok:
+                dropped += 1
+                continue
+            cat = X.category(r.get("headline", ""), "")
+            if cat != "Other / unspecified" and cat != r.get("category"):
+                r["category"], r["detail"] = cat, X.detail(cat, r.get("headline", ""))
         r["trade_basis"] = r.get("trade_basis") or basis
         kept.append(r)
     return kept, dropped
@@ -576,15 +603,58 @@ def write_outputs(store, cfg, status, auto, run_info):
         "candidates_last_run": run_info["candidates"], "sources_total": len(rows), "mode": run_info["mode"],
         "retention_years": run_info["retention_years"], "retention_from": run_info["retention_from"],
         "records_deleted_last_run": run_info["deleted"],
+        "backfill": {k: v for k, v in load_json(DATA / "backfill_state.json", {}).items() if k != "done"},
     }
     save_json(DATA / "meta.json", meta)
     return meta
+
+
+# ----------------------------------------------------------------------------- historical backfill
+def backfill(cfg, store, rates, years, minutes):
+    """Search past months one at a time (newest first) until the whole retention window is covered.
+    Progress is kept in data/backfill_state.json, so each run continues where the last one stopped."""
+    state = load_json(DATA / "backfill_state.json", {"done": []})
+    done = set(state.get("done", []))
+    today = now_pht().date()
+    first = retention_cutoff(years).replace(day=1)
+    months, y, m = [], today.year, today.month
+    while True:
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+        if datetime(y, m, 1).date() < first:
+            break
+        months.append(f"{y:04d}-{m:02d}")
+    pending = [mo for mo in months if mo not in done]
+    added = {k: 0 for k in SCOPES}
+    deadline = time.monotonic() + minutes * 60
+    for mo in pending:
+        if time.monotonic() > deadline - 60:
+            break
+        y, m = int(mo[:4]), int(mo[5:])
+        after = f"{mo}-01"
+        before = f"{y + (m == 12):04d}-{(m % 12) + 1:02d}-01"
+        log(f"Backfill {mo} ({after} to {before})")
+        cands, _, _, finished = collect(cfg, window=(after, before), deadline=deadline)
+        new = build_records(cands, rates, min_date=first)
+        new = [r for r in new if after <= r["date"] < before or r["date"] < after]   # Google dates can drift a little
+        got = merge_into(store, new)
+        for k in added:
+            added[k] += got[k]
+        log(f"  {mo}: {len(cands)} items, {len(new)} seizure reports, new events {got}")
+        if finished:
+            done.add(mo)
+    state = {"done": sorted(done, reverse=True), "months_total": len(months),
+             "months_done": len([mo for mo in months if mo in done]), "updated": now_pht().isoformat(timespec="minutes")}
+    save_json(DATA / "backfill_state.json", state)
+    return added, state
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixtures", help="offline test: directory of RSS .xml files")
     ap.add_argument("--rebuild", action="store_true", help="only rebuild outputs from stored records")
+    ap.add_argument("--no-backfill", action="store_true", help="skip the historical backfill step")
     args = ap.parse_args()
 
     cfg = load_json(CONFIG, None)
@@ -593,11 +663,20 @@ def main():
     status, auto, n_cand, added, mode = None, {}, 0, {k: 0 for k in SCOPES}, "rebuild"
     if not args.rebuild:
         mode = "fixtures" if args.fixtures else "live"
-        cands, status, auto = collect(cfg, args.fixtures)
+        cands, status, auto, _ = collect(cfg, args.fixtures, deadline=START + 20 * 60)
         n_cand = len(cands)
         new = build_records(cands, rates)
         added = merge_into(store, new)
         log(f"{n_cand} items from reputable sources, {len(new)} seizure reports, new events: {added}")
+        if not args.fixtures and not args.no_backfill:
+            years_ = int(cfg.get("retention_years", 3))
+            left = RUN_BUDGET_MIN - (time.monotonic() - START) / 60
+            mins = min(float(os.environ.get("BACKFILL_MINUTES", cfg.get("backfill_minutes_per_run", 12))), left)
+            log(f"Backfill budget this run: {mins:.1f} min")
+            b_added, bstate = backfill(cfg, store, rates, years_, max(0.0, mins))
+            for k in added:
+                added[k] += b_added[k]
+            log(f"Backfill progress: {bstate['months_done']}/{bstate['months_total']} months")
     store, not_trade = apply_trade_scope(store)
     log(f"Customs / international trade scope: removed {not_trade} record(s) with no customs or cross-border link")
     years = int(cfg.get("retention_years", 3))

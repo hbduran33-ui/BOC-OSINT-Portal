@@ -12,7 +12,7 @@ import re
 CATEGORIES = [
     ("Illegal drugs", r"shabu|methamphetamine|\bmeth\b|\bice\b(?= (?:drug|haul|worth|shipment))|fentanyl|opioids?|opium|captagon|tramadol|\bkhat\b|hashish|\bhash\b|cannabis resin|\bcrack\b|\bLSD\b|\bGHB\b|amphetamines?|yaba|stimulants?|psychotropic|prohibited drugs?|banned drugs?|illegal substances?|controlled substances?|heroine?\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
     ("Vapes & e-cigarettes", r"\bvapes?\b|vaping|e-cigarettes?|vaporized nicotine|vape products?"),
-    ("Cigarettes & tobacco", r"cigarettes?|tobacco|\breams?\b"),
+    ("Cigarettes & tobacco", r"cigarettes?|cigars?\b|cigarillos?|tobacco|\breams?\b|\bsigarilyo"),
     ("Agricultural & food products", r"\brice\b|\bsugar\b|onions?|carrots?|garlic|mackerel|frozen (?:meat|fish|chicken|pork|food|agri)|\bpork\b|chicken|\bbeef\b|\bmeat\b|vegetables?|agri(?:cultural)?\b|agri-|fruits?|potato(?:es)?|ginger|food products?|\bfish\b|seafood"),
     ("Fuel & petroleum", r"\bfuel\b|diesel|gasoline|petroleum|\bLPG\b|oil smuggling"),
     ("Counterfeit & IPR goods", r"counterfeit|\bfake\b|imitation|\bIPR\b|knock-?offs?|pirated"),
@@ -285,9 +285,14 @@ CONVEYANCE = [
 ]
 CONVEYANCE_RE = [(n, re.compile(rx, re.I)) for n, rx in CONVEYANCE]
 
-SEIZURE_RE = re.compile(r"seiz|confiscat|intercept|\bnab|haul|foil|smuggl|\bbust|recover|nasabat|kumpiska|apprehen|forfeit|thwart|uncover|\bfinds?\b|\bfound\b|discover|offload|detect|\bcaught\b|\braid", re.I)
+SEIZURE_RE = re.compile(r"seiz|confiscat|intercept|\bnab|haul|foil|\bbust|recover|nasabat|kumpiska|apprehen|forfeit|thwart|uncover|\bfinds?\b|\bfound\b|discover|offload|detect|\bcaught\b|\braid", re.I)
 ARREST_RE = re.compile(r"arrest|nabbed|detained|charged", re.I)
 EXCLUDE_RE = re.compile(r"destroy|destruction|condemn|disposal|auction|\bburn|incinerat|donat|distribut", re.I)
+COURT_RE = re.compile(r"\bcourt\b|\btrial\b|convict|sentenc|\bjailed\b|\bacquit|\bverdict|\bappeal|\bplead|\bguilty\b|\bindict|\bextradit|\bICC\b", re.I)
+NOT_A_SEIZURE_RE = re.compile(r"\bvows?\b|\bwarns?\b|\burges?\b|\bplans?\b|\bseeks?\b|\beyes\b|\bintensif|crackdown|\bcampaign|\bdrive\b|"
+                              r"\btrial\b|\bcourt\b|\bICC\b|\bprobe\b|\bhearing\b|\bsenate\b|\bsenator|\bcongress|\bbill\b|\blaw\b|"
+                              r"sentenc|convict|\bjail|acquit|\bverdict|\bappeal|\bpolicy|\bmeasures?\b|\bguidelines?\b|"
+                              r"\bwebinar|\bforum\b|\bsummit|\bMOU\b|\bMOA\b|\bpartnership|\btraining\b|\bworkshop|\binterview|\bopinion|\beditorial|\bcolumn\b", re.I)
 SUMMARY_RE = re.compile(r"\bin 20\d\d\b(?! (?:operation|raid))|this year|so far|since january|year-to-date|\bytd\b|first (?:quarter|half|semester)|in \d+ years|record[- ]high|total seizures?|\bannual\b|accomplishments?", re.I)
 
 
@@ -522,8 +527,13 @@ def trade_basis(text):
 
 def is_relevant(title, summary, ph_context=True, world=True):
     text = f"{title} {summary}"
-    if not SEIZURE_RE.search(text) and not (ARREST_RE.search(text) and (QTY_RE.search(text) or ph_origin_basis(text))):
-        return False, "no seizure verb"
+    # The headline itself must report a seizure / interception (summaries can carry other stories).
+    if not SEIZURE_RE.search(title) and not (ARREST_RE.search(title) and (QTY_RE.search(title) or ph_origin_basis(title))):
+        return False, "no seizure in headline"
+    if COURT_RE.search(title):
+        return False, "court / case news about an older seizure"
+    if NOT_A_SEIZURE_RE.search(title) and not re.search(r"\bseiz\w*|intercept\w*|confiscat\w*", title.split(":")[-1], re.I):
+        return False, "statement / policy news"
     if EXCLUDE_RE.search(title) and not re.search(r"seiz|intercept|confiscat", title, re.I):
         return False, "destruction/disposal"
     if SUMMARY_RE.search(title):

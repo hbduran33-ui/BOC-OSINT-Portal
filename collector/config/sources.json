@@ -1615,5 +1615,24 @@
   "PKR": 0.0036
  },
  "retention_years": 3,
- "_retention_note": "Records whose seizure date is older than retention_years are deleted automatically on every run."
+ "_retention_note": "Records whose seizure date is older than retention_years are deleted automatically on every run.",
+ "backfill_minutes_per_run": 12,
+ "backfill_editions": [
+  [
+   "en-US",
+   "US",
+   "US:en"
+  ],
+  [
+   "en-GB",
+   "GB",
+   "GB:en"
+  ],
+  [
+   "en-PH",
+   "PH",
+   "PH:en"
+  ]
+ ],
+ "_backfill_note": "Each run also searches past months (newest first) until the whole retention window is covered, spending at most backfill_minutes_per_run minutes."
 }

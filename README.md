@@ -79,6 +79,14 @@ Notes:
 
 `collector/seed_records.json` holds 44 records from January–November 2026 that were verified by hand from public reports. They are used only when `data/seizures.json` is empty.
 
+## Historical backfill
+
+Besides the latest news, every run also searches **past months**, one month at a time and newest first, using Google News date-range searches. It continues until the whole 3-year window is covered, then stops automatically.
+- Progress is saved in `data/backfill_state.json` and shown on the Overview as **History: X of 36 months**.
+- Each run spends up to `backfill_minutes_per_run` minutes on it (default 12, about 4 months per run). With the twice-daily schedule, the full 3 years are collected in about 4–5 days.
+- To finish sooner, press **Run workflow** a few extra times.
+- To re-collect a month, delete it from the `done` list in `data/backfill_state.json`.
+
 ## Data retention (3 years)
 
 The portal keeps a **rolling 3-year window**. On every run, records whose seizure date is more than 3 years old are deleted from `data/seizures.json`, and world month files that fall outside the window are removed. The cut-off date appears on the site as "Data window". To change the window, edit `retention_years` in `collector/config/sources.json`. Deleted records stay in the repository's commit history.

@@ -79,7 +79,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const num = n => (n == null || n === '' ? '—' : Number(n).toLocaleString('en-PH', { maximumFractionDigits: 3 }));
   function php(v, short = true) {
-    if (v == null || v === '' || isNaN(v)) return '—';
+    if (v == null || v === '' || isNaN(v) || Number(v) === 0) return '—';
     v = Number(v);
     if (!short) return '₱' + v.toLocaleString('en-PH', { maximumFractionDigits: 0 });
     if (v >= 1e9) return '₱' + (v / 1e9).toFixed(v >= 1e10 ? 1 : 2).replace(/\.0+$/, '') + 'B';
@@ -88,7 +88,7 @@
     return '₱' + v.toFixed(0);
   }
   function usd(v) {
-    if (v == null || v === '' || isNaN(v)) return '—';
+    if (v == null || v === '' || isNaN(v) || Number(v) === 0) return '—';
     v = Number(v);
     if (v >= 1e9) return 'US$' + (v / 1e9).toFixed(v >= 1e10 ? 1 : 2).replace(/\.0+$/, '') + 'B';
     if (v >= 1e6) return 'US$' + (v / 1e6).toFixed(v >= 1e8 ? 0 : 1).replace(/\.0$/, '') + 'M';
@@ -158,6 +158,8 @@
     set('u-added', meta.records_added_last_run != null ? String(meta.records_added_last_run) : '—');
     const nx = meta.next_scheduled ? new Date(meta.next_scheduled).toLocaleString('en-PH', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit', hour12: true }) : '';
     set('h-upd', meta.last_updated ? `Data updated ${fmtDateTime(meta.last_updated)}${nx ? ' · next update ' + nx : ''}` : '');
+    const bf = meta.backfill || {};
+    set('u-backfill', bf.months_total ? (bf.months_done >= bf.months_total ? `complete (${bf.months_total} months)` : `${bf.months_done} of ${bf.months_total} months collected so far`) : 'starting with the next update');
     set('u-window', meta.retention_from ? `${fmtDate(meta.retention_from)} – today (${meta.retention_years || 3} years)` : 'Last 3 years');
   }
 
