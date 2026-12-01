@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Source Register — RMO OSINT Seizure Portal</title>
-  <link rel="stylesheet" href="../assets/portal.css?v=15" />
-  <script src="../assets/portal.js?v=15"></script>
+  <link rel="stylesheet" href="../assets/portal.css?v=19" />
+  <script src="../assets/portal.js?v=19"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
 <body>
   <div id="chrome" data-base=".." data-active="sources"></div>
@@ -29,11 +31,19 @@
   </section>
 
   <main class="container">
-    <section class="kpi-grid">
+    <section class="kpi-grid five">
       <div class="kpi"><div class="kpi-label">Sources shown</div><div class="kpi-value" id="k-total">—</div><div class="kpi-sub">Matching filters</div></div>
       <div class="kpi"><div class="kpi-label">Countries &amp; bodies</div><div class="kpi-value" id="k-countries">—</div><div class="kpi-sub">Publisher jurisdictions</div></div>
       <div class="kpi"><div class="kpi-label">Live on last check</div><div class="kpi-value" id="k-live">—</div><div class="kpi-sub">Direct feed or search index reachable</div></div>
+      <div class="kpi"><div class="kpi-label">Blocked / offline</div><div class="kpi-value" id="k-off">—</div><div class="kpi-sub">Blocked, timed out or unreachable on last check</div></div>
       <div class="kpi"><div class="kpi-label">Records attributed</div><div class="kpi-value" id="k-rec">—</div><div class="kpi-sub">Primary + "also reported by"</div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><div><h2 class="card-title">Global coverage of sources</h2><p class="card-sub">Hover a country to see how many sources it has; click it to filter the register below.</p></div>
+        <button class="btn btn-sm" id="btn-clear-map" style="display:none">Clear country</button></div>
+      <div class="map-wrap"><svg id="src-map" viewBox="0 0 960 470" style="width:100%;height:auto;display:block" role="img" aria-label="Map of sources per country"></svg></div>
+      <div class="map-legend" id="src-legend"></div>
     </section>
 
     <section class="grid-2">
@@ -45,6 +55,15 @@
       <div class="card-header">
         <div><h2 class="card-title">Source register</h2><p class="card-sub">To add or remove a source, edit <code>collector/config/sources.json</code> in the repository.</p></div>
         <button class="btn btn-primary" id="btn-export">Export what I'm viewing (CSV)</button>
+      </div>
+      <div class="chip-row" id="src-chips">
+        <span class="chip-label">Quick filter</span>
+        <button class="chip active" data-p="">All</button>
+        <button class="chip" data-p="ph">Philippines</button>
+        <button class="chip" data-p="gov">Government agencies</button>
+        <button class="chip" data-p="news">National media</button>
+        <button class="chip" data-p="inv">Investigative &amp; specialist</button>
+        <button class="chip" data-p="live">Live only</button>
       </div>
       <div class="filters">
         <div class="field"><label for="f-rep">Reputation</label><select id="f-rep"><option value="">All tiers</option></select></div>
@@ -70,7 +89,8 @@
 
   <script>
     const P = PORTAL, $ = id => document.getElementById(id);
-    let D = null, filtered = [], limit = 100;
+    let D = null, filtered = [], limit = 100, preset = '';
+    const PRESET = { ph: r => r.country === 'Philippines', gov: r => (r.reputation || '').startsWith('A'), news: r => /media|news/i.test(r.type) && !/specialist|investigative/i.test(r.type), inv: r => /specialist|investigative/i.test(r.type) || (r.reputation || '').startsWith('D'), live: r => /^Live/.test(r.status) };
     function badge(s) {
       const l = (s || '').toLowerCase();
       const cls = l.startsWith('live') ? 'pill pill-ok' : (l.includes('block') || l.includes('no recent') ? 'pill pill-warn' : (l.includes('not yet') || l.includes('queued') ? 'pill' : 'pill pill-bad'));
@@ -80,11 +100,13 @@
     function apply() {
       const rg = $('f-region').value, lg = $('f-lang').value;
       const t = $('f-type').value, c = $('f-country').value, s = $('f-status').value, rp = $('f-rep').value, q = $('f-search').value.trim().toLowerCase();
-      filtered = D.sources.filter(r => (!rg || r.region === rg) && (!lg || r.language === lg) && (!rp || r.reputation === rp) && (!t || r.type === t) && (!c || r.country === c) && (!s || r.status === s) && (!q || `${r.name} ${r.domain} ${r.id}`.toLowerCase().includes(q)));
+      filtered = D.sources.filter(r => (!preset || PRESET[preset](r)) && (!rg || r.region === rg) && (!lg || r.language === lg) && (!rp || r.reputation === rp) && (!t || r.type === t) && (!c || r.country === c) && (!s || r.status === s) && (!q || `${r.name} ${r.domain} ${r.id}`.toLowerCase().includes(q)));
       const cnt = k => { const o = {}; filtered.forEach(r => o[r[k]] = (o[r[k]] || 0) + 1); return o; };
       $('k-total').textContent = filtered.length;
       $('k-countries').textContent = new Set(filtered.map(r => r.country)).size;
       $('k-live').textContent = filtered.filter(r => /^Live/.test(r.status)).length;
+      $('k-off').textContent = filtered.filter(r => /block|timeout|unreach|error|dead|dns/i.test(r.status || '')).length;
+      drawMap(c);
       $('k-rec').textContent = filtered.reduce((a, r) => a + (r.records || 0), 0).toLocaleString();
       P.bars($('chart-type'), cnt('reputation'), { selected: rp, onClick: k => { $('f-rep').value = rp === k ? '' : k; apply(); } });
       P.bars($('chart-status'), cnt('status'), { selected: s, onClick: k => { $('f-status').value = s === k ? '' : k; apply(); } });
@@ -102,8 +124,18 @@
     ['f-region', 'f-lang', 'f-rep', 'f-type', 'f-country', 'f-status'].forEach(id => $(id).addEventListener('change', reapply));
     $('f-search').addEventListener('input', reapply);
     $('more').addEventListener('click', () => { limit += 200; apply(); });
-    $('btn-reset').addEventListener('click', () => { ['f-region', 'f-lang', 'f-rep', 'f-type', 'f-country', 'f-status', 'f-search'].forEach(id => $(id).value = ''); apply(); });
+    $('btn-reset').addEventListener('click', () => { preset = ''; document.querySelectorAll('#src-chips .chip').forEach(x => x.classList.toggle('active', !x.dataset.p)); ['f-region', 'f-lang', 'f-rep', 'f-type', 'f-country', 'f-status', 'f-search'].forEach(id => $(id).value = ''); apply(); });
     $('btn-export').addEventListener('click', () => P.downloadCSV('rmo_osint_sources_filtered.csv', ['ID', 'Name', 'Domain', 'Reputation', 'Type', 'Country', 'Region', 'Language', 'Status', 'Items_scanned', 'Records', 'Last_checked'], filtered.map(r => [r.id, r.name, r.domain, r.reputation, r.type, r.country, r.region, r.language, r.status, r.articles_scanned, r.records, r.last_checked])));
+    function drawMap(sel) {
+      const counts = {}; filtered.forEach(r => { if (r.country && r.country !== 'International') counts[r.country] = (counts[r.country] || 0) + 1; });
+      P.worldMap({ svg: $('src-map'), counts, phCounts: true, thresholds: [1, 3, 6, 11, 21], unitLabel: 'Sources', legendEl: $('src-legend'), legendTitle: 'Sources per country',
+        onClick: k => { $('f-country').value = $('f-country').value === k ? '' : k; reapply(); } });
+      $('btn-clear-map').style.display = sel ? '' : 'none';
+    }
+    $('btn-clear-map').addEventListener('click', () => { $('f-country').value = ''; reapply(); });
+    document.querySelectorAll('#src-chips .chip').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#src-chips .chip').forEach(x => x.classList.toggle('active', x === b)); preset = b.dataset.p; reapply();
+    }));
     P.loadData('..').then(d => { D = d; P.fillUpdateInfo(d.meta); fill('f-rep', d.sources.map(r => r.reputation)); fill('f-region', d.sources.map(r => r.region)); fill('f-lang', d.sources.map(r => r.language)); fill('f-type', d.sources.map(r => r.type)); fill('f-country', d.sources.map(r => r.country)); fill('f-status', d.sources.map(r => r.status)); apply(); });
     P.onTheme(() => D && apply());
   </script>

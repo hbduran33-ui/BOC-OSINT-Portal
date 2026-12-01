@@ -21,6 +21,7 @@
     ['overview', '', 'Overview', ''],
     ['ph', 'seizure-register/', 'Philippine Seizures', ''],
     ['world', 'seizure-register/world.html', 'World Seizures', ''],
+    ['analysis', 'seizure-register/analysis.html', 'Analysis', ''],
     ['sources', 'source-register/', 'Sources', 'minor'],
   ];
   function pst() {

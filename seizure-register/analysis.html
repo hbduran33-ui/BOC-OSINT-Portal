@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philippine Analysis — RMO OSINT Seizure Portal</title>
+  <link rel="stylesheet" href="../assets/portal.css?v=19" />
+  <script src="../assets/portal.js?v=19"></script>
+  <style>
+    .viz { --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #6a4ce2; --cO: #9aa3ad; }
+    :root[data-theme="dark"] .viz { --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #9887ef; --cO: #6b737c; }
+    .tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); margin: 4px 0 18px; overflow-x: auto; }
+    .tabs button { border: 0; background: none; font: inherit; font-weight: 500; color: var(--fg-2); padding: 10px 16px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+    .tabs button.on { color: var(--fg); border-bottom-color: var(--gold); font-weight: 700; }
+    .tabpane { display: none; } .tabpane.on { display: block; }
+    .stk-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--fg-2); margin: 2px 0 14px; }
+    .stk-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+    .stk-row { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 12px; margin: 10px 0; }
+    .stk-row .y { font-weight: 700; color: var(--fg); }
+    .stk-row .t { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); font-weight: 600; }
+    .stk-bar { display: flex; gap: 2px; height: 26px; }
+    .stk-bar span { display: block; height: 100%; min-width: 3px; cursor: default; }
+    .stk-bar span:first-child { border-radius: 4px 0 0 4px; } .stk-bar span:last-child { border-radius: 0 4px 4px 0; }
+    .stk-bar span:only-child { border-radius: 4px; }
+    .stk-note { font-size: 12.5px; color: var(--fg-3); margin-top: 8px; }
+    table.sum td.num, table.sum th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.sum tfoot td { font-weight: 700; border-top: 2px solid var(--border); }
+    .cardhead-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    @media (max-width: 640px) { .stk-row { grid-template-columns: 44px 1fr 44px; gap: 8px; } }
+  </style>
+</head>
+<body>
+  <div id="chrome" data-base=".." data-active="analysis"></div>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Analysis · Philippine Seizures · last 3 years</div>
+      <h1>Philippine Seizure Analysis</h1>
+      <p>Customs and illicit-trade seizures made in the Philippines, broken down by year, commodity, agency and BOC district.
+        Counts are public OSINT records only, from reputable sources; every figure below is built from the records on the
+        <a href="./" style="color:inherit;text-decoration:underline">Philippine Seizures</a> page and each table can be exported.</p>
+      <div class="update-strip"><span>Last updated: <b id="u-last">—</b></span><span>Data window: <b id="u-window">Last 3 years</b></span></div>
+    </div>
+  </section>
+
+  <main class="container viz">
+    <section class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Seizure cases</div><div class="kpi-value" id="k-n">—</div><div class="kpi-sub" id="k-n-sub">Last 3 years</div></div>
+      <div class="kpi"><div class="kpi-label">Reported value</div><div class="kpi-value" id="k-v">—</div><div class="kpi-sub" id="k-v-sub">Approx. ₱, records stating a value</div></div>
+      <div class="kpi"><div class="kpi-label">Seized weight</div><div class="kpi-value" id="k-kg">—</div><div class="kpi-sub" id="k-kg-sub">Records stating kg or tonnes</div></div>
+      <div class="kpi"><div class="kpi-label">BOC involved</div><div class="kpi-value" id="k-boc">—</div><div class="kpi-sub" id="k-boc-sub">Share of cases</div></div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="year" role="tab">By year</button>
+      <button data-tab="commodity" role="tab">By commodity</button>
+      <button data-tab="agency" role="tab">By agency</button>
+      <button data-tab="district" role="tab">By BOC district</button>
+    </div>
+
+    <!-- BY YEAR -->
+    <div class="tabpane on" id="tab-year">
+      <section class="grid-2">
+        <div class="card"><div class="card-header"><div><h2 class="card-title">Annual seizures by lead agency</h2><p class="card-sub">Cases per year, split by the agency that led the seizure. Hover a segment for details.</p></div></div><div id="yr-agency"></div></div>
+        <div class="card"><div class="card-header"><div><h2 class="card-title">Annual seizures by commodity</h2><p class="card-sub">Cases per year, top commodities; the rest are grouped as Other.</p></div></div><div id="yr-cat"></div></div>
+      </section>
+      <section class="card">
+        <div class="card-header"><div><h2 class="card-title">Year summary</h2><p class="card-sub" id="yr-note">Partial years are marked.</p></div><button class="btn btn-sm" data-export="year">Export CSV</button></div>
+        <div class="table-wrap"><table class="stack sum" id="t-year"></table></div>
+      </section>
+    </div>
+
+    <!-- BY COMMODITY -->
+    <div class="tabpane" id="tab-commodity">
+      <section class="card">
+        <div class="card-header"><div><h2 class="card-title">Commodity summary</h2><p class="card-sub">Click a commodity to open its records on the Philippine Seizures page.</p></div><button class="btn btn-sm" data-export="commodity">Export CSV</button></div>
+        <div class="table-wrap"><table class="stack sum" id="t-cat"></table></div>
+      </section>
+      <section class="card">
+        <div class="card-header"><div><h2 class="card-title">Illegal drugs by drug type</h2><p class="card-sub">Drug type read from each report; "Unspecified" when the report does not name it.</p></div><button class="btn btn-sm" data-export="drug">Export CSV</button></div>
+        <div class="table-wrap"><table class="stack sum" id="t-drug"></table></div>
+      </section>
+    </div>
+
+    <!-- BY AGENCY -->
+    <div class="tabpane" id="tab-agency">
+      <section class="card">
+        <div class="card-header"><div><h2 class="card-title">Seizures by agency</h2><p class="card-sub">Every agency named in a report is counted, so joint operations count for each agency.</p></div>
+          <div class="seg" id="ag-metric"><button class="on" data-m="n">Cases</button><button data-m="kg">Weight (kg)</button><button data-m="v">Value (₱)</button></div></div>
+        <div id="ag-bars"></div>
+      </section>
+      <section class="card">
+        <div class="card-header"><div><h2 class="card-title">Agency operational profile</h2><p class="card-sub">What each agency seizes, where, and how often it works with BOC.</p></div><button class="btn btn-sm" data-export="agency">Export CSV</button></div>
+        <div class="table-wrap"><table class="stack sum" id="t-agency"></table></div>
+      </section>
+    </div>
+
+    <!-- BY DISTRICT -->
+    <div class="tabpane" id="tab-district">
+      <section class="card">
+        <div class="card-header"><div><h2 class="card-title">BOC district profile</h2><p class="card-sub">Seizures mapped to the 17 BOC collection districts by place named in the report. Click a district to open its records.</p></div><button class="btn btn-sm" data-export="district">Export CSV</button></div>
+        <div class="table-wrap"><table class="stack sum" id="t-district"></table></div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+
+  <script>
+    const P = PORTAL, $ = id => document.getElementById(id);
+    let ROWS = [], META = {}, agMetric = 'n';
+    const EXPORTS = {};
+    const kgOf = r => Number(r.qty_kg || 0);
+    const phpOf = r => Number(r.value_php || 0);
+    const kgFmt = v => v >= 1000 ? (v / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 }) + ' t' : v.toLocaleString(undefined, { maximumFractionDigits: 1 }) + ' kg';
+    const topOf = (rows, f) => { const c = {}; rows.forEach(r => { const k = f(r); if (k) c[k] = (c[k] || 0) + 1; }); const e = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return e ? e[0] : '—'; };
+    const group = (rows, f) => { const g = {}; rows.forEach(r => [].concat(f(r) || []).forEach(k => { if (k) (g[k] = g[k] || []).push(r); })); return g; };
+    const DRUGS = [['Methamphetamine (shabu)', /shabu|methamphetamine|\bmeth\b|\bice\b/i], ['Cocaine', /cocaine/i], ['Marijuana / kush', /marijuana|cannabis|kush|\bweed\b/i],
+      ['Ecstasy / MDMA', /ecstasy|mdma|party drug/i], ['Ketamine', /ketamine/i], ['Heroin', /heroin/i], ['Other named drug', /fentanyl|tramadol|nimetazepam|valium|diazepam|lsd|opium|captagon/i]];
+    const drugType = r => { const t = `${r.detail || ''} ${r.headline || ''}`; const d = DRUGS.find(([, re]) => re.test(t)); return d ? d[0] : 'Unspecified'; };
+    const shortDist = d => d.replace(/^Port of /, '').replace(/ \(.*\)$/, '');
+
+    function stacked(el, rows, keyOf, maxKeys) {
+      const years = [...new Set(rows.map(r => r.year))].sort();
+      const tot = {}; rows.forEach(r => { const k = keyOf(r) || 'Unspecified'; tot[k] = (tot[k] || 0) + 1; });
+      const keys = Object.entries(tot).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+      const main = keys.slice(0, keys.length > maxKeys ? maxKeys - 1 : maxKeys);
+      const ks = main.concat(keys.length > main.length ? ['Other'] : []);
+      const col = k => k === 'Other' ? 'var(--cO)' : `var(--c${main.indexOf(k) + 1})`;
+      const maxY = Math.max(1, ...years.map(y => rows.filter(r => r.year === y).length));
+      const tip = P.tooltip();
+      el.innerHTML = `<div class="stk-legend">${ks.map(k => `<span><i style="background:${col(k)}"></i>${P.esc(k)}</span>`).join('')}</div>` +
+        years.map(y => {
+          const yr = rows.filter(r => r.year === y), c = {};
+          yr.forEach(r => { let k = keyOf(r) || 'Unspecified'; if (!main.includes(k)) k = 'Other'; c[k] = (c[k] || 0) + 1; });
+          return `<div class="stk-row"><span class="y">${y}</span><div class="stk-bar" style="width:${(yr.length / maxY * 100).toFixed(1)}%">${ks.filter(k => c[k]).map(k =>
+            `<span style="flex:${c[k]};background:${col(k)}" data-tip="${P.esc(`<div class='tt-h'><i style='background:${col(k)}'></i>${k} · ${y}</div><div class='tt-r'><span>Cases</span><b>${c[k]}</b></div><div class='tt-r'><span>Share of ${y}</span><b>${P.pct(c[k], yr.length)}</b></div>`)}"></span>`).join('')}</div><span class="t">${yr.length}</span></div>`;
+        }).join('') + `<div class="stk-note">Bar length = cases in the year. ${partialNote()}</div>`;
+      el.querySelectorAll('[data-tip]').forEach(s => { s.addEventListener('mousemove', ev => tip.show(ev, s.dataset.tip)); s.addEventListener('mouseleave', () => tip.hide()); });
+    }
+    function partialNote() {
+      const from = META.retention_from || '', to = (META.last_updated || '').slice(0, 10);
+      return from ? `The first (${from.slice(0, 4)}, from ${P.fmtDate(from)}) and current (${to.slice(0, 4)}) years are partial.` : '';
+    }
+
+    function table(id, head, body, foot, exportKey, csvHead, csvRows) {
+      $(id).innerHTML = `<thead><tr>${head.map(h => `<th class="${h[1] || ''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${body.join('') || `<tr><td colspan="${head.length}" class="empty-note">No records yet.</td></tr>`}</tbody>${foot ? `<tfoot>${foot}</tfoot>` : ''}`;
+      EXPORTS[exportKey] = [csvHead, csvRows];
+    }
+    const td = (v, cls = '') => `<td class="${cls}">${v}</td>`;
+
+    function render() {
+      const R = ROWS, n = R.length, sumV = R.reduce((a, r) => a + phpOf(r), 0), sumKg = R.reduce((a, r) => a + kgOf(r), 0), boc = R.filter(r => r.boc_involved).length;
+      $('k-n').textContent = n.toLocaleString(); $('k-n-sub').textContent = `${new Set(R.map(r => r.year)).size} calendar year${new Set(R.map(r => r.year)).size === 1 ? '' : 's'} · ${new Set(R.map(r => r.category)).size} commodities`;
+      $('k-v').textContent = P.php(sumV); $('k-v-sub').textContent = `From ${R.filter(phpOf).length} records stating a value`;
+      $('k-kg').textContent = kgFmt(sumKg); $('k-kg-sub').textContent = `From ${R.filter(kgOf).length} records stating a weight`;
+      $('k-boc').textContent = boc.toLocaleString(); $('k-boc-sub').textContent = `${P.pct(boc, n)} of cases`;
+
+      // ---- by year
+      stacked($('yr-agency'), R, r => (r.agencies && r.agencies[0]) || r.agency, 6);
+      stacked($('yr-cat'), R, r => r.category, 6);
+      const byY = group(R, r => r.year), years = Object.keys(byY).sort().reverse();
+      const yRow = y => { const l = byY[y]; return [y, l.length, l.filter(r => r.boc_involved).length, l.reduce((a, r) => a + kgOf(r), 0), l.reduce((a, r) => a + phpOf(r), 0), topOf(l, r => r.category), topOf(l, r => r.district ? shortDist(r.district) : '')]; };
+      table('t-year', [['Year'], ['Cases', 'num'], ['BOC involved', 'num'], ['Weight', 'num'], ['Reported value', 'num'], ['Top commodity'], ['Top district']],
+        years.map(y => { const x = yRow(y); return `<tr>${td(`<strong>${y}</strong>`)}${td(x[1], 'num')}${td(`${x[2]} <span class="sub">(${P.pct(x[2], x[1])})</span>`, 'num')}${td(kgFmt(x[3]), 'num')}${td(P.php(x[4]), 'num')}${td(P.esc(x[5]))}${td(P.esc(x[6]))}</tr>`; }),
+        `<tr>${td('Total')}${td(n, 'num')}${td(boc, 'num')}${td(kgFmt(sumKg), 'num')}${td(P.php(sumV), 'num')}${td('')}${td('')}</tr>`,
+        'year', ['Year', 'Cases', 'BOC_involved', 'Weight_kg', 'Value_PHP', 'Top_commodity', 'Top_district'], years.map(yRow));
+      $('yr-note').textContent = partialNote() || 'Calendar years.';
+
+      // ---- by commodity
+      const byC = group(R, r => r.category), cats = Object.keys(byC).sort((a, b) => byC[b].length - byC[a].length);
+      const cRow = c => { const l = byC[c]; const ds = l.map(r => r.date).sort(); return [c, l.length, P.pct(l.length, n), l.reduce((a, r) => a + kgOf(r), 0), l.reduce((a, r) => a + phpOf(r), 0), P.pct(l.filter(r => r.boc_involved).length, l.length), topOf(l, r => r.district ? shortDist(r.district) : ''), topOf(l, r => r.origin), ds[0], ds[ds.length - 1]]; };
+      table('t-cat', [['Commodity'], ['Cases', 'num'], ['Share', 'num'], ['Weight', 'num'], ['Reported value', 'num'], ['BOC involved', 'num'], ['Top district'], ['Top stated origin'], ['Latest']],
+        cats.map(c => { const x = cRow(c); return `<tr>${td(`<a href="./?category=${encodeURIComponent(c)}"><strong>${P.esc(c)}</strong></a>`)}${td(x[1], 'num')}${td(x[2], 'num')}${td(x[3] ? kgFmt(x[3]) : '—', 'num')}${td(P.php(x[4]), 'num')}${td(x[5], 'num')}${td(P.esc(x[6]))}${td(P.esc(x[7]))}${td(P.fmtDate(x[9]))}</tr>`; }),
+        null, 'commodity', ['Commodity', 'Cases', 'Share', 'Weight_kg', 'Value_PHP', 'BOC_share', 'Top_district', 'Top_origin', 'First', 'Latest'], cats.map(cRow));
+      const drugs = R.filter(r => r.category === 'Illegal drugs'), byD = group(drugs, drugType), dk = Object.keys(byD).sort((a, b) => (a === 'Unspecified') - (b === 'Unspecified') || byD[b].length - byD[a].length);
+      const dRow = d => { const l = byD[d]; return [d, l.length, l.reduce((a, r) => a + kgOf(r), 0), l.reduce((a, r) => a + phpOf(r), 0), topOf(l, r => r.district ? shortDist(r.district) : ''), topOf(l, r => r.origin), topOf(l, r => r.conveyance)]; };
+      table('t-drug', [['Drug type'], ['Cases', 'num'], ['Weight', 'num'], ['Reported value', 'num'], ['Top district'], ['Top stated origin'], ['Top conveyance']],
+        dk.map(d => { const x = dRow(d); return `<tr>${td(`<strong>${P.esc(d)}</strong>`)}${td(x[1], 'num')}${td(x[2] ? kgFmt(x[2]) : '—', 'num')}${td(P.php(x[3]), 'num')}${td(P.esc(x[4]))}${td(P.esc(x[5]))}${td(P.esc(x[6]))}</tr>`; }),
+        null, 'drug', ['Drug_type', 'Cases', 'Weight_kg', 'Value_PHP', 'Top_district', 'Top_origin', 'Top_conveyance'], dk.map(dRow));
+
+      // ---- by agency
+      const byA = group(R, r => (r.agencies && r.agencies.length) ? r.agencies : [r.agency]);
+      const metric = { n: l => l.length, kg: l => l.reduce((a, r) => a + kgOf(r), 0), v: l => l.reduce((a, r) => a + phpOf(r), 0) }[agMetric];
+      P.bars($('ag-bars'), Object.fromEntries(Object.entries(byA).map(([k, l]) => [k, metric(l)])), { ranks: true, fmt: agMetric === 'n' ? (v => v.toLocaleString()) : agMetric === 'kg' ? kgFmt : P.php });
+      const ags = Object.keys(byA).sort((a, b) => byA[b].length - byA[a].length);
+      const aRow = a => { const l = byA[a]; return [a, l.length, l.filter(r => (r.agencies || []).length > 1).length, l.reduce((s, r) => s + kgOf(r), 0), l.reduce((s, r) => s + phpOf(r), 0), topOf(l, r => r.category), topOf(l, r => r.district ? shortDist(r.district) : ''), a === 'BOC' ? '—' : P.pct(l.filter(r => r.boc_involved).length, l.length)]; };
+      table('t-agency', [['Agency'], ['Cases', 'num'], ['Joint ops', 'num'], ['Weight', 'num'], ['Reported value', 'num'], ['Main commodity'], ['Main district'], ['With BOC', 'num']],
+        ags.map(a => { const x = aRow(a); return `<tr>${td(`<a href="./?agency=${encodeURIComponent(a)}"><strong>${P.esc(a)}</strong></a>`)}${td(x[1], 'num')}${td(x[2], 'num')}${td(x[3] ? kgFmt(x[3]) : '—', 'num')}${td(P.php(x[4]), 'num')}${td(P.esc(x[5]))}${td(P.esc(x[6]))}${td(x[7], 'num')}</tr>`; }),
+        null, 'agency', ['Agency', 'Cases', 'Joint_ops', 'Weight_kg', 'Value_PHP', 'Main_commodity', 'Main_district', 'With_BOC'], ags.map(aRow));
+
+      // ---- by district
+      const byDi = group(R, r => r.district), dis = Object.keys(byDi).sort((a, b) => byDi[b].length - byDi[a].length);
+      const diRow = d => { const l = byDi[d]; return [d, l.length, l.filter(r => r.boc_involved).length, l.reduce((s, r) => s + kgOf(r), 0), l.reduce((s, r) => s + phpOf(r), 0), topOf(l, r => r.category), topOf(l, r => r.origin), topOf(l, r => r.conveyance)]; };
+      const unm = R.filter(r => !r.district).length;
+      table('t-district', [['BOC district'], ['Cases', 'num'], ['BOC involved', 'num'], ['Weight', 'num'], ['Reported value', 'num'], ['Main commodity'], ['Top stated origin'], ['Top conveyance']],
+        dis.map(d => { const x = diRow(d); return `<tr>${td(`<a href="./?district=${encodeURIComponent(d)}"><strong>${P.esc(d)}</strong></a>`)}${td(x[1], 'num')}${td(x[2], 'num')}${td(x[3] ? kgFmt(x[3]) : '—', 'num')}${td(P.php(x[4]), 'num')}${td(P.esc(x[5]))}${td(P.esc(x[6]))}${td(P.esc(x[7]))}</tr>`; }),
+        unm ? `<tr>${td(`Place not stated <span class="sub">(not mapped)</span>`)}${td(unm, 'num')}${td('')}${td('')}${td('')}${td('')}${td('')}${td('')}</tr>` : '',
+        'district', ['District', 'Cases', 'BOC_involved', 'Weight_kg', 'Value_PHP', 'Main_commodity', 'Top_origin', 'Top_conveyance'], dis.map(diRow));
+    }
+
+    document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('on', p.id === 'tab-' + b.dataset.tab));
+      history.replaceState(null, '', '#' + b.dataset.tab);
+    }));
+    const h = location.hash.slice(1); if (h) { const b = document.querySelector(`.tabs button[data-tab="${h}"]`); if (b) b.click(); }
+    document.querySelectorAll('#ag-metric button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#ag-metric button').forEach(x => x.classList.toggle('on', x === b)); agMetric = b.dataset.m; render();
+    }));
+    document.querySelectorAll('[data-export]').forEach(b => b.addEventListener('click', () => { const [hd, rows] = EXPORTS[b.dataset.export] || [[], []]; P.downloadCSV(`rmo_ph_analysis_${b.dataset.export}.csv`, hd, rows); }));
+    P.onTheme(() => ROWS.length && render());
+
+    P.loadData('..').then(d => {
+      META = d.meta; P.fillUpdateInfo(d.meta);
+      ROWS = d.rows.filter(r => (r.scope || 'Philippines') === 'Philippines').map(r => Object.assign(r, { year: r.year || +r.date.slice(0, 4) }));
+      render();
+    });
+  </script>
+</body>
+</html>
