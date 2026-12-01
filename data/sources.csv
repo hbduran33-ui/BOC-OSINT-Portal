@@ -11,11 +11,11 @@ PH-GOV-10,Philippine Navy,Philippines,Southeast Asia,English,Philippine governme
 PH-GOV-11,Philippine Ports Authority (PPA),Philippines,Southeast Asia,English,Philippine government agency,ppa.com.ph,RMO list,,Live,False,A · Official,0,1,2026-12-02T02:08+08:00
 PH-GOV-12,Bureau of Fisheries and Aquatic Resources (BFAR),Philippines,Southeast Asia,English,Philippine government agency,bfar.da.gov.ph,RMO list,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
 PH-GOV-13,Department of Environment and Natural Resources (DENR),Philippines,Southeast Asia,English,Philippine government agency,denr.gov.ph,RMO list,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
-PH-MED-01,Philippine Daily Inquirer,Philippines,Southeast Asia,English,Philippine national media,inquirer.net,RMO list,https://newsinfo.inquirer.net/feed,Live (RSS),False,C · Established national media,1121,245,2026-12-02T02:08+08:00
-PH-MED-02,The Philippine Star,Philippines,Southeast Asia,English,Philippine national media,philstar.com,RMO list,https://www.philstar.com/rss/nation,Live (RSS),False,C · Established national media,565,91,2026-12-02T02:08+08:00
-PH-MED-03,Manila Bulletin,Philippines,Southeast Asia,English,Philippine national media,mb.com.ph,RMO list,,Live,False,C · Established national media,40,100,2026-12-02T02:08+08:00
-PH-MED-04,GMA News,Philippines,Southeast Asia,English,Philippine national media,gmanetwork.com,RMO list,https://data.gmanetwork.com/gno/rss/news/nation/feed.xml,Live (RSS),False,C · Established national media,236,89,2026-12-02T02:08+08:00
-PH-MED-05,ABS-CBN News,Philippines,Southeast Asia,English,Philippine national media,abs-cbn.com,RMO list,,Live,False,C · Established national media,245,26,2026-12-02T02:08+08:00
+PH-MED-01,Philippine Daily Inquirer,Philippines,Southeast Asia,English,Philippine national media,inquirer.net,RMO list,https://newsinfo.inquirer.net/feed,Live (RSS),False,C · Established national media,1121,251,2026-12-02T02:08+08:00
+PH-MED-02,The Philippine Star,Philippines,Southeast Asia,English,Philippine national media,philstar.com,RMO list,https://www.philstar.com/rss/nation,Live (RSS),False,C · Established national media,565,101,2026-12-02T02:08+08:00
+PH-MED-03,Manila Bulletin,Philippines,Southeast Asia,English,Philippine national media,mb.com.ph,RMO list,,Live,False,C · Established national media,40,104,2026-12-02T02:08+08:00
+PH-MED-04,GMA News,Philippines,Southeast Asia,English,Philippine national media,gmanetwork.com,RMO list,https://data.gmanetwork.com/gno/rss/news/nation/feed.xml,Live (RSS),False,C · Established national media,236,91,2026-12-02T02:08+08:00
+PH-MED-05,ABS-CBN News,Philippines,Southeast Asia,English,Philippine national media,abs-cbn.com,RMO list,,Live,False,C · Established national media,245,28,2026-12-02T02:08+08:00
 PH-MED-06,Rappler,Philippines,Southeast Asia,English,Philippine national media,rappler.com,RMO list,https://www.rappler.com/feed/,Live (RSS),False,C · Established national media,148,5,2026-12-02T02:08+08:00
 PH-MED-07,The Manila Times,Philippines,Southeast Asia,English,Philippine national media,manilatimes.net,RMO list,https://www.manilatimes.net/news/feed/,Live (RSS),False,C · Established national media,706,18,2026-12-02T02:08+08:00
 PH-MED-08,Daily Tribune,Philippines,Southeast Asia,English,Philippine national media,tribune.net.ph,RMO list,,Live,False,C · Established national media,940,95,2026-12-02T02:08+08:00
@@ -26,55 +26,55 @@ PH-MED-12,News5 / TV5,Philippines,Southeast Asia,English,Philippine national med
 PH-MED-13,MindaNews,Philippines,Southeast Asia,English,Philippine national media,mindanews.com,RMO list,https://www.mindanews.com/feed/,Live (RSS),False,D · Regional / specialist,400,0,2026-12-02T02:08+08:00
 PH-MED-14,PortCalls Asia,Philippines,Southeast Asia,English,Specialist trade & maritime media,portcalls.com,RMO list,https://portcalls.com/feed/,Live (RSS),False,D · Regional / specialist,97,19,2026-12-02T02:08+08:00
 INT-WIRE-01,Reuters,International,International,English,International news agency,reuters.com,RMO list,,Live,False,B · Wire / outlet of record,127,12,2026-12-02T02:08+08:00
-INT-WIRE-02,Associated Press,International,International,English,International news agency,apnews.com,RMO list,,Live,False,B · Wire / outlet of record,300,9,2026-11-30T16:05+08:00
+INT-WIRE-02,Associated Press,International,International,English,International news agency,apnews.com,RMO list,,Live,False,B · Wire / outlet of record,300,11,2026-11-30T16:05+08:00
 INT-WIRE-03,AFP via France 24,International,International,English,International news agency,france24.com,RMO list,,Live,False,B · Wire / outlet of record,33,1,2026-12-02T02:08+08:00
 INT-WIRE-04,Bernama,Malaysia,Southeast Asia,English,International news agency,bernama.com,RMO list,,Live,False,B · Wire / outlet of record,30,7,2026-12-02T02:08+08:00
 INT-WIRE-05,Kyodo News,Japan,East Asia,English,International news agency,kyodonews.net,RMO list,,Live,False,B · Wire / outlet of record,0,0,2026-11-30T16:05+08:00
-INT-WIRE-06,Yonhap News Agency,South Korea,East Asia,English,International news agency,yna.co.kr,RMO list,,Live,False,B · Wire / outlet of record,2,7,2026-11-30T16:05+08:00
+INT-WIRE-06,Yonhap News Agency,South Korea,East Asia,English,International news agency,yna.co.kr,RMO list,,Live,False,B · Wire / outlet of record,2,9,2026-11-30T16:05+08:00
 INT-WIRE-07,Focus Taiwan (CNA),Taiwan,East Asia,English,International news agency,focustaiwan.tw,RMO list,,Live,False,B · Wire / outlet of record,0,0,2026-11-30T16:05+08:00
-INT-MED-01,BBC News,United Kingdom,Europe,English,International media,bbc.com,RMO list,,Live,False,B · Wire / outlet of record,148,33,2026-12-02T02:08+08:00
+INT-MED-01,BBC News,United Kingdom,Europe,English,International media,bbc.com,RMO list,,Live,False,B · Wire / outlet of record,148,40,2026-12-02T02:08+08:00
 INT-MED-02,Al Jazeera,Qatar,Middle East & North Africa,English,International media,aljazeera.com,RMO list,,Live,False,B · Wire / outlet of record,126,0,2026-12-02T02:08+08:00
-INT-MED-03,South China Morning Post,Hong Kong,East Asia,English,International media,scmp.com,RMO list,,Live,False,C · Established national media,85,44,2026-12-02T02:08+08:00
-INT-MED-04,The Straits Times,Singapore,Southeast Asia,English,International media,straitstimes.com,RMO list,,Live,False,C · Established national media,209,32,2026-12-02T02:08+08:00
+INT-MED-03,South China Morning Post,Hong Kong,East Asia,English,International media,scmp.com,RMO list,,Live,False,C · Established national media,85,47,2026-12-02T02:08+08:00
+INT-MED-04,The Straits Times,Singapore,Southeast Asia,English,International media,straitstimes.com,RMO list,,Live,False,C · Established national media,209,35,2026-12-02T02:08+08:00
 INT-MED-05,CNA (Channel NewsAsia),Singapore,Southeast Asia,English,International media,channelnewsasia.com,RMO list,,Live,False,C · Established national media,56,13,2026-11-30T16:05+08:00
-INT-MED-06,The Star (Malaysia),Malaysia,Southeast Asia,English,International media,thestar.com.my,RMO list,,Live,False,C · Established national media,287,29,2026-12-01T14:24+08:00
+INT-MED-06,The Star (Malaysia),Malaysia,Southeast Asia,English,International media,thestar.com.my,RMO list,,Live,False,C · Established national media,287,30,2026-12-01T14:24+08:00
 INT-MED-07,New Straits Times,Malaysia,Southeast Asia,English,International media,nst.com.my,RMO list,,Live,False,C · Established national media,324,50,2026-12-02T02:08+08:00
 INT-MED-08,Bangkok Post,Thailand,Southeast Asia,English,International media,bangkokpost.com,RMO list,,Live,False,C · Established national media,15,26,2026-11-30T16:05+08:00
 INT-MED-09,VnExpress International,Vietnam,Southeast Asia,English,International media,vnexpress.net,RMO list,,Live,False,C · Established national media,8,0,2026-12-02T02:08+08:00
 INT-MED-10,The Japan Times,Japan,East Asia,English,International media,japantimes.co.jp,RMO list,,Live,False,C · Established national media,12,0,2026-11-30T16:05+08:00
 INT-MED-11,The Korea Herald,South Korea,East Asia,English,International media,koreaherald.com,RMO list,,Live,False,C · Established national media,17,1,2026-11-30T16:05+08:00
-INT-MED-12,ABC News (Australia),Australia,Oceania,English,International media,abc.net.au,RMO list,,Live,False,B · Wire / outlet of record,70,20,2026-12-02T02:08+08:00
-INT-MED-13,The Guardian,United Kingdom,Europe,English,International media,theguardian.com,RMO list,,Live,False,B · Wire / outlet of record,127,15,2026-12-02T02:08+08:00
+INT-MED-12,ABC News (Australia),Australia,Oceania,English,International media,abc.net.au,RMO list,,Live,False,B · Wire / outlet of record,70,24,2026-12-02T02:08+08:00
+INT-MED-13,The Guardian,United Kingdom,Europe,English,International media,theguardian.com,RMO list,,Live,False,B · Wire / outlet of record,127,16,2026-12-02T02:08+08:00
 INT-MED-14,The New York Times,United States,North America,English,International media,nytimes.com,RMO list,,Live,False,B · Wire / outlet of record,124,1,2026-11-30T16:05+08:00
-INT-MED-15,Arab News,Saudi Arabia,Middle East & North Africa,English,International media,arabnews.com,RMO list,,Live,False,C · Established national media,135,7,2026-11-30T16:05+08:00
+INT-MED-15,Arab News,Saudi Arabia,Middle East & North Africa,English,International media,arabnews.com,RMO list,,Live,False,C · Established national media,135,8,2026-11-30T16:05+08:00
 INT-MED-16,Arab News Pakistan,Pakistan,South Asia & Indian Ocean,English,International media,arabnews.pk,RMO list,,Live,False,C · Established national media,20,7,2026-11-30T16:05+08:00
-INT-MED-17,Gulf News,United Arab Emirates,Middle East & North Africa,English,International media,gulfnews.com,RMO list,,Live,False,C · Established national media,89,24,2026-12-01T14:24+08:00
+INT-MED-17,Gulf News,United Arab Emirates,Middle East & North Africa,English,International media,gulfnews.com,RMO list,,Live,False,C · Established national media,89,27,2026-12-01T14:24+08:00
 INT-MED-18,Khaleej Times,United Arab Emirates,Middle East & North Africa,English,International media,khaleejtimes.com,RMO list,,Live,False,C · Established national media,300,9,2026-11-30T16:05+08:00
 INT-MED-19,The Jakarta Post,Indonesia,Southeast Asia,English,International media,thejakartapost.com,RMO list,,Live,False,C · Established national media,106,2,2026-11-30T16:05+08:00
 INT-MED-20,Taipei Times,Taiwan,East Asia,English,International media,taipeitimes.com,RMO list,,Live,False,C · Established national media,13,3,2026-11-30T16:05+08:00
 INT-GOV-01,UN Office on Drugs and Crime (UNODC),International,International,English,Foreign government & international body,unodc.org,RMO list,,Live,False,A · Official,19,1,2026-11-30T16:05+08:00
 INT-GOV-02,World Customs Organization (WCO) news,International,International,English,Foreign government & international body,wcoomd.org,RMO list,,Live,False,A · Official,4,0,2026-11-30T16:05+08:00
 INT-GOV-03,INTERPOL,International,International,English,Foreign government & international body,interpol.int,RMO list,,Live,False,A · Official,2,1,2026-11-30T16:05+08:00
-INT-GOV-04,U.S. Customs and Border Protection,United States,North America,English,Foreign government & international body,cbp.gov,RMO list,,Live,False,A · Official,51,151,2026-11-30T16:05+08:00
+INT-GOV-04,U.S. Customs and Border Protection,United States,North America,English,Foreign government & international body,cbp.gov,RMO list,,Live,False,A · Official,51,156,2026-11-30T16:05+08:00
 INT-GOV-05,U.S. Department of Justice,United States,North America,English,Foreign government & international body,justice.gov,RMO list,,Live,False,A · Official,80,1,2026-11-30T16:05+08:00
 INT-GOV-06,Australian Border Force,Australia,Oceania,English,Foreign government & international body,abf.gov.au,RMO list,,Live,False,A · Official,3,0,2026-11-30T16:05+08:00
 INT-GOV-07,Australian Federal Police,Australia,Oceania,English,Foreign government & international body,afp.gov.au,RMO list,,Live,False,A · Official,20,1,2026-11-30T16:05+08:00
-INT-GOV-08,Hong Kong SAR Government press releases (incl. Customs),Hong Kong,East Asia,English,Foreign government & international body,info.gov.hk,RMO list,,Live,False,A · Official,103,148,2026-11-30T16:05+08:00
+INT-GOV-08,Hong Kong SAR Government press releases (incl. Customs),Hong Kong,East Asia,English,Foreign government & international body,info.gov.hk,RMO list,,Live,False,A · Official,103,157,2026-11-30T16:05+08:00
 INT-GOV-09,Royal Malaysian Customs Department,Malaysia,Southeast Asia,English,Foreign government & international body,customs.gov.my,RMO list,,Live,False,A · Official,3,0,2026-11-30T16:05+08:00
 INT-GOV-10,Central Narcotics Bureau (Singapore),Singapore,Southeast Asia,English,Foreign government & international body,cnb.gov.sg,RMO list,,Live,False,A · Official,4,1,2026-11-30T16:05+08:00
-INT-GOV-11,UK Government (Border Force),United Kingdom,Europe,English,Foreign government & international body,gov.uk,RMO list,,Live,False,A · Official,131,9,2026-12-01T14:24+08:00
+INT-GOV-11,UK Government (Border Force),United Kingdom,Europe,English,Foreign government & international body,gov.uk,RMO list,,Live,False,A · Official,131,11,2026-12-01T14:24+08:00
 INT-GOV-12,New Zealand Customs Service,New Zealand,Oceania,English,Foreign government & international body,customs.govt.nz,RMO list,,Live,False,A · Official,3,0,2026-11-30T16:05+08:00
 INT-GOV-13,Europol,International,International,English,Foreign government & international body,europol.europa.eu,RMO list,,Live,False,A · Official,1,5,2026-11-30T16:05+08:00
-W-EU-01,Deutsche Welle,Germany,Europe,English,International media,dw.com,RMO list,,Live,False,B · Wire / outlet of record,58,5,2026-11-30T16:05+08:00
-W-EU-02,Euronews,International,International,English,International media,euronews.com,RMO list,,Live,False,C · Established national media,24,6,2026-12-02T02:08+08:00
-W-EU-03,The Independent,United Kingdom,Europe,English,International media,independent.co.uk,RMO list,,Live,False,C · Established national media,106,25,2026-12-01T14:24+08:00
-W-EU-04,The Telegraph,United Kingdom,Europe,English,International media,telegraph.co.uk,RMO list,,Live,False,C · Established national media,100,1,2026-11-30T16:05+08:00
-W-EU-05,Sky News,United Kingdom,Europe,English,International media,news.sky.com,RMO list,,Live,False,C · Established national media,5,14,2026-11-30T16:05+08:00
+W-EU-01,Deutsche Welle,Germany,Europe,English,International media,dw.com,RMO list,,Live,False,B · Wire / outlet of record,58,7,2026-11-30T16:05+08:00
+W-EU-02,Euronews,International,International,English,International media,euronews.com,RMO list,,Live,False,C · Established national media,24,7,2026-12-02T02:08+08:00
+W-EU-03,The Independent,United Kingdom,Europe,English,International media,independent.co.uk,RMO list,,Live,False,C · Established national media,106,26,2026-12-01T14:24+08:00
+W-EU-04,The Telegraph,United Kingdom,Europe,English,International media,telegraph.co.uk,RMO list,,Live,False,C · Established national media,100,2,2026-11-30T16:05+08:00
+W-EU-05,Sky News,United Kingdom,Europe,English,International media,news.sky.com,RMO list,,Live,False,C · Established national media,5,18,2026-11-30T16:05+08:00
 W-EU-06,The Irish Times,Ireland,Europe,English,International media,irishtimes.com,RMO list,,Live,False,C · Established national media,50,11,2026-11-30T16:05+08:00
 W-EU-07,RTÉ,Ireland,Europe,English,International media,rte.ie,RMO list,,Live,False,C · Established national media,28,9,2026-11-30T16:05+08:00
-W-EU-08,NL Times,Netherlands,Europe,English,International media,nltimes.nl,RMO list,,Live,False,D · Regional / specialist,30,18,2026-12-02T02:08+08:00
+W-EU-08,NL Times,Netherlands,Europe,English,International media,nltimes.nl,RMO list,,Live,False,D · Regional / specialist,30,19,2026-12-02T02:08+08:00
 W-EU-09,DutchNews,Netherlands,Europe,English,International media,dutchnews.nl,RMO list,,Live,False,D · Regional / specialist,1,3,2026-11-30T16:05+08:00
-W-EU-10,The Brussels Times,Belgium,Europe,English,International media,brusselstimes.com,RMO list,,Live,False,D · Regional / specialist,32,17,2026-12-02T02:08+08:00
+W-EU-10,The Brussels Times,Belgium,Europe,English,International media,brusselstimes.com,RMO list,,Live,False,D · Regional / specialist,32,19,2026-12-02T02:08+08:00
 W-EU-11,ANSA,Italy,Europe,English,International news agency,ansa.it,RMO list,,Live,False,B · Wire / outlet of record,15,0,2026-11-30T16:05+08:00
 W-EU-12,Kathimerini,Greece,Europe,English,International media,ekathimerini.com,RMO list,,Live,False,C · Established national media,15,9,2026-11-30T16:05+08:00
 W-EU-13,Kyiv Independent,Ukraine,Europe,English,International media,kyivindependent.com,RMO list,,Live,False,D · Regional / specialist,63,0,2026-11-30T16:05+08:00
@@ -84,35 +84,35 @@ W-EU-16,Politico Europe,International,International,English,International media,
 W-EU-17,The Local,International,International,English,International media,thelocal.com,RMO list,,Live,False,D · Regional / specialist,0,0,2026-11-30T16:05+08:00
 W-EU-18,Anadolu Agency,Turkey,Middle East & North Africa,English,International news agency,aa.com.tr,RMO list,,Live,False,B · Wire / outlet of record,103,9,2026-12-02T02:08+08:00
 W-EU-19,Hürriyet Daily News,Turkey,Middle East & North Africa,English,International media,hurriyetdailynews.com,RMO list,,Live,False,C · Established national media,23,1,2026-11-30T16:05+08:00
-W-AM-01,CNN,United States,North America,English,International media,cnn.com,RMO list,,Live,False,C · Established national media,21,4,2026-11-30T16:05+08:00
-W-AM-02,The Washington Post,United States,North America,English,International media,washingtonpost.com,RMO list,,Live,False,B · Wire / outlet of record,103,1,2026-12-02T02:08+08:00
-W-AM-03,NBC News,United States,North America,English,International media,nbcnews.com,RMO list,,Live,False,C · Established national media,25,4,2026-11-30T16:05+08:00
-W-AM-04,CBS News,United States,North America,English,International media,cbsnews.com,RMO list,,Live,False,C · Established national media,88,80,2026-12-01T08:24+08:00
+W-AM-01,CNN,United States,North America,English,International media,cnn.com,RMO list,,Live,False,C · Established national media,21,5,2026-11-30T16:05+08:00
+W-AM-02,The Washington Post,United States,North America,English,International media,washingtonpost.com,RMO list,,Live,False,B · Wire / outlet of record,103,2,2026-12-02T02:08+08:00
+W-AM-03,NBC News,United States,North America,English,International media,nbcnews.com,RMO list,,Live,False,C · Established national media,25,5,2026-11-30T16:05+08:00
+W-AM-04,CBS News,United States,North America,English,International media,cbsnews.com,RMO list,,Live,False,C · Established national media,88,87,2026-12-01T08:24+08:00
 W-AM-05,NPR,United States,North America,English,International media,npr.org,RMO list,,Live,False,B · Wire / outlet of record,29,1,2026-12-02T02:08+08:00
-W-AM-06,Los Angeles Times,United States,North America,English,International media,latimes.com,RMO list,,Live,False,C · Established national media,85,2,2026-11-30T16:05+08:00
-W-AM-07,Bloomberg,United States,North America,English,International media,bloomberg.com,RMO list,,Live,False,B · Wire / outlet of record,67,0,2026-11-30T16:05+08:00
+W-AM-06,Los Angeles Times,United States,North America,English,International media,latimes.com,RMO list,,Live,False,C · Established national media,85,3,2026-11-30T16:05+08:00
+W-AM-07,Bloomberg,United States,North America,English,International media,bloomberg.com,RMO list,,Live,False,B · Wire / outlet of record,67,1,2026-11-30T16:05+08:00
 W-AM-08,Financial Times,United Kingdom,Europe,English,International media,ft.com,RMO list,,Live,False,B · Wire / outlet of record,36,0,2026-11-30T16:05+08:00
-W-AM-09,CBC News,Canada,North America,English,International media,cbc.ca,RMO list,,Live,False,C · Established national media,115,33,2026-12-02T02:08+08:00
+W-AM-09,CBC News,Canada,North America,English,International media,cbc.ca,RMO list,,Live,False,C · Established national media,115,37,2026-12-02T02:08+08:00
 W-AM-10,The Globe and Mail,Canada,North America,English,International media,theglobeandmail.com,RMO list,,Live,False,C · Established national media,47,2,2026-11-30T16:05+08:00
 W-AM-11,MercoPress,International,International,English,International media,en.mercopress.com,RMO list,,Live,False,D · Regional / specialist,1,0,2026-11-30T16:05+08:00
 W-AM-12,Buenos Aires Times,Argentina,South America,English,International media,batimes.com.ar,RMO list,,Live,False,D · Regional / specialist,0,0,2026-11-30T16:05+08:00
 W-AM-13,The Tico Times,Costa Rica,Central America & Caribbean,English,International media,ticotimes.net,RMO list,,Live,False,D · Regional / specialist,3,2,2026-11-30T16:05+08:00
-W-AM-14,Fox News,United States,North America,English,International media,foxnews.com,RMO list,,Live,False,C · Established national media,100,19,2026-11-30T16:05+08:00
+W-AM-14,Fox News,United States,North America,English,International media,foxnews.com,RMO list,,Live,False,C · Established national media,100,20,2026-11-30T16:05+08:00
 W-AM-15,ABC News (US),United States,North America,English,International media,abcnews.go.com,RMO list,,Live,False,C · Established national media,0,0,2026-11-30T16:05+08:00
-W-AM-16,USA Today,United States,North America,English,International media,usatoday.com,RMO list,,Live,False,C · Established national media,100,8,2026-11-30T16:05+08:00
+W-AM-16,USA Today,United States,North America,English,International media,usatoday.com,RMO list,,Live,False,C · Established national media,100,10,2026-11-30T16:05+08:00
 W-AP-01,Sydney Morning Herald,Australia,Oceania,English,International media,smh.com.au,RMO list,,Live,False,C · Established national media,42,1,2026-12-02T02:08+08:00
 W-AP-02,The Age,Australia,Oceania,English,International media,theage.com.au,RMO list,,Live,False,C · Established national media,69,0,2026-11-30T16:05+08:00
 W-AP-03,NZ Herald,New Zealand,Oceania,English,International media,nzherald.co.nz,RMO list,,Live,False,C · Established national media,34,29,2026-12-02T02:08+08:00
-W-AP-04,RNZ,New Zealand,Oceania,English,International media,rnz.co.nz,RMO list,,Live,False,C · Established national media,63,29,2026-12-02T02:08+08:00
-W-AP-05,Stuff,New Zealand,Oceania,English,International media,stuff.co.nz,RMO list,,Live,False,C · Established national media,45,13,2026-11-30T16:05+08:00
+W-AP-04,RNZ,New Zealand,Oceania,English,International media,rnz.co.nz,RMO list,,Live,False,C · Established national media,63,30,2026-12-02T02:08+08:00
+W-AP-05,Stuff,New Zealand,Oceania,English,International media,stuff.co.nz,RMO list,,Live,False,C · Established national media,45,14,2026-11-30T16:05+08:00
 W-AP-06,The Times of India,India,South Asia & Indian Ocean,English,International media,indiatimes.com,RMO list,,Live,False,C · Established national media,13,61,2026-12-02T02:08+08:00
-W-AP-07,Hindustan Times,India,South Asia & Indian Ocean,English,International media,hindustantimes.com,RMO list,,Live,False,C · Established national media,2,50,2026-12-02T02:08+08:00
-W-AP-08,The Hindu,India,South Asia & Indian Ocean,English,International media,thehindu.com,RMO list,,Live,False,C · Established national media,130,76,2026-12-02T02:08+08:00
-W-AP-09,The Indian Express,India,South Asia & Indian Ocean,English,International media,indianexpress.com,RMO list,,Live,False,C · Established national media,102,38,2026-12-01T14:24+08:00
-W-AP-10,NDTV,India,South Asia & Indian Ocean,English,International media,ndtv.com,RMO list,,Live,False,C · Established national media,101,22,2026-12-02T02:08+08:00
+W-AP-07,Hindustan Times,India,South Asia & Indian Ocean,English,International media,hindustantimes.com,RMO list,,Live,False,C · Established national media,2,52,2026-12-02T02:08+08:00
+W-AP-08,The Hindu,India,South Asia & Indian Ocean,English,International media,thehindu.com,RMO list,,Live,False,C · Established national media,130,82,2026-12-02T02:08+08:00
+W-AP-09,The Indian Express,India,South Asia & Indian Ocean,English,International media,indianexpress.com,RMO list,,Live,False,C · Established national media,102,42,2026-12-01T14:24+08:00
+W-AP-10,NDTV,India,South Asia & Indian Ocean,English,International media,ndtv.com,RMO list,,Live,False,C · Established national media,101,29,2026-12-02T02:08+08:00
 W-AP-11,Dawn,Pakistan,South Asia & Indian Ocean,English,International media,dawn.com,RMO list,,Live,False,C · Established national media,13,11,2026-12-02T02:08+08:00
 W-AP-12,The Daily Star,Bangladesh,South Asia & Indian Ocean,English,International media,thedailystar.net,RMO list,,Live,False,C · Established national media,101,4,2026-12-02T02:08+08:00
-W-AP-13,Daily Mirror,Sri Lanka,South Asia & Indian Ocean,English,International media,dailymirror.lk,RMO list,,Live,False,C · Established national media,38,6,2026-11-30T16:05+08:00
+W-AP-13,Daily Mirror,Sri Lanka,South Asia & Indian Ocean,English,International media,dailymirror.lk,RMO list,,Live,False,C · Established national media,38,7,2026-11-30T16:05+08:00
 W-AP-14,The Kathmandu Post,Nepal,South Asia & Indian Ocean,English,International media,kathmandupost.com,RMO list,,Live,False,C · Established national media,5,3,2026-11-30T16:05+08:00
 W-AP-15,The Mainichi,Japan,East Asia,English,International media,mainichi.jp,RMO list,,Live,False,C · Established national media,6,3,2026-11-30T16:05+08:00
 W-AP-16,Nikkei Asia,Japan,East Asia,English,International media,asia.nikkei.com,RMO list,,Live,False,B · Wire / outlet of record,9,1,2026-11-30T16:05+08:00
@@ -120,14 +120,14 @@ W-AP-17,The Korea Times,South Korea,East Asia,English,International media,koreat
 W-AP-18,Korea JoongAng Daily,South Korea,East Asia,English,International media,koreajoongangdaily.joins.com,RMO list,,Live,False,C · Established national media,0,0,2026-11-30T16:05+08:00
 W-AP-19,The Standard (HK),Hong Kong,East Asia,English,International media,thestandard.com.hk,RMO list,,Live,False,C · Established national media,11,41,2026-11-30T16:05+08:00
 W-AP-20,RTHK,Hong Kong,East Asia,English,International media,rthk.hk,RMO list,,Live,False,C · Established national media,0,0,2026-11-30T16:05+08:00
-W-AP-21,Taiwan News,Taiwan,East Asia,English,International media,taiwannews.com.tw,RMO list,,Live,False,C · Established national media,3,8,2026-11-30T16:05+08:00
+W-AP-21,Taiwan News,Taiwan,East Asia,English,International media,taiwannews.com.tw,RMO list,,Live,False,C · Established national media,3,9,2026-11-30T16:05+08:00
 W-AP-22,Viet Nam News,Vietnam,Southeast Asia,English,International media,vietnamnews.vn,RMO list,,Live,False,C · Established national media,1,0,2026-11-30T16:05+08:00
 W-AP-23,Tuoi Tre News,Vietnam,Southeast Asia,English,International media,tuoitrenews.vn,RMO list,,Live,False,C · Established national media,0,0,2026-11-30T16:05+08:00
 W-AP-24,The Nation Thailand,Thailand,Southeast Asia,English,International media,nationthailand.com,RMO list,,Live,False,C · Established national media,16,19,2026-11-30T16:05+08:00
 W-AP-25,Khmer Times,Cambodia,Southeast Asia,English,International media,khmertimeskh.com,RMO list,,Live,False,C · Established national media,4,5,2026-11-30T16:05+08:00
 W-AP-26,The Phnom Penh Post,Cambodia,Southeast Asia,English,International media,phnompenhpost.com,RMO list,,Live,False,C · Established national media,1,0,2026-11-30T16:05+08:00
 W-AP-27,The Irrawaddy,Myanmar,Southeast Asia,English,International media,irrawaddy.com,RMO list,,Live,False,C · Established national media,2,0,2026-11-30T16:05+08:00
-W-AP-28,ANTARA News,Indonesia,Southeast Asia,English,International news agency,antaranews.com,RMO list,,Live,False,B · Wire / outlet of record,3,41,2026-12-02T02:08+08:00
+W-AP-28,ANTARA News,Indonesia,Southeast Asia,English,International news agency,antaranews.com,RMO list,,Live,False,B · Wire / outlet of record,3,43,2026-12-02T02:08+08:00
 W-AP-29,Tempo English,Indonesia,Southeast Asia,English,International media,tempo.co,RMO list,,Live,False,C · Established national media,13,13,2026-12-02T02:08+08:00
 W-AP-30,Malay Mail,Malaysia,Southeast Asia,English,International media,malaymail.com,RMO list,,Live,False,C · Established national media,105,19,2026-12-01T14:24+08:00
 W-AP-31,Free Malaysia Today,Malaysia,Southeast Asia,English,International media,freemalaysiatoday.com,RMO list,,Live,False,C · Established national media,60,21,2026-12-02T02:08+08:00
@@ -140,16 +140,16 @@ W-ME-02,The Times of Israel,Israel,Middle East & North Africa,English,Internatio
 W-ME-03,Gulf Times,Qatar,Middle East & North Africa,English,International media,gulf-times.com,RMO list,,Live,False,C · Established national media,42,4,2026-12-01T01:18+08:00
 W-ME-04,Saudi Gazette,Saudi Arabia,Middle East & North Africa,English,International media,saudigazette.com.sa,RMO list,,Live,False,C · Established national media,54,6,2026-11-30T16:05+08:00
 W-AF-01,News24,South Africa,East & Southern Africa,English,International media,news24.com,RMO list,,Live,False,C · Established national media,21,8,2026-12-02T02:08+08:00
-W-AF-02,TimesLIVE,South Africa,East & Southern Africa,English,International media,timeslive.co.za,RMO list,,Live,False,C · Established national media,43,3,2026-12-01T14:24+08:00
+W-AF-02,TimesLIVE,South Africa,East & Southern Africa,English,International media,timeslive.co.za,RMO list,,Live,False,C · Established national media,43,4,2026-12-01T14:24+08:00
 W-AF-03,Nation (Kenya),Kenya,East & Southern Africa,English,International media,nation.africa,RMO list,,Live,False,C · Established national media,12,2,2026-11-30T16:05+08:00
 W-AF-04,Premium Times,Nigeria,West & Central Africa,English,International media,premiumtimesng.com,RMO list,,Live,False,C · Established national media,34,6,2026-11-30T16:05+08:00
-W-AF-05,Punch,Nigeria,West & Central Africa,English,International media,punchng.com,RMO list,,Live,False,C · Established national media,69,34,2026-11-30T16:05+08:00
-W-AF-06,The Guardian Nigeria,Nigeria,West & Central Africa,English,International media,guardian.ng,RMO list,,Live,False,C · Established national media,98,47,2026-12-02T02:08+08:00
-W-AF-07,Graphic Online,Ghana,West & Central Africa,English,International media,graphic.com.gh,RMO list,,Live,False,C · Established national media,20,10,2026-12-02T02:08+08:00
+W-AF-05,Punch,Nigeria,West & Central Africa,English,International media,punchng.com,RMO list,,Live,False,C · Established national media,69,35,2026-11-30T16:05+08:00
+W-AF-06,The Guardian Nigeria,Nigeria,West & Central Africa,English,International media,guardian.ng,RMO list,,Live,False,C · Established national media,98,52,2026-12-02T02:08+08:00
+W-AF-07,Graphic Online,Ghana,West & Central Africa,English,International media,graphic.com.gh,RMO list,,Live,False,C · Established national media,20,11,2026-12-02T02:08+08:00
 W-AF-08,The EastAfrican,Kenya,East & Southern Africa,English,International media,theeastafrican.co.ke,RMO list,,Live,False,C · Established national media,1,1,2026-11-30T16:05+08:00
 W-AF-09,Africanews,International,International,English,International media,africanews.com,RMO list,,Live,False,C · Established national media,21,7,2026-11-30T16:05+08:00
 W-SP-01,InSight Crime,International,International,English,Specialist trade & maritime media,insightcrime.org,RMO list,,Live,False,D · Regional / specialist,8,4,2026-11-30T16:05+08:00
-W-SP-02,OCCRP,International,International,English,Specialist trade & maritime media,occrp.org,RMO list,,Live,False,D · Regional / specialist,7,4,2026-11-30T16:05+08:00
+W-SP-02,OCCRP,International,International,English,Specialist trade & maritime media,occrp.org,RMO list,,Live,False,D · Regional / specialist,7,5,2026-11-30T16:05+08:00
 W-SP-03,The Maritime Executive,International,International,English,Specialist trade & maritime media,maritime-executive.com,RMO list,,Live,False,D · Regional / specialist,14,26,2026-12-01T01:18+08:00
 W-SP-04,TRAFFIC (wildlife trade monitoring),International,International,English,Specialist trade & maritime media,traffic.org,RMO list,,Live,False,D · Regional / specialist,0,4,2026-11-30T16:05+08:00
 W-SP-05,Mongabay,International,International,English,Specialist trade & maritime media,mongabay.com,RMO list,,Live,False,D · Regional / specialist,0,5,2026-11-30T16:05+08:00
@@ -191,7 +191,7 @@ WSRC-0109,Antigua Observer,Antigua and Barbuda,Central America & Caribbean,Engli
 WSRC-1135,ARCA,Argentina,South America,Spanish,Foreign government & international body,afip.gob.ar,RDIPP OSINT register,,Live,False,A · Official,1,0,2026-11-30T16:05+08:00
 WSRC-1136,Gendarmería Nacional,Argentina,South America,Spanish,Foreign government & international body,argentina.gob.ar,RDIPP OSINT register,,Live,False,A · Official,15,5,2026-11-30T16:05+08:00
 WSRC-1138,Clarín,Argentina,South America,Spanish,National media (other countries),clarin.com,RDIPP OSINT register,,Live,False,C · Established national media,97,1,2026-11-30T16:05+08:00
-WSRC-1139,Clarín / Infobae,Argentina,South America,English,National media (other countries),infobae.com,RDIPP OSINT register,,Live,False,C · Established national media,0,33,2026-11-30T16:05+08:00
+WSRC-1139,Clarín / Infobae,Argentina,South America,English,National media (other countries),infobae.com,RDIPP OSINT register,,Live,False,C · Established national media,0,40,2026-11-30T16:05+08:00
 WSRC-1140,La Nación,Argentina,South America,Spanish,National media (other countries),lanacion.com.ar,RDIPP OSINT register,,Live,False,C · Established national media,22,1,2026-11-30T16:05+08:00
 WSRC-0179,Armenpress,Armenia,Central Asia & Caucasus,"Armenian, Russian, English",Foreign government & international body,armenpress.am,RDIPP OSINT register,,Live,False,A · Official,9,0,2026-11-30T16:05+08:00
 WSRC-0180,National Security Service (NSS),Armenia,Central Asia & Caucasus,"Armenian, English, Russian",Foreign government & international body,sns.am,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-11-30T16:05+08:00
@@ -237,13 +237,13 @@ WSRC-0860,Gulf Daily News (GDN),Bahrain,Middle East & North Africa,English,Natio
 WSRC-0861,The Daily Tribune (News of Bahrain),Bahrain,Middle East & North Africa,English,National media (other countries),newsofbahrain.com,RDIPP OSINT register,https://www.newsofbahrain.com/rss/en.xml,Live (RSS),False,C · Established national media,33,0,2026-12-01T01:18+08:00
 WSRC-1292,Bangladesh Coast Guard,Bangladesh,South Asia & Indian Ocean,"Bengali, English",Foreign government & international body,coastguard.gov.bd,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
 WSRC-1293,Bangladesh Customs (NBR / CIID),Bangladesh,South Asia & Indian Ocean,"Bengali, English",Foreign government & international body,nbr.gov.bd,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
-WSRC-1295,Bangladesh Sangbad Sangstha (BSS),Bangladesh,South Asia & Indian Ocean,"Bengali, English",Foreign government & international body,bssnews.net,RDIPP OSINT register,,Live,False,A · Official,114,49,2026-12-02T02:08+08:00
+WSRC-1295,Bangladesh Sangbad Sangstha (BSS),Bangladesh,South Asia & Indian Ocean,"Bengali, English",Foreign government & international body,bssnews.net,RDIPP OSINT register,,Live,False,A · Official,114,50,2026-12-02T02:08+08:00
 WSRC-1296,Border Guard Bangladesh,Bangladesh,South Asia & Indian Ocean,"Bengali, English",Foreign government & international body,bgb.gov.bd,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
 WSRC-1297,Department of Narcotics Control (DNC),Bangladesh,South Asia & Indian Ocean,"Bengali, English",Foreign government & international body,dnc.gov.bd,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
 WSRC-1299,Dhaka Tribune,Bangladesh,South Asia & Indian Ocean,English,National media (other countries),dhakatribune.com,RDIPP OSINT register,,Live,False,C · Established national media,22,4,2026-12-02T02:08+08:00
 WSRC-1300,Jugantor (যুগান্তর),Bangladesh,South Asia & Indian Ocean,Bengali,National media (other countries),jugantor.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T01:18+08:00
 WSRC-1301,Prothom Alo (প্রথম আলো),Bangladesh,South Asia & Indian Ocean,Bengali,National media (other countries),prothomalo.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,16,1,2026-12-02T02:08+08:00
-WSRC-1302,The Business Standard BD,Bangladesh,South Asia & Indian Ocean,English,National media (other countries),tbsnews.net,RDIPP OSINT register,,Live,False,C · Established national media,100,14,2026-12-01T01:18+08:00
+WSRC-1302,The Business Standard BD,Bangladesh,South Asia & Indian Ocean,English,National media (other countries),tbsnews.net,RDIPP OSINT register,,Live,False,C · Established national media,100,15,2026-12-01T01:18+08:00
 WSRC-1303,The Daily Ittefaq (দৈনিক ইত্তেফাক),Bangladesh,South Asia & Indian Ocean,Bengali,National media (other countries),ittefaq.com.bd,RDIPP OSINT register,,Live,False,C · Established national media,1,0,2026-12-01T01:18+08:00
 WSRC-1298,bdnews24,Bangladesh,South Asia & Indian Ocean,"Bengali, English",National media (other countries),bdnews24.com,RDIPP OSINT register,,Live,False,C · Established national media,55,3,2026-12-02T02:08+08:00
 WSRC-0095,Barbados Government Information Service,Barbados,Central America & Caribbean,English,National media (other countries),gisbarbados.gov.bb,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T01:18+08:00
@@ -261,7 +261,7 @@ WSRC-0503,Federale Overheidsdienst Justitie,Belgium,Europe,Dutch,Foreign governm
 WSRC-0505,De Tijd,Belgium,Europe,Dutch,"Regional, investigative & specialist media",tijd.be,RDIPP OSINT register,,Live,False,D · Regional / specialist,15,0,2026-12-01T01:18+08:00
 WSRC-0504,De Standaard,Belgium,Europe,Dutch,National media (other countries),standaard.be,RDIPP OSINT register,,Live,False,C · Established national media,63,0,2026-12-01T01:18+08:00
 WSRC-0506,Le Soir,Belgium,Europe,French,National media (other countries),lesoir.be,RDIPP OSINT register,,Live,False,C · Established national media,42,0,2026-12-01T01:18+08:00
-WSRC-0508,VRT NWS,Belgium,Europe,Dutch,National media (other countries),vrt.be,RDIPP OSINT register,,Live,False,C · Established national media,100,19,2026-12-01T01:18+08:00
+WSRC-0508,VRT NWS,Belgium,Europe,Dutch,National media (other countries),vrt.be,RDIPP OSINT register,,Live,False,C · Established national media,100,22,2026-12-01T01:18+08:00
 WSRC-0058,Belize Customs and Excise Department,Belize,Central America & Caribbean,English,Foreign government & international body,customs.gov.bz,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
 WSRC-0060,7 News Belize,Belize,Central America & Caribbean,English,National media (other countries),7newsbelize.com,RDIPP OSINT register,,Live,False,C · Established national media,8,0,2026-12-01T01:18+08:00
 WSRC-0061,Amandala,Belize,Central America & Caribbean,English,National media (other countries),amandala.com.bz,RDIPP OSINT register,https://amandala.com.bz/news/feed/,Live (RSS),False,C · Established national media,37,0,2026-12-01T01:18+08:00
@@ -302,11 +302,11 @@ WSRC-0277,Sunday Standard,Botswana,East & Southern Africa,English,"Regional, inv
 WSRC-0275,Daily News Botswana,Botswana,East & Southern Africa,English,National media (other countries),dailynews.gov.bw,RDIPP OSINT register,,Live,False,C · Established national media,1,0,2026-12-01T01:18+08:00
 WSRC-0276,Mmegi Online,Botswana,East & Southern Africa,English,National media (other countries),mmegi.bw,RDIPP OSINT register,,Live,False,C · Established national media,1,0,2026-12-01T01:18+08:00
 WSRC-0278,The Voice Botswana,Botswana,East & Southern Africa,English,National media (other countries),thevoicebw.com,RDIPP OSINT register,,Live,False,C · Established national media,1,0,2026-12-01T01:18+08:00
-WSRC-1106,Agência Brasil,Brazil,South America,Portuguese,Foreign government & international body,agenciabrasil.ebc.com.br,RDIPP OSINT register,,Live,False,A · Official,53,4,2026-12-01T14:24+08:00
-WSRC-1107,Receita Federal do Brasil (Customs),Brazil,South America,Portuguese,Foreign government & international body,gov.br,RDIPP OSINT register,,Live,False,A · Official,109,23,2026-12-02T02:08+08:00
+WSRC-1106,Agência Brasil,Brazil,South America,Portuguese,Foreign government & international body,agenciabrasil.ebc.com.br,RDIPP OSINT register,,Live,False,A · Official,53,5,2026-12-01T14:24+08:00
+WSRC-1107,Receita Federal do Brasil (Customs),Brazil,South America,Portuguese,Foreign government & international body,gov.br,RDIPP OSINT register,,Live,False,A · Official,109,24,2026-12-02T02:08+08:00
 WSRC-1108,Agência Pública,Brazil,South America,Portuguese,"Regional, investigative & specialist media",apublica.org,RDIPP OSINT register,,Live,False,D · Regional / specialist,3,0,2026-12-01T01:18+08:00
 WSRC-1109,Folha de S.Paulo,Brazil,South America,Portuguese,National media (other countries),folha.uol.com.br,RDIPP OSINT register,,Live,False,C · Established national media,78,0,2026-12-01T01:18+08:00
-WSRC-1110,G1 (Globo),Brazil,South America,Portuguese,National media (other countries),g1.globo.com,RDIPP OSINT register,,Live,False,C · Established national media,104,69,2026-12-02T02:08+08:00
+WSRC-1110,G1 (Globo),Brazil,South America,Portuguese,National media (other countries),g1.globo.com,RDIPP OSINT register,,Live,False,C · Established national media,104,75,2026-12-02T02:08+08:00
 WSRC-1111,Metrópoles,Brazil,South America,Portuguese,National media (other countries),metropoles.com,RDIPP OSINT register,,Live,False,C · Established national media,100,3,2026-12-01T01:18+08:00
 TERR-VG-02,BVI Border & Customs ED Card Portal,British Virgin Islands,Other / Territory,English,Foreign government & international body,bviedcard.gov.vg,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
 TERR-VG-01,Government of the Virgin Islands (HM Customs & RVIPF Police),British Virgin Islands,Other / Territory,English,Foreign government & international body,gov.vg,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
@@ -314,7 +314,7 @@ TERR-VG-04,BVI Beacon,British Virgin Islands,Other / Territory,English,National 
 TERR-VG-03,Virgin Islands News Online (VINO),British Virgin Islands,Other / Territory,English,National media (other countries),virginislandsnewsonline.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T01:18+08:00
 WSRC-1422,Narcotics Control Bureau (NCB Brunei),Brunei,Southeast Asia,"Malay, English",Foreign government & international body,narcotics.gov.bn,RDIPP OSINT register,https://www.narcotics.gov.bn/feed/,Live (RSS),False,A · Official,10,0,2026-12-01T01:18+08:00
 WSRC-1428,The Scoop,Brunei,Southeast Asia,English,"Regional, investigative & specialist media",thescoop.co,RDIPP OSINT register,https://thescoop.co/feed/,Live (RSS),False,D · Regional / specialist,10,0,2026-12-01T01:18+08:00
-WSRC-1425,Borneo Bulletin,Brunei,Southeast Asia,English,National media (other countries),borneobulletin.com.bn,RDIPP OSINT register,,Live,False,C · Established national media,100,30,2026-12-01T01:18+08:00
+WSRC-1425,Borneo Bulletin,Brunei,Southeast Asia,English,National media (other countries),borneobulletin.com.bn,RDIPP OSINT register,,Live,False,C · Established national media,100,33,2026-12-01T01:18+08:00
 WSRC-1426,Media Permata,Brunei,Southeast Asia,Malay,National media (other countries),mediapermata.com.bn,RDIPP OSINT register,,Live,False,C · Established national media,52,0,2026-12-01T01:18+08:00
 WSRC-1427,Pelita Brunei,Brunei,Southeast Asia,Malay,National media (other countries),pelitabrunei.gov.bn,RDIPP OSINT register,,Live,False,C · Established national media,1,0,2026-12-01T01:18+08:00
 WSRC-0659,GDBOP Bulgaria,Bulgaria,Europe,"Bulgarian, English",Foreign government & international body,mvr.bg,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
@@ -331,7 +331,7 @@ WSRC-1459,Police Nationale du Burkina Faso,Burkina Faso,West & Central Africa,Fr
 WSRC-1461,Courrier Confidentiel,Burkina Faso,West & Central Africa,French,"Regional, investigative & specialist media",courrierconfidentiel.net,RDIPP OSINT register,,Blocked (429),False,D · Regional / specialist,0,0,2026-12-01T01:18+08:00
 WSRC-1460,Burkina24,Burkina Faso,West & Central Africa,English,National media (other countries),burkina24.com,RDIPP OSINT register,https://burkina24.com/feed/,Live (RSS),False,C · Established national media,6,4,2026-12-01T01:18+08:00
 WSRC-1462,L'Observateur Paalga,Burkina Faso,West & Central Africa,French,National media (other countries),lobservateur.bf,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T01:18+08:00
-WSRC-1463,LeFaso.net,Burkina Faso,West & Central Africa,French,National media (other countries),lefaso.net,RDIPP OSINT register,,Live,False,C · Established national media,17,3,2026-12-01T01:18+08:00
+WSRC-1463,LeFaso.net,Burkina Faso,West & Central Africa,French,National media (other countries),lefaso.net,RDIPP OSINT register,,Live,False,C · Established national media,17,4,2026-12-01T01:18+08:00
 ADD-BI-01,Ministère de l'Intérieur et de la Sécurité Publique (MININTER),Burundi,East & Southern Africa,"French, Kirundi",Foreign government & international body,mininterinfos.gov.bi,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
 WSRC-0279,Office Burundais des Recettes (OBR Customs),Burundi,East & Southern Africa,"Kirundi, French, English",Foreign government & international body,obr.bi,RDIPP OSINT register,https://www.obr.bi/index.php/en/?format=feed&amp;type=rss,Live,False,A · Official,1,0,2026-12-01T01:18+08:00
 WSRC-0281,ABP / IWACU Burundi,Burundi,East & Southern Africa,English,National media (other countries),iwacu-burundi.org,RDIPP OSINT register,https://www.iwacu-burundi.org/feed/,Live (RSS),False,C · Established national media,10,0,2026-12-01T01:18+08:00
@@ -353,13 +353,13 @@ WSRC-1411,Fresh News,Cambodia,Southeast Asia,Khmer,National media (other countri
 WSRC-1413,Koh Santepheap Daily,Cambodia,Southeast Asia,Khmer,National media (other countries),kohsantepheapdaily.com.kh,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T01:18+08:00
 WSRC-1475,Ministère des Forêts et de la Faune (MINFOF),Cameroon,West & Central Africa,"French, English",Foreign government & international body,minfof.gov.cm,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
 WSRC-1478,EcoMatin,Cameroon,West & Central Africa,French,"Regional, investigative & specialist media",ecomatin.net,RDIPP OSINT register,,Live,False,D · Regional / specialist,7,0,2026-12-01T01:18+08:00
-WSRC-1476,Actu Cameroun,Cameroon,West & Central Africa,French,National media (other countries),actucameroun.com,RDIPP OSINT register,,Live,False,C · Established national media,9,9,2026-12-01T01:18+08:00
+WSRC-1476,Actu Cameroun,Cameroon,West & Central Africa,French,National media (other countries),actucameroun.com,RDIPP OSINT register,,Live,False,C · Established national media,9,10,2026-12-01T01:18+08:00
 WSRC-1477,Cameroon Tribune,Cameroon,West & Central Africa,English,National media (other countries),cameroon-tribune.cm,RDIPP OSINT register,,Live,False,C · Established national media,1,2,2026-12-01T01:18+08:00
 WSRC-1479,Mimi Mefo Info,Cameroon,West & Central Africa,English,National media (other countries),mimimefoinfos.com,RDIPP OSINT register,https://mimimefoinfos.com/feed/,Live (RSS),False,C · Established national media,10,0,2026-12-01T01:18+08:00
 WSRC-0980,Canada Border Services Agency (CBSA),Canada,North America,"English, French",Foreign government & international body,cbsa-asfc.gc.ca,RDIPP OSINT register,,Live,False,A · Official,1,0,2026-12-01T01:18+08:00
 WSRC-0983,Royal Canadian Mounted Police (RCMP),Canada,North America,"English, French",Foreign government & international body,rcmp-grc.gc.ca,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T01:18+08:00
-WSRC-0986,CTV News,Canada,North America,English,National media (other countries),ctvnews.ca,RDIPP OSINT register,,Live,False,C · Established national media,108,66,2026-12-02T02:08+08:00
-WSRC-0987,Global News,Canada,North America,English,National media (other countries),globalnews.ca,RDIPP OSINT register,,Live,False,C · Established national media,100,17,2026-12-01T01:18+08:00
+WSRC-0986,CTV News,Canada,North America,English,National media (other countries),ctvnews.ca,RDIPP OSINT register,,Live,False,C · Established national media,108,70,2026-12-02T02:08+08:00
+WSRC-0987,Global News,Canada,North America,English,National media (other countries),globalnews.ca,RDIPP OSINT register,,Live,False,C · Established national media,100,21,2026-12-01T01:18+08:00
 WSRC-0988,Indo-Canadian Voice,Canada,North America,English,National media (other countries),voiceonline.com,RDIPP OSINT register,https://voiceonline.com/feed/,Live (RSS),False,C · Established national media,13,8,2026-12-01T01:18+08:00
 WSRC-0989,Journal de Montréal,Canada,North America,French-Canadian,National media (other countries),journaldemontreal.com,RDIPP OSINT register,https://www.journaldemontreal.com/rss.xml,Live (RSS),False,C · Established national media,41,0,2026-12-01T01:18+08:00
 WSRC-0990,La Presse,Canada,North America,French,National media (other countries),lapresse.ca,RDIPP OSINT register,,Live,False,C · Established national media,98,0,2026-12-01T01:18+08:00
@@ -484,9 +484,9 @@ WSRC-0003,Dirección General de Aduanas (DGA),Dominican Republic,Central America
 WSRC-0004,Dirección Nacional de Control de Drogas (DNCD),Dominican Republic,Central America & Caribbean,Spanish,Foreign government & international body,dncd.gob.do,RDIPP OSINT register,,Live,False,A · Official,3,0,2026-12-01T08:24+08:00
 WSRC-0005,Policía Nacional Dominicana,Dominican Republic,Central America & Caribbean,Spanish,Foreign government & international body,policianacional.gob.do,RDIPP OSINT register,,Live,False,A · Official,2,0,2026-12-01T08:24+08:00
 WSRC-0006,Acento,Dominican Republic,Central America & Caribbean,Spanish,"Regional, investigative & specialist media",acento.com.do,RDIPP OSINT register,,Live,False,D · Regional / specialist,13,1,2026-12-01T08:24+08:00
-WSRC-0007,Diario Libre,Dominican Republic,Central America & Caribbean,Spanish,National media (other countries),diariolibre.com,RDIPP OSINT register,https://www.diariolibre.com/rss/portada.xml,Live (RSS),False,C · Established national media,86,5,2026-12-01T08:24+08:00
+WSRC-0007,Diario Libre,Dominican Republic,Central America & Caribbean,Spanish,National media (other countries),diariolibre.com,RDIPP OSINT register,https://www.diariolibre.com/rss/portada.xml,Live (RSS),False,C · Established national media,86,6,2026-12-01T08:24+08:00
 WSRC-0008,Dominican Today,Dominican Republic,Central America & Caribbean,English,National media (other countries),dominicantoday.com,RDIPP OSINT register,,Live,False,C · Established national media,2,1,2026-12-01T08:24+08:00
-WSRC-0009,El Día,Dominican Republic,Central America & Caribbean,Spanish,National media (other countries),eldia.com.do,RDIPP OSINT register,https://eldia.com.do/feed/,Live (RSS),False,C · Established national media,31,2,2026-12-01T08:24+08:00
+WSRC-0009,El Día,Dominican Republic,Central America & Caribbean,Spanish,National media (other countries),eldia.com.do,RDIPP OSINT register,https://eldia.com.do/feed/,Live (RSS),False,C · Established national media,31,3,2026-12-01T08:24+08:00
 WSRC-0010,Listín Diario,Dominican Republic,Central America & Caribbean,English,National media (other countries),listindiario.com,RDIPP OSINT register,,Live,False,C · Established national media,0,2,2026-12-01T08:24+08:00
 WSRC-1120,Armada del Ecuador,Ecuador,South America,Spanish,Foreign government & international body,armada.mil.ec,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T08:24+08:00
 WSRC-1121,Ministerio del Interior Ecuador,Ecuador,South America,Spanish,Foreign government & international body,ministeriodelinterior.gob.ec,RDIPP OSINT register,https://www.ministeriodelinterior.gob.ec/feed/,Live (RSS),False,A · Official,10,0,2026-12-01T08:24+08:00
@@ -499,7 +499,7 @@ WSRC-0881,Egyptian Customs Authority (ECA),Egypt,Middle East & North Africa,"Ara
 WSRC-0885,Mada Masr,Egypt,Middle East & North Africa,"Arabic, English","Regional, investigative & specialist media",madamasr.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,0,0,2026-12-01T08:24+08:00
 WSRC-0882,Ahram Online,Egypt,Middle East & North Africa,English,National media (other countries),english.ahram.org.eg,RDIPP OSINT register,,Live,False,C · Established national media,12,0,2026-12-01T08:24+08:00
 WSRC-0883,Al-Ahram,Egypt,Middle East & North Africa,Arabic,National media (other countries),ahram.org.eg,RDIPP OSINT register,,Live,False,C · Established national media,100,4,2026-12-01T08:24+08:00
-WSRC-0884,Al-Masry Al-Youm,Egypt,Middle East & North Africa,Arabic,National media (other countries),almasryalyoum.com,RDIPP OSINT register,,Live,False,C · Established national media,4,17,2026-12-02T02:08+08:00
+WSRC-0884,Al-Masry Al-Youm,Egypt,Middle East & North Africa,Arabic,National media (other countries),almasryalyoum.com,RDIPP OSINT register,,Live,False,C · Established national media,4,19,2026-12-02T02:08+08:00
 WSRC-0886,Youm7,Egypt,Middle East & North Africa,Arabic,National media (other countries),youm7.com,RDIPP OSINT register,,Live,False,C · Established national media,103,12,2026-12-02T02:08+08:00
 WSRC-0041,DAN Policía Nacional Civil,El Salvador,Central America & Caribbean,Spanish,Foreign government & international body,pnc.gob.sv,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T08:24+08:00
 WSRC-0044,Fuerza Armada de El Salvador (FAES),El Salvador,Central America & Caribbean,Spanish,Foreign government & international body,fuerzaarmada.mil.sv,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T08:24+08:00
@@ -536,10 +536,10 @@ WSRC-0247,Fana Broadcasting Corporate (FBC),Ethiopia,East & Southern Africa,Amha
 WSRC-0248,The Reporter Ethiopia,Ethiopia,East & Southern Africa,English,National media (other countries),thereporterethiopia.com,RDIPP OSINT register,https://www.thereporterethiopia.com/feed/,Live,False,C · Established national media,0,0,2026-12-01T08:24+08:00
 WSRC-0249,Walta Info,Ethiopia,East & Southern Africa,Amharic,National media (other countries),waltainfo.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T08:24+08:00
 WSRC-1035,Fiji Revenue and Customs Service (FRCS),Fiji,Oceania,"English, Fijian, Fiji Hindi",Foreign government & international body,frcs.org.fj,RDIPP OSINT register,,Live,False,A · Official,1,0,2026-12-01T08:24+08:00
-WSRC-1037,Fiji Broadcasting Corporation (FBC News),Fiji,Oceania,English,National media (other countries),fbcnews.com.fj,RDIPP OSINT register,https://www.fbcnews.com.fj/feed/,Live,False,C · Established national media,90,2,2026-12-02T02:08+08:00
+WSRC-1037,Fiji Broadcasting Corporation (FBC News),Fiji,Oceania,English,National media (other countries),fbcnews.com.fj,RDIPP OSINT register,https://www.fbcnews.com.fj/feed/,Live,False,C · Established national media,90,3,2026-12-02T02:08+08:00
 WSRC-1038,Fiji Sun,Fiji,Oceania,English,National media (other countries),fijisun.com.fj,RDIPP OSINT register,,Live,False,C · Established national media,5,5,2026-12-01T08:24+08:00
-WSRC-1039,Fiji Times,Fiji,Oceania,English,National media (other countries),fijitimes.com.fj,RDIPP OSINT register,,Live,False,C · Established national media,5,5,2026-12-01T08:24+08:00
-WSRC-1040,Fiji Village,Fiji,Oceania,English,National media (other countries),fijivillage.com,RDIPP OSINT register,,Live,False,C · Established national media,4,6,2026-12-01T08:24+08:00
+WSRC-1039,Fiji Times,Fiji,Oceania,English,National media (other countries),fijitimes.com.fj,RDIPP OSINT register,,Live,False,C · Established national media,5,6,2026-12-01T08:24+08:00
+WSRC-1040,Fiji Village,Fiji,Oceania,English,National media (other countries),fijivillage.com,RDIPP OSINT register,,Live,False,C · Established national media,4,7,2026-12-01T08:24+08:00
 WSRC-1041,The Fiji Times,Fiji,Oceania,English,National media (other countries),fijitimes.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T08:24+08:00
 WSRC-0592,Finnish Customs (Tulli),Finland,Europe,"Finnish, Swedish",Foreign government & international body,tulli.fi,RDIPP OSINT register,,Live,False,A · Official,13,0,2026-12-01T08:24+08:00
 WSRC-0593,National Bureau of Investigation (KRP),Finland,Europe,"Finnish, Swedish",Foreign government & international body,poliisi.fi,RDIPP OSINT register,,Live,False,A · Official,2,0,2026-12-01T08:24+08:00
@@ -558,7 +558,7 @@ WSRC-0467,Franceinfo,France,Europe,French,National media (other countries),franc
 WSRC-0468,Le Figaro,France,Europe,French,National media (other countries),lefigaro.fr,RDIPP OSINT register,,Live,False,C · Established national media,100,12,2026-12-01T08:24+08:00
 WSRC-0470,Libération,France,Europe,French,National media (other countries),liberation.fr,RDIPP OSINT register,,Live,False,D · Regional / specialist,46,1,2026-12-01T08:24+08:00
 WSRC-0472,RFI (Radio France Internationale),France,Europe,English,National media (other countries),rfi.fr,RDIPP OSINT register,,Live,False,C · Established national media,15,3,2026-12-02T02:08+08:00
-WSRC-0469,Le Monde,France,Europe,English,"Regional, investigative & specialist media",lemonde.fr,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,21,2,2026-12-01T08:24+08:00
+WSRC-0469,Le Monde,France,Europe,English,"Regional, investigative & specialist media",lemonde.fr,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,21,3,2026-12-01T08:24+08:00
 ADD-GA-01,Direction Générale de la Documentation et de l'Immigration (DGDI Gabon),Gabon,West & Central Africa,French,Foreign government & international body,dgdi.ga,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T08:24+08:00
 WSRC-1520,Direction Générale des Douanes (Gabon),Gabon,West & Central Africa,French,Foreign government & international body,douanes.ga,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T08:24+08:00
 WSRC-1521,Ministère de l'Intérieur et de la Sécurité,Gabon,West & Central Africa,French,Foreign government & international body,interieur.gouv.ga,RDIPP OSINT register,https://interieur.gouv.ga/feed/,Live (RSS),False,A · Official,10,0,2026-12-01T08:24+08:00
@@ -576,7 +576,7 @@ WSRC-0178,OC Media,Georgia,Central Asia & Caucasus,English,"Regional, investigat
 WSRC-0176,Civil.ge,Georgia,Central Asia & Caucasus,"English, Georgian",National media (other countries),civil.ge,RDIPP OSINT register,https://civil.ge/feed,Live (RSS),False,C · Established national media,15,0,2026-12-01T14:24+08:00
 WSRC-0177,Interpressnews (IPN),Georgia,Central Asia & Caucasus,"Georgian, English",National media (other countries),interpressnews.ge,RDIPP OSINT register,,Live,False,C · Established national media,1,0,2026-12-01T14:24+08:00
 WSRC-0474,Bundespolizei (BPOL),Germany,Europe,German,Foreign government & international body,bundespolizei.de,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
-WSRC-0475,Presseportal Polizei & Zoll (Official Police Press Wire),Germany,Europe,German,Foreign government & international body,presseportal.de,RDIPP OSINT register,,Live,False,A · Official,100,8,2026-12-01T14:24+08:00
+WSRC-0475,Presseportal Polizei & Zoll (Official Police Press Wire),Germany,Europe,German,Foreign government & international body,presseportal.de,RDIPP OSINT register,,Live,False,A · Official,100,9,2026-12-01T14:24+08:00
 WSRC-0476,ZOLL (Bundeszollverwaltung),Germany,Europe,"German, English",Foreign government & international body,zoll.de,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 WSRC-0479,Frankfurter Allgemeine (FAZ),Germany,Europe,English,National media (other countries),faz.net,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T14:24+08:00
 WSRC-0480,Süddeutsche Zeitung (SZ),Germany,Europe,German,National media (other countries),sueddeutsche.de,RDIPP OSINT register,,Live,False,C · Established national media,100,0,2026-12-01T14:24+08:00
@@ -586,7 +586,7 @@ WSRC-1534,Ghana Police Service,Ghana,West & Central Africa,English,Foreign gover
 WSRC-1535,Ghana Revenue Authority - Customs Division,Ghana,West & Central Africa,English,Foreign government & international body,gra.gov.gh,RDIPP OSINT register,https://gra.gov.gh/feed/,Live (RSS),False,A · Official,10,0,2026-12-01T14:24+08:00
 WSRC-1536,Narcotics Control Commission (NACOC),Ghana,West & Central Africa,English,Foreign government & international body,ncc.gov.gh,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 WSRC-1540,The Fourth Estate,Ghana,West & Central Africa,English,"Regional, investigative & specialist media",thefourthestategh.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,0,0,2026-12-01T14:24+08:00
-WSRC-1537,Citi Newsroom,Ghana,West & Central Africa,English,National media (other countries),citinewsroom.com,RDIPP OSINT register,,Live,False,C · Established national media,37,9,2026-12-02T02:08+08:00
+WSRC-1537,Citi Newsroom,Ghana,West & Central Africa,English,National media (other countries),citinewsroom.com,RDIPP OSINT register,,Live,False,C · Established national media,37,10,2026-12-02T02:08+08:00
 WSRC-1538,Ghana News Agency (GNA),Ghana,West & Central Africa,English,National media (other countries),gna.org.gh,RDIPP OSINT register,https://gna.org.gh/crime/feed/,Live (RSS),False,C · Established national media,1,0,2026-12-01T14:24+08:00
 TERR-GI-01,HM Customs Gibraltar,Gibraltar,Other / Territory,English,Foreign government & international body,hmcustoms.gov.gi,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 TERR-GI-03,HM Government of Gibraltar,Gibraltar,Other / Territory,English,Foreign government & international body,gibraltar.gov.gi,RDIPP OSINT register,,Live,False,A · Official,29,0,2026-12-01T14:24+08:00
@@ -607,12 +607,12 @@ WSRC-0050,Policía Nacional Civil de Guatemala (PNC),Guatemala,Central America &
 WSRC-0051,SAT Intendencia de Aduanas Guatemala,Guatemala,Central America & Caribbean,Spanish,Foreign government & international body,portal.sat.gob.gt,RDIPP OSINT register,,Live,False,A · Official,3,0,2026-12-01T14:24+08:00
 WSRC-0052,SGAIA Policía Nacional Civil,Guatemala,Central America & Caribbean,Spanish,Foreign government & international body,mingob.gob.gt,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 WSRC-0054,Plaza Pública,Guatemala,Central America & Caribbean,Spanish,"Regional, investigative & specialist media",plazapublica.com.gt,RDIPP OSINT register,https://plazapublica.com.gt/feed/,Live (RSS),False,D · Regional / specialist,11,0,2026-12-01T14:24+08:00
-WSRC-0053,La Hora,Guatemala,Central America & Caribbean,Spanish,National media (other countries),lahora.gt,RDIPP OSINT register,https://lahora.gt/feed/,Live,False,C · Established national media,80,1,2026-12-01T14:24+08:00
+WSRC-0053,La Hora,Guatemala,Central America & Caribbean,Spanish,National media (other countries),lahora.gt,RDIPP OSINT register,https://lahora.gt/feed/,Live,False,C · Established national media,80,2,2026-12-01T14:24+08:00
 WSRC-0055,Prensa Libre,Guatemala,Central America & Caribbean,English,National media (other countries),prensalibre.com,RDIPP OSINT register,,Live,False,C · Established national media,3,5,2026-12-01T14:24+08:00
 WSRC-0056,Soy502,Guatemala,Central America & Caribbean,Spanish,National media (other countries),soy502.com,RDIPP OSINT register,,Live,False,C · Established national media,3,2,2026-12-01T14:24+08:00
 WSRC-1547,Mosaiqueguinee,Guinea,West & Central Africa,French,"Regional, investigative & specialist media",mosaiqueguinee.com,RDIPP OSINT register,https://mosaiqueguinee.com/feed/,Live (RSS),False,D · Regional / specialist,35,1,2026-12-01T14:24+08:00
 WSRC-1544,Africaguinee,Guinea,West & Central Africa,French,National media (other countries),africaguinee.com,RDIPP OSINT register,https://www.africaguinee.com/feed/,Live (RSS),False,C · Established national media,16,0,2026-12-01T14:24+08:00
-WSRC-1545,Guineematin,Guinea,West & Central Africa,French,National media (other countries),guineematin.com,RDIPP OSINT register,https://guineematin.com/feed/,Live (RSS),False,C · Established national media,16,2,2026-12-01T14:24+08:00
+WSRC-1545,Guineematin,Guinea,West & Central Africa,French,National media (other countries),guineematin.com,RDIPP OSINT register,https://guineematin.com/feed/,Live (RSS),False,C · Established national media,16,3,2026-12-01T14:24+08:00
 WSRC-1546,Guineenews,Guinea,West & Central Africa,English,National media (other countries),guineenews.org,RDIPP OSINT register,https://guineenews.org/feed/,Unreachable,False,C · Established national media,0,0,2026-12-01T14:24+08:00
 ADD-GW-02,Direcção-Geral das Alfândegas / Ministério da Economia e Finanças (MEF),Guinea-Bissau,West & Central Africa,Portuguese,Foreign government & international body,alfandegas.mef.gw,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 ADD-GW-01,Polícia Judiciária da Guiné-Bissau (PJ),Guinea-Bissau,West & Central Africa,Portuguese,Foreign government & international body,pj.gw,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
@@ -623,13 +623,13 @@ WSRC-1187,Customs Anti-Narcotic Unit (CANU Guyana),Guyana,South America,English,
 WSRC-1188,Guyana Defence Force (GDF) - Coast Guard,Guyana,South America,English,Foreign government & international body,gdf.mil.gy,RDIPP OSINT register,https://gdf.mil.gy/feed/,Live (RSS),False,A · Official,10,0,2026-12-01T14:24+08:00
 WSRC-1189,Guyana Police Force (GPF),Guyana,South America,English,Foreign government & international body,guyanapoliceforce.gy,RDIPP OSINT register,https://guyanapoliceforce.gy/?feed=rss2,Live (RSS),False,A · Official,10,0,2026-12-01T14:24+08:00
 WSRC-1190,Guyana Revenue Authority (GRA Customs),Guyana,South America,English,Foreign government & international body,gra.gov.gy,RDIPP OSINT register,https://gra.gov.gy/feed/,Live (RSS),False,A · Official,11,0,2026-12-01T14:24+08:00
-WSRC-1191,Demerara Waves,Guyana,South America,English,National media (other countries),demerarawaves.com,RDIPP OSINT register,https://demerarawaves.com/feed/,Live (RSS),False,C · Established national media,51,1,2026-12-01T14:24+08:00
+WSRC-1191,Demerara Waves,Guyana,South America,English,National media (other countries),demerarawaves.com,RDIPP OSINT register,https://demerarawaves.com/feed/,Live (RSS),False,C · Established national media,51,2,2026-12-01T14:24+08:00
 WSRC-1193,Kaieteur News,Guyana,South America,English,National media (other countries),kaieteurnewsonline.com,RDIPP OSINT register,,Live,False,C · Established national media,61,1,2026-12-01T14:24+08:00
 WSRC-1194,Stabroek News,Guyana,South America,English,National media (other countries),stabroeknews.com,RDIPP OSINT register,,Live,False,C · Established national media,0,4,2026-12-01T14:24+08:00
 WSRC-0073,AGD (Administration Générale des Douanes),Haiti,Central America & Caribbean,"French, Haitian Creole",Foreign government & international body,douane.gouv.ht,RDIPP OSINT register,https://www.douane.gouv.ht/feed/,Live (RSS),False,A · Official,10,0,2026-12-01T14:24+08:00
 WSRC-0075,AlterPresse,Haiti,Central America & Caribbean,French,"Regional, investigative & specialist media",alterpresse.org,RDIPP OSINT register,,Live,False,D · Regional / specialist,2,0,2026-12-01T14:24+08:00
 WSRC-0076,AyiboPost,Haiti,Central America & Caribbean,French,"Regional, investigative & specialist media",ayibopost.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,0,0,2026-12-01T14:24+08:00
-WSRC-0077,Haiti Libre,Haiti,Central America & Caribbean,English,National media (other countries),haitilibre.com,RDIPP OSINT register,https://www.haitilibre.com/rss-dossiers.php,Live (RSS),False,C · Established national media,2,2,2026-12-01T14:24+08:00
+WSRC-0077,Haiti Libre,Haiti,Central America & Caribbean,English,National media (other countries),haitilibre.com,RDIPP OSINT register,https://www.haitilibre.com/rss-dossiers.php,Live (RSS),False,C · Established national media,2,3,2026-12-01T14:24+08:00
 WSRC-0078,Le Nouvelliste,Haiti,Central America & Caribbean,French,National media (other countries),lenouvelliste.com,RDIPP OSINT register,,Live,False,C · Established national media,7,0,2026-12-01T14:24+08:00
 WSRC-0079,The Haitian Times,Haiti,Central America & Caribbean,English,National media (other countries),haitiantimes.com,RDIPP OSINT register,,Live,False,C · Established national media,3,2,2026-12-01T14:24+08:00
 WSRC-0791,Vatican City Governorate Customs,Holy See (Vatican City),Europe,"Italian, Latin, English",Foreign government & international body,vaticanstate.va,RDIPP OSINT register,,Live,False,A · Official,1,0,2026-12-01T14:24+08:00
@@ -643,9 +643,9 @@ WSRC-0037,Criterio.hn,Honduras,Central America & Caribbean,Spanish,"Regional, in
 WSRC-0038,El Heraldo,Honduras,Central America & Caribbean,Spanish,National media (other countries),elheraldo.hn,RDIPP OSINT register,,Live,False,C · Established national media,13,2,2026-12-01T14:24+08:00
 WSRC-0039,La Prensa Honduras,Honduras,Central America & Caribbean,English,National media (other countries),laprensa.hn,RDIPP OSINT register,,Live,False,C · Established national media,0,1,2026-12-01T14:24+08:00
 WSRC-0357,AFCD (CITES Management Authority),"Hong Kong, China",East Asia,"Traditional Chinese, English",Foreign government & international body,afcd.gov.hk,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
-WSRC-0359,Hong Kong Customs and Excise Department (C&ED),"Hong Kong, China",East Asia,"Traditional Chinese, English",Foreign government & international body,customs.gov.hk,RDIPP OSINT register,,Live,False,A · Official,10,62,2026-12-01T14:24+08:00
+WSRC-0359,Hong Kong Customs and Excise Department (C&ED),"Hong Kong, China",East Asia,"Traditional Chinese, English",Foreign government & international body,customs.gov.hk,RDIPP OSINT register,,Live,False,A · Official,10,63,2026-12-01T14:24+08:00
 WSRC-0360,Hong Kong Police Force (HKPF),"Hong Kong, China",East Asia,"Traditional Chinese, English",Foreign government & international body,police.gov.hk,RDIPP OSINT register,,Live,False,A · Official,1,0,2026-12-01T14:24+08:00
-WSRC-0361,HK01 (香港01),"Hong Kong, China",East Asia,Chinese,National media (other countries),hk01.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,93,9,2026-12-02T02:08+08:00
+WSRC-0361,HK01 (香港01),"Hong Kong, China",East Asia,Chinese,National media (other countries),hk01.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,93,14,2026-12-02T02:08+08:00
 WSRC-0363,Ming Pao,"Hong Kong, China",East Asia,Traditional Chinese,National media (other countries),mingpao.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T14:24+08:00
 WSRC-0364,Oriental Daily / on.cc (東網),"Hong Kong, China",East Asia,Chinese,National media (other countries),hk.on.cc,RDIPP OSINT register,,Live,False,C · Established national media,37,0,2026-12-02T02:08+08:00
 WSRC-0365,RTHK News,"Hong Kong, China",East Asia,English,National media (other countries),news.rthk.hk,RDIPP OSINT register,https://news.rthk.hk/rthk/ch/?format=feed&amp;type=rss,Live (RSS),False,C · Established national media,17,0,2026-12-01T14:24+08:00
@@ -675,39 +675,39 @@ WSRC-1197,Central Board of Indirect Taxes & Customs (CBIC),India,South Asia & In
 WSRC-1198,Chennai Customs Zone,India,South Asia & Indian Ocean,"Hindi, English",Foreign government & international body,chennaicustoms.gov.in,RDIPP OSINT register,https://chennaicustoms.gov.in/feed/,Live (RSS),False,A · Official,10,0,2026-12-01T14:24+08:00
 WSRC-1200,Indian Coast Guard (ICG),India,South Asia & Indian Ocean,"Hindi, English",Foreign government & international body,indiancoastguard.gov.in,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 WSRC-1202,News On AIR (Prasar Bharati),India,South Asia & Indian Ocean,"Hindi, English",Foreign government & international body,newsonair.gov.in,RDIPP OSINT register,,Live,False,A · Official,16,13,2026-12-01T14:24+08:00
-WSRC-1203,Press Information Bureau (PIB - Min. of Finance / DRI / Customs),India,South Asia & Indian Ocean,"Hindi, English",Foreign government & international body,pib.gov.in,RDIPP OSINT register,,Live,False,A · Official,19,104,2026-12-01T14:24+08:00
+WSRC-1203,Press Information Bureau (PIB - Min. of Finance / DRI / Customs),India,South Asia & Indian Ocean,"Hindi, English",Foreign government & international body,pib.gov.in,RDIPP OSINT register,,Live,False,A · Official,19,112,2026-12-01T14:24+08:00
 WSRC-1228,Nakheeran (நக்கீரன்),India,South Asia & Indian Ocean,Tamil,"Regional, investigative & specialist media",nakkheeran.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,0,0,2026-12-01T14:24+08:00
 WSRC-1244,Vikatan / Junior Vikatan (விகடன்),India,South Asia & Indian Ocean,Tamil,"Regional, investigative & specialist media",vikatan.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,0,0,2026-12-01T14:24+08:00
 WSRC-1205,Amar Ujala,India,South Asia & Indian Ocean,Hindi,National media (other countries),amarujala.com,RDIPP OSINT register,,Live,False,C · Established national media,40,0,2026-12-01T14:24+08:00
 WSRC-1207,Business Standard,India,South Asia & Indian Ocean,English,National media (other countries),business-standard.com,RDIPP OSINT register,,Live,False,C · Established national media,25,5,2026-12-01T14:24+08:00
-WSRC-1215,DT Next,India,South Asia & Indian Ocean,Tamil Nadu,National media (other countries),dtnext.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,25,6,2026-12-01T14:24+08:00
+WSRC-1215,DT Next,India,South Asia & Indian Ocean,Tamil Nadu,National media (other countries),dtnext.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,25,7,2026-12-01T14:24+08:00
 WSRC-1208,Daily Thanthi (தினத்தந்தி),India,South Asia & Indian Ocean,Tamil,National media (other countries),dailythanthi.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T14:24+08:00
 WSRC-1209,Dainik Jagran (दैनिक जागरण),India,South Asia & Indian Ocean,Hindi,National media (other countries),jagran.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T14:24+08:00
-WSRC-1210,Deccan Chronicle,India,South Asia & Indian Ocean,South India,National media (other countries),deccanchronicle.com,RDIPP OSINT register,https://www.deccanchronicle.com/google_feeds.xml,Live,False,D · Regional / specialist,155,20,2026-12-02T02:08+08:00
-WSRC-1211,Deccan Herald,India,South Asia & Indian Ocean,Karnataka/South,National media (other countries),deccanherald.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,44,16,2026-12-01T14:24+08:00
+WSRC-1210,Deccan Chronicle,India,South Asia & Indian Ocean,South India,National media (other countries),deccanchronicle.com,RDIPP OSINT register,https://www.deccanchronicle.com/google_feeds.xml,Live,False,D · Regional / specialist,155,21,2026-12-02T02:08+08:00
+WSRC-1211,Deccan Herald,India,South Asia & Indian Ocean,Karnataka/South,National media (other countries),deccanherald.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,44,18,2026-12-01T14:24+08:00
 WSRC-1212,Dinakaran (தினகரன்),India,South Asia & Indian Ocean,Tamil,National media (other countries),dinakaran.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T14:24+08:00
 WSRC-1213,Dinamalar (தினமலர்),India,South Asia & Indian Ocean,Tamil,National media (other countries),dinamalar.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T14:24+08:00
 WSRC-1214,Dinamani (தினமணி),India,South Asia & Indian Ocean,Tamil,National media (other countries),dinamani.com,RDIPP OSINT register,https://www.dinamani.com/stories.rss,Live (RSS),False,C · Established national media,42,0,2026-12-01T14:24+08:00
-WSRC-1216,ETV Bharat Tamil,India,South Asia & Indian Ocean,English,National media (other countries),etvbharat.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,94,33,2026-12-02T02:08+08:00
-WSRC-1217,Free Press Journal,India,South Asia & Indian Ocean,English,National media (other countries),freepressjournal.in,RDIPP OSINT register,,Live,False,C · Established national media,106,54,2026-12-02T02:08+08:00
+WSRC-1216,ETV Bharat Tamil,India,South Asia & Indian Ocean,English,National media (other countries),etvbharat.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,94,34,2026-12-02T02:08+08:00
+WSRC-1217,Free Press Journal,India,South Asia & Indian Ocean,English,National media (other countries),freepressjournal.in,RDIPP OSINT register,,Live,False,C · Established national media,106,56,2026-12-02T02:08+08:00
 WSRC-1218,Hindu Tamil Thisai (இந்து தமிழ் திசை),India,South Asia & Indian Ocean,Tamil,National media (other countries),hindutamil.in,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T14:24+08:00
 WSRC-1221,Indian Express Tamil,India,South Asia & Indian Ocean,Tamil,National media (other countries),tamil.indianexpress.com,RDIPP OSINT register,https://tamil.indianexpress.com/rss,Live (RSS),False,C · Established national media,50,0,2026-12-01T14:24+08:00
 WSRC-1223,Maalai Malar (மாலை மலர்),India,South Asia & Indian Ocean,Tamil,National media (other countries),maalaimalar.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-01T14:24+08:00
 WSRC-1224,Manorama Online (മനോരമ),India,South Asia & Indian Ocean,Malayalam,National media (other countries),manoramaonline.com,RDIPP OSINT register,,Live,False,C · Established national media,1,0,2026-12-01T14:24+08:00
 WSRC-1225,Mathrubhumi,India,South Asia & Indian Ocean,Malayalam,National media (other countries),mathrubhumi.com,RDIPP OSINT register,https://english.mathrubhumi.com/sitemaps/mathrubhumien/rss,Live (RSS),False,C · Established national media,100,1,2026-12-01T14:24+08:00
 WSRC-1226,Mathrubhumi English,India,South Asia & Indian Ocean,Kerala,National media (other countries),english.mathrubhumi.com,RDIPP OSINT register,https://english.mathrubhumi.com/sitemaps/mathrubhumien/rss,Live (RSS),False,D · Regional / specialist,66,4,2026-12-01T14:24+08:00
-WSRC-1227,Mid-Day,India,South Asia & Indian Ocean,Mumbai,National media (other countries),mid-day.com,RDIPP OSINT register,,Live,False,C · Established national media,105,29,2026-12-01T14:24+08:00
+WSRC-1227,Mid-Day,India,South Asia & Indian Ocean,Mumbai,National media (other countries),mid-day.com,RDIPP OSINT register,,Live,False,C · Established national media,105,30,2026-12-01T14:24+08:00
 WSRC-1232,Samayam Tamil,India,South Asia & Indian Ocean,Tamil,National media (other countries),tamil.samayam.com,RDIPP OSINT register,https://tamil.samayam.com/langapi/sitemap/gstandrssfeed.xml,Live (RSS),False,C · Established national media,34,0,2026-12-01T14:24+08:00
 WSRC-1233,Scroll.in,India,South Asia & Indian Ocean,English,National media (other countries),scroll.in,RDIPP OSINT register,https://feeds.feedburner.com/ScrollinArticles.rss,Live (RSS),False,D · Regional / specialist,103,0,2026-12-01T14:24+08:00
 WSRC-1234,Taxscan,India,South Asia & Indian Ocean,English,National media (other countries),taxscan.in,RDIPP OSINT register,,Live,False,C · Established national media,29,12,2026-12-02T02:08+08:00
 WSRC-1235,The Economic Times,India,South Asia & Indian Ocean,English,National media (other countries),economictimes.indiatimes.com,RDIPP OSINT register,,Live,False,C · Established national media,60,1,2026-12-01T14:24+08:00
-WSRC-1238,The New Indian Express,India,South Asia & Indian Ocean,English,National media (other countries),newindianexpress.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,94,82,2026-12-02T02:08+08:00
-WSRC-1240,The Print,India,South Asia & Indian Ocean,English,National media (other countries),theprint.in,RDIPP OSINT register,,Live,False,C · Established national media,86,10,2026-12-02T02:08+08:00
+WSRC-1238,The New Indian Express,India,South Asia & Indian Ocean,English,National media (other countries),newindianexpress.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,94,83,2026-12-02T02:08+08:00
+WSRC-1240,The Print,India,South Asia & Indian Ocean,English,National media (other countries),theprint.in,RDIPP OSINT register,,Live,False,C · Established national media,86,11,2026-12-02T02:08+08:00
 WSRC-1241,The Statesman,India,South Asia & Indian Ocean,English,National media (other countries),thestatesman.com,RDIPP OSINT register,,Live,False,C · Established national media,77,4,2026-12-01T14:24+08:00
-WSRC-1242,The Times of India,India,South Asia & Indian Ocean,English,National media (other countries),timesofindia.indiatimes.com,RDIPP OSINT register,,Live,False,C · Established national media,235,186,2026-12-02T02:08+08:00
+WSRC-1242,The Times of India,India,South Asia & Indian Ocean,English,National media (other countries),timesofindia.indiatimes.com,RDIPP OSINT register,,Live,False,C · Established national media,235,194,2026-12-02T02:08+08:00
 WSRC-1243,The Wire,India,South Asia & Indian Ocean,English,National media (other countries),thewire.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,15,0,2026-12-01T14:24+08:00
-WSRC-1206,ANI News,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",aninews.in,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,103,55,2026-12-01T14:24+08:00
-WSRC-1220,India Today,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",indiatoday.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,103,58,2026-12-01T14:24+08:00
+WSRC-1206,ANI News,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",aninews.in,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,103,67,2026-12-01T14:24+08:00
+WSRC-1220,India Today,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",indiatoday.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,103,60,2026-12-01T14:24+08:00
 WSRC-1222,LiveLaw,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",livelaw.in,RDIPP OSINT register,https://www.livelaw.in/google_feeds.xml,Live (RSS),False,D · Regional / specialist,131,2,2026-12-01T14:24+08:00
 WSRC-1230,PTI News,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",ptinews.com,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,27,0,2026-12-01T14:24+08:00
 WSRC-1231,Puthiya Thalaimurai (புதிய தலைமுறை),India,South Asia & Indian Ocean,Tamil,"Regional, investigative & specialist media",puthiyathalaimurai.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,0,0,2026-12-01T14:24+08:00
@@ -716,8 +716,8 @@ WSRC-1368,ANTARA News (English),Indonesia,Southeast Asia,"Indonesian, English",F
 WSRC-1370,Direktorat Jenderal Bea dan Cukai (DJBC),Indonesia,Southeast Asia,"Indonesian, English",Foreign government & international body,beacukai.go.id,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 WSRC-1371,Indonesian Maritime Security Agency (BAKAMLA),Indonesia,Southeast Asia,"Indonesian, English",Foreign government & international body,bakamla.go.id,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 WSRC-1372,Indonesian National Police (POLRI),Indonesia,Southeast Asia,Indonesian,Foreign government & international body,polri.go.id,RDIPP OSINT register,,Live,False,A · Official,103,5,2026-12-02T02:08+08:00
-WSRC-1374,Detik.com,Indonesia,Southeast Asia,English,National media (other countries),detik.com,RDIPP OSINT register,,Live,False,C · Established national media,0,14,2026-12-01T14:24+08:00
-WSRC-1375,Kompas.com,Indonesia,Southeast Asia,English,National media (other countries),kompas.com,RDIPP OSINT register,,Live,False,C · Established national media,69,6,2026-12-02T02:08+08:00
+WSRC-1374,Detik.com,Indonesia,Southeast Asia,English,National media (other countries),detik.com,RDIPP OSINT register,,Live,False,C · Established national media,0,16,2026-12-01T14:24+08:00
+WSRC-1375,Kompas.com,Indonesia,Southeast Asia,English,National media (other countries),kompas.com,RDIPP OSINT register,,Live,False,C · Established national media,69,7,2026-12-02T02:08+08:00
 WSRC-1376,Kumparan,Indonesia,Southeast Asia,Indonesian,National media (other countries),kumparan.com,RDIPP OSINT register,,Live,False,C · Established national media,103,5,2026-12-01T14:24+08:00
 WSRC-0862,Iran Drug Control Headquarters (DCHQ),Iran,Middle East & North Africa,Persian (Farsi),Foreign government & international body,dchq.ir,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 WSRC-0866,ISNA (Iranian Students' News Agency),Iran,Middle East & North Africa,Persian,National media (other countries),isna.ir,RDIPP OSINT register,,Live,False,C · Established national media,1,0,2026-12-01T14:24+08:00
@@ -735,7 +735,7 @@ WSRC-0541,An Garda Síochána Drugs & Organised Crime Bureau,Ireland,Europe,"Eng
 WSRC-0542,Irish Naval Service (Defence Forces Ireland),Ireland,Europe,English,Foreign government & international body,military.ie,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 WSRC-0543,Revenue Commissioners - Irish Customs,Ireland,Europe,"English, Irish",Foreign government & international body,revenue.ie,RDIPP OSINT register,,Live,False,A · Official,19,2,2026-12-01T14:24+08:00
 WSRC-0548,The Journal,Ireland,Europe,English,"Regional, investigative & specialist media",thejournal.ie,RDIPP OSINT register,https://www.thejournal.ie/feed/,Live (RSS),False,D · Regional / specialist,51,19,2026-12-01T14:24+08:00
-WSRC-0544,Irish Examiner,Ireland,Europe,English,National media (other countries),irishexaminer.com,RDIPP OSINT register,,Live,False,C · Established national media,100,5,2026-12-01T14:24+08:00
+WSRC-0544,Irish Examiner,Ireland,Europe,English,National media (other countries),irishexaminer.com,RDIPP OSINT register,,Live,False,C · Established national media,100,8,2026-12-01T14:24+08:00
 WSRC-0545,Irish Independent,Ireland,Europe,English,National media (other countries),independent.ie,RDIPP OSINT register,,Live,False,C · Established national media,54,5,2026-12-01T14:24+08:00
 TERR-IM-02,Isle of Man Constabulary,Isle of Man,Other / Territory,English,Foreign government & international body,iompolice.im,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-01T14:24+08:00
 TERR-IM-01,Isle of Man Government (Customs and Excise Division),Isle of Man,Other / Territory,English,Foreign government & international body,gov.im,RDIPP OSINT register,,Live,False,A · Official,2,0,2026-12-01T14:24+08:00
@@ -763,14 +763,14 @@ WSRC-0081,Jamaica Customs Agency (JCA),Jamaica,Central America & Caribbean,Engli
 WSRC-0082,Jamaica Defence Force (Coast Guard),Jamaica,Central America & Caribbean,English,Foreign government & international body,jdfweb.com,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
 WSRC-0085,RJR News (Radio Jamaica),Jamaica,Central America & Caribbean,English,"Regional, investigative & specialist media",radiojamaicanewsonline.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,3,9,2026-12-02T02:08+08:00
 WSRC-0083,Jamaica Information Service,Jamaica,Central America & Caribbean,English,National media (other countries),jis.gov.jm,RDIPP OSINT register,https://jis.gov.jm/feed/,Live (RSS),False,C · Established national media,12,0,2026-12-02T02:08+08:00
-WSRC-0084,Jamaica Observer,Jamaica,Central America & Caribbean,English,National media (other countries),jamaicaobserver.com,RDIPP OSINT register,,Live,False,C · Established national media,10,15,2026-12-02T02:08+08:00
+WSRC-0084,Jamaica Observer,Jamaica,Central America & Caribbean,English,National media (other countries),jamaicaobserver.com,RDIPP OSINT register,,Live,False,C · Established national media,10,16,2026-12-02T02:08+08:00
 WSRC-0086,The Jamaica Gleaner,Jamaica,Central America & Caribbean,English,National media (other countries),jamaica-gleaner.com,RDIPP OSINT register,,Live,False,C · Established national media,24,3,2026-12-02T02:08+08:00
 WSRC-0385,Japan Coast Guard (JCG),Japan,East Asia,"Japanese, English",Foreign government & international body,kaiho.mlit.go.jp,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
 WSRC-0386,Japan Customs (Ministry of Finance),Japan,East Asia,"Japanese, English",Foreign government & international body,customs.go.jp,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
 WSRC-0387,Narcotics Control Department (MHLW),Japan,East Asia,"Japanese, English",Foreign government & international body,ncd.mhlw.go.jp,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
 WSRC-0388,National Police Agency (NPA),Japan,East Asia,"Japanese, English",Foreign government & international body,npa.go.jp,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
 WSRC-0392,TBS NEWS DIG,Japan,East Asia,Japanese,National media (other countries),newsdig.tbs.co.jp,RDIPP OSINT register,,Live,False,C · Established national media,102,1,2026-12-02T02:08+08:00
-WSRC-0393,The Asahi Shimbun,Japan,East Asia,English,National media (other countries),asahi.com,RDIPP OSINT register,,Live,False,C · Established national media,4,6,2026-12-02T02:08+08:00
+WSRC-0393,The Asahi Shimbun,Japan,East Asia,English,National media (other countries),asahi.com,RDIPP OSINT register,,Live,False,C · Established national media,4,7,2026-12-02T02:08+08:00
 WSRC-0394,The Japan News (Yomiuri Shimbun),Japan,East Asia,English,National media (other countries),japannews.yomiuri.co.jp,RDIPP OSINT register,,Live,False,C · Established national media,3,2,2026-12-02T02:08+08:00
 WSRC-0396,Yomiuri Shimbun,Japan,East Asia,Japanese,National media (other countries),yomiuri.co.jp,RDIPP OSINT register,,Live,False,C · Established national media,100,7,2026-12-02T02:08+08:00
 WSRC-0389,Kyodo News,Japan,East Asia,English,"Regional, investigative & specialist media",english.kyodonews.net,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,5,2,2026-12-02T02:08+08:00
@@ -802,11 +802,11 @@ WSRC-1075,Broadcasting & Publications Authority (BPA Kiribati),Kiribati,Oceania,
 WSRC-1077,Radio Kiribati / OCO,Kiribati,Oceania,English,"Regional, investigative & specialist media",ocosec.org,RDIPP OSINT register,,Live,False,D · Regional / specialist,0,0,2026-12-02T02:08+08:00
 WSRC-0824,Kuwait Ministry of Interior (GDDC),Kuwait,Middle East & North Africa,Arabic,Foreign government & international body,moi.gov.kw,RDIPP OSINT register,,Live,False,A · Official,2,0,2026-12-02T02:08+08:00
 WSRC-0826,Al-Anbaa,Kuwait,Middle East & North Africa,English,National media (other countries),alanba.com.kw,RDIPP OSINT register,,Live,False,C · Established national media,1,5,2026-12-02T02:08+08:00
-WSRC-0827,Al-Jarida (الجريدة),Kuwait,Middle East & North Africa,Arabic,National media (other countries),aljarida.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,45,6,2026-12-02T02:08+08:00
+WSRC-0827,Al-Jarida (الجريدة),Kuwait,Middle East & North Africa,Arabic,National media (other countries),aljarida.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,45,8,2026-12-02T02:08+08:00
 WSRC-0828,Al-Qabas,Kuwait,Middle East & North Africa,English,National media (other countries),alqabas.com,RDIPP OSINT register,,Live,False,C · Established national media,0,2,2026-12-02T02:08+08:00
-WSRC-0829,Al-Rai,Kuwait,Middle East & North Africa,English,National media (other countries),alraimedia.com,RDIPP OSINT register,,Live,False,C · Established national media,2,0,2026-12-02T02:08+08:00
+WSRC-0829,Al-Rai,Kuwait,Middle East & North Africa,English,National media (other countries),alraimedia.com,RDIPP OSINT register,,Live,False,C · Established national media,2,1,2026-12-02T02:08+08:00
 WSRC-0830,Al-Seyassah (السياسة),Kuwait,Middle East & North Africa,Arabic,National media (other countries),alseyassah.com,RDIPP OSINT register,,Live,False,C · Established national media,100,3,2026-12-02T02:08+08:00
-WSRC-0831,Arab Times Kuwait,Kuwait,Middle East & North Africa,English,National media (other countries),arabtimesonline.com,RDIPP OSINT register,,Live,False,C · Established national media,24,14,2026-12-02T02:08+08:00
+WSRC-0831,Arab Times Kuwait,Kuwait,Middle East & North Africa,English,National media (other countries),arabtimesonline.com,RDIPP OSINT register,,Live,False,C · Established national media,24,17,2026-12-02T02:08+08:00
 WSRC-0832,Kuwait Times,Kuwait,Middle East & North Africa,English,National media (other countries),kuwaittimes.com,RDIPP OSINT register,,Live,False,C · Established national media,7,4,2026-12-02T02:08+08:00
 WSRC-0833,Times Kuwait,Kuwait,Middle East & North Africa,English,National media (other countries),timeskuwait.com,RDIPP OSINT register,https://timeskuwait.com/feed/,Live (RSS),False,C · Established national media,16,12,2026-12-02T02:08+08:00
 WSRC-0160,Drug Enforcement Service (MIA),Kyrgyzstan,Central Asia & Caucasus,"Kyrgyz, Russian",Foreign government & international body,mvd.gov.kg,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
@@ -826,7 +826,7 @@ WSRC-0702,State Police of Latvia,Latvia,Europe,"Latvian, English",Foreign govern
 WSRC-0706,Re:Baltica,Latvia,Europe,Latvian,"Regional, investigative & specialist media",rebaltica.lv,RDIPP OSINT register,https://en.rebaltica.lv/feed/,Live (RSS),False,D · Regional / specialist,6,0,2026-12-02T02:08+08:00
 WSRC-0703,Delfi Latvija,Latvia,Europe,Latvian,National media (other countries),delfi.lv,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-02T02:08+08:00
 WSRC-0704,LSM (Public Broadcasting of Latvia),Latvia,Europe,Latvian,National media (other countries),lsm.lv,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-02T02:08+08:00
-WSRC-0705,LSM English (Public Broadcasting),Latvia,Europe,English,National media (other countries),eng.lsm.lv,RDIPP OSINT register,,Live,False,C · Established national media,5,5,2026-12-02T02:08+08:00
+WSRC-0705,LSM English (Public Broadcasting),Latvia,Europe,English,National media (other countries),eng.lsm.lv,RDIPP OSINT register,,Live,False,C · Established national media,5,6,2026-12-02T02:08+08:00
 WSRC-0904,General Directorate of General Security,Lebanon,Middle East & North Africa,"Arabic, English",Foreign government & international body,general-security.gov.lb,RDIPP OSINT register,,Live,False,A · Official,1,0,2026-12-02T02:08+08:00
 WSRC-0905,Internal Security Forces Central Anti-Narcotics Bureau,Lebanon,Middle East & North Africa,"Arabic, French, English",Foreign government & international body,isf.gov.lb,RDIPP OSINT register,,Live,False,A · Official,29,1,2026-12-02T02:08+08:00
 WSRC-0906,Lebanese Armed Forces (LAF),Lebanon,Middle East & North Africa,"Arabic, English",Foreign government & international body,lebarmy.gov.lb,RDIPP OSINT register,https://www.lebarmy.gov.lb/ar/rss.xml,Live (RSS),False,A · Official,14,0,2026-12-02T02:08+08:00
@@ -848,10 +848,10 @@ WSRC-1556,FrontPageAfrica,Liberia,West & Central Africa,English,National media (
 WSRC-1557,The New Dawn Liberia,Liberia,West & Central Africa,English,National media (other countries),thenewdawnliberia.com,RDIPP OSINT register,,Live,False,C · Established national media,4,0,2026-12-02T02:08+08:00
 WSRC-0947,Libyan Anti-Narcotics Apparatus,Libya,Middle East & North Africa,Arabic,Foreign government & international body,moi.gov.ly,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
 WSRC-0948,Libyan Customs Authority,Libya,Middle East & North Africa,Arabic,Foreign government & international body,customs.ly,RDIPP OSINT register,https://customs.gov.ly/feed/,Live (RSS),False,A · Official,10,0,2026-12-02T02:08+08:00
-WSRC-0949,Alwasat,Libya,Middle East & North Africa,Arabic,National media (other countries),alwasat.ly,RDIPP OSINT register,,Live,False,C · Established national media,100,3,2026-12-02T02:08+08:00
+WSRC-0949,Alwasat,Libya,Middle East & North Africa,Arabic,National media (other countries),alwasat.ly,RDIPP OSINT register,,Live,False,C · Established national media,100,4,2026-12-02T02:08+08:00
 WSRC-0950,Libyan News Agency (LANA),Libya,Middle East & North Africa,Arabic,National media (other countries),lana.gov.ly,RDIPP OSINT register,,Live,False,C · Established national media,100,0,2026-12-02T02:08+08:00
 WSRC-0951,The Libya Herald,Libya,Middle East & North Africa,English,National media (other countries),libyaherald.com,RDIPP OSINT register,https://libyaherald.com/rss.xml,Live (RSS),False,C · Established national media,81,4,2026-12-02T02:08+08:00
-WSRC-0952,The Libya Observer,Libya,Middle East & North Africa,English,National media (other countries),libyaobserver.ly,RDIPP OSINT register,,Live,False,C · Established national media,0,17,2026-12-02T02:08+08:00
+WSRC-0952,The Libya Observer,Libya,Middle East & North Africa,English,National media (other countries),libyaobserver.ly,RDIPP OSINT register,,Live,False,C · Established national media,0,19,2026-12-02T02:08+08:00
 WSRC-0781,Landespolizei Liechtenstein,Liechtenstein,Europe,German,Foreign government & international body,landespolizei.li,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
 WSRC-0782,Swiss-Liechtenstein Customs Union (FOCBS),Liechtenstein,Europe,German,Foreign government & international body,llv.li,RDIPP OSINT register,,Live,False,A · Official,9,0,2026-12-02T02:08+08:00
 WSRC-0783,Liechtensteiner Vaterland,Liechtenstein,Europe,English,National media (other countries),vaterland.li,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-02T02:08+08:00
@@ -876,8 +876,8 @@ WSRC-0430,Macao Customs Service (SA),"Macao, China",East Asia,"Traditional Chine
 WSRC-0432,AllAboutMacau Media,"Macao, China",East Asia,Chinese,"Regional, investigative & specialist media",aamacau.com,RDIPP OSINT register,https://aamacau.com/feed/,Live (RSS),False,D · Regional / specialist,10,0,2026-12-02T02:08+08:00
 WSRC-0433,Jornal Tribuna de Macau,"Macao, China",East Asia,Portuguese,National media (other countries),jtm.com.mo,RDIPP OSINT register,,Live,False,C · Established national media,5,0,2026-12-02T02:08+08:00
 WSRC-0434,Macao Daily News,"Macao, China",East Asia,Chinese,National media (other countries),modaily.cn,RDIPP OSINT register,,Live,False,C · Established national media,68,0,2026-12-02T02:08+08:00
-WSRC-0435,Macau Business / MNA,"Macao, China",East Asia,English,National media (other countries),macaubusiness.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,100,5,2026-12-02T02:08+08:00
-WSRC-0436,Macau Daily Times,"Macao, China",East Asia,English,National media (other countries),macaudailytimes.com.mo,RDIPP OSINT register,https://macaudailytimes.com.mo/feed,Live (RSS),False,C · Established national media,13,8,2026-12-02T02:08+08:00
+WSRC-0435,Macau Business / MNA,"Macao, China",East Asia,English,National media (other countries),macaubusiness.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,100,6,2026-12-02T02:08+08:00
+WSRC-0436,Macau Daily Times,"Macao, China",East Asia,English,National media (other countries),macaudailytimes.com.mo,RDIPP OSINT register,https://macaudailytimes.com.mo/feed,Live (RSS),False,C · Established national media,13,9,2026-12-02T02:08+08:00
 WSRC-0217,Douanes Malagasy (DGD),Madagascar,East & Southern Africa,"Malagasy, French",Foreign government & international body,douanes.gov.mg,RDIPP OSINT register,https://www.douanes.gov.mg/feed/,Live,False,A · Official,2,0,2026-12-02T02:08+08:00
 WSRC-0218,Gendarmerie Nationale de Madagascar,Madagascar,East & Southern Africa,French,Foreign government & international body,gendarmerie.gov.mg,RDIPP OSINT register,https://www.gendarmerie.gov.mg/feed/,Live (RSS),False,A · Official,6,0,2026-12-02T02:08+08:00
 WSRC-0219,Police Nationale de Madagascar,Madagascar,East & Southern Africa,"Malagasy, French",Foreign government & international body,policenationale.gov.mg,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
@@ -973,11 +973,11 @@ WSRC-0427,The UB Post,Mongolia,East Asia,English,National media (other countries
 WSRC-0746,Dan,Montenegro,Europe,Montenegrin,National media (other countries),dan.co.me,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0747,Pobjeda,Montenegro,Europe,Montenegrin,National media (other countries),pobjeda.me,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0748,RTCG (Radio i Televizija Crne Gore),Montenegro,Europe,Montenegrin,National media (other countries),rtcg.me,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
-WSRC-0749,Vijesti,Montenegro,Europe,English,National media (other countries),vijesti.me,RDIPP OSINT register,https://www.vijesti.me/rss,Live,False,C · Established national media,2,15,2026-12-02T02:08+08:00
+WSRC-0749,Vijesti,Montenegro,Europe,English,National media (other countries),vijesti.me,RDIPP OSINT register,https://www.vijesti.me/rss,Live,False,C · Established national media,2,17,2026-12-02T02:08+08:00
 WSRC-0961,DGSN,Morocco,Middle East & North Africa,"Arabic, French",Foreign government & international body,maroc.ma,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
-WSRC-0966,TelQuel,Morocco,Middle East & North Africa,French,"Regional, investigative & specialist media",telquel.ma,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,2,
+WSRC-0966,TelQuel,Morocco,Middle East & North Africa,French,"Regional, investigative & specialist media",telquel.ma,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,3,
 WSRC-0960,Agence Maghreb Arabe Presse (MAP),Morocco,Middle East & North Africa,French,National media (other countries),mapnews.ma,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
-WSRC-0963,Hespress,Morocco,Middle East & North Africa,Arabic,National media (other countries),hespress.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,22,
+WSRC-0963,Hespress,Morocco,Middle East & North Africa,Arabic,National media (other countries),hespress.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,24,
 WSRC-0964,Le Matin,Morocco,Middle East & North Africa,French,National media (other countries),lematin.ma,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,2,
 WSRC-0965,Morocco World News,Morocco,Middle East & North Africa,English,National media (other countries),moroccoworldnews.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,3,
 WSRC-0257,Administração Nacional das Áreas de Conservação (ANAC),Mozambique,East & Southern Africa,Portuguese,Foreign government & international body,anac.gov.mz,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -991,7 +991,7 @@ WSRC-0264,O País,Mozambique,East & Southern Africa,Portuguese,National media (o
 WSRC-1380,Myanmar Customs Department,Myanmar,Southeast Asia,"Burmese, English",Foreign government & international body,customs.gov.mm,RDIPP OSINT register,https://www.customs.gov.mm/indexd784.html?feed=rss2,Queued (rotation),False,A · Official,0,0,
 WSRC-1384,Myanmar Now,Myanmar,Southeast Asia,Burmese,"Regional, investigative & specialist media",myanmar-now.org,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-1382,Eleven Media Group,Myanmar,Southeast Asia,Burmese,National media (other countries),elevenmyanmar.com,RDIPP OSINT register,,Live,False,C · Established national media,1,1,2026-11-30T16:05+08:00
-WSRC-1383,Global New Light of Myanmar,Myanmar,Southeast Asia,English,National media (other countries),gnlm.com.mm,RDIPP OSINT register,https://www.gnlm.com.mm/feed/,Queued (rotation),False,C · Established national media,0,1,
+WSRC-1383,Global New Light of Myanmar,Myanmar,Southeast Asia,English,National media (other countries),gnlm.com.mm,RDIPP OSINT register,https://www.gnlm.com.mm/feed/,Queued (rotation),False,C · Established national media,0,2,
 WSRC-0319,"Ministry of Environment, Forestry and Tourism",Namibia,East & Southern Africa,English,Foreign government & international body,meft.gov.na,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0325,The Namibian Investigative Unit,Namibia,East & Southern Africa,English,"Regional, investigative & specialist media",investigations.namibian.com.na,RDIPP OSINT register,https://investigations.namibian.com.na/feed/,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-0322,Allgemeine Zeitung,Namibia,East & Southern Africa,German,National media (other countries),az.com.na,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
@@ -1011,7 +1011,7 @@ WSRC-1288,The Annapurna Express,Nepal,South Asia & Indian Ocean,English,National
 WSRC-1289,The Himalayan Times,Nepal,South Asia & Indian Ocean,English,National media (other countries),thehimalayantimes.com,RDIPP OSINT register,,Live,False,C · Established national media,1,3,2026-11-30T16:05+08:00
 WSRC-1283,myRepublica,Nepal,South Asia & Indian Ocean,English,National media (other countries),myrepublica.nagariknetwork.com,RDIPP OSINT register,https://myrepublica.nagariknetwork.com/feeds,Live,False,C · Established national media,2,2,2026-11-30T16:05+08:00
 WSRC-1282,Khabarhub English,Nepal,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",english.khabarhub.com,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
-WSRC-1286,OnlineKhabar English,Nepal,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",english.onlinekhabar.com,RDIPP OSINT register,https://english.onlinekhabar.com/feed,Live,False,D · Regional / specialist,1,3,2026-12-02T02:08+08:00
+WSRC-1286,OnlineKhabar English,Nepal,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",english.onlinekhabar.com,RDIPP OSINT register,https://english.onlinekhabar.com/feed,Live,False,D · Regional / specialist,1,4,2026-12-02T02:08+08:00
 WSRC-0481,Douane Nederland,Netherlands,Europe,"Dutch, English",Foreign government & international body,belastingdienst.nl,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0482,FIOD,Netherlands,Europe,"Dutch, English",Foreign government & international body,politie.nl,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0483,Fiscale Inlichtingen- en Opsporingsdienst (FIOD),Netherlands,Europe,Dutch,Foreign government & international body,fiod.nl,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1019,7 +1019,7 @@ WSRC-0484,Koninklijke Marechaussee (KMar),Netherlands,Europe,Dutch,Foreign gover
 WSRC-0485,Openbaar Ministerie (Public Prosecution Service),Netherlands,Europe,Dutch,Foreign government & international body,om.nl,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,12,
 WSRC-0486,Algemeen Dagblad (AD),Netherlands,Europe,Dutch,National media (other countries),ad.nl,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
 WSRC-0487,De Telegraaf,Netherlands,Europe,Dutch,National media (other countries),telegraaf.nl,RDIPP OSINT register,,Live,False,C · Established national media,3,2,2026-12-02T02:08+08:00
-WSRC-0489,NOS Nieuws,Netherlands,Europe,English,National media (other countries),nos.nl,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,5,
+WSRC-0489,NOS Nieuws,Netherlands,Europe,English,National media (other countries),nos.nl,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,6,
 WSRC-0490,NRC,Netherlands,Europe,English,National media (other countries),nrc.nl,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
 WSRC-0491,Waterkant,Netherlands,Europe,English,National media (other countries),waterkant.net,RDIPP OSINT register,https://www.waterkant.net/feed/,Queued (rotation),False,C · Established national media,0,8,
 TERR-NC-01,Direction Régionale des Douanes de Nouvelle-Calédonie,New Caledonia,Other / Territory,French,Foreign government & international body,douane.gouv.nc,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1044,8 +1044,8 @@ WSRC-1440,Economic and Financial Crimes Commission (EFCC),Nigeria,West & Central
 WSRC-1441,National Drug Law Enforcement Agency (NDLEA),Nigeria,West & Central Africa,English,Foreign government & international body,ndlea.gov.ng,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,2,
 WSRC-1442,Nigeria Customs Service (NCS),Nigeria,West & Central Africa,English,Foreign government & international body,customs.gov.ng,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-1443,Nigeria Immigration Service (NIS),Nigeria,West & Central Africa,English,Foreign government & international body,immigration.gov.ng,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
-WSRC-1445,The Cable,Nigeria,West & Central Africa,English,"Regional, investigative & specialist media",thecable.ng,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,8,
-WSRC-1447,Vanguard News,Nigeria,West & Central Africa,English,National media (other countries),vanguardngr.com,RDIPP OSINT register,,Live,False,C · Established national media,4,24,2026-12-01T14:24+08:00
+WSRC-1445,The Cable,Nigeria,West & Central Africa,English,"Regional, investigative & specialist media",thecable.ng,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,11,
+WSRC-1447,Vanguard News,Nigeria,West & Central Africa,English,National media (other countries),vanguardngr.com,RDIPP OSINT register,,Live,False,C · Established national media,4,28,2026-12-01T14:24+08:00
 WSRC-0416,Daily NK,North Korea,East Asia,"Korean, English","Regional, investigative & specialist media",dailynk.com,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-0415,KCNA (Korean Central News Agency),North Korea,East Asia,"Korean, English",National media (other countries),kcna.kp,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0418,Radio Free Asia (Korean Service),North Korea,East Asia,Korean,National media (other countries),rfa.org,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
@@ -1085,10 +1085,10 @@ WSRC-1267,Daily Jang (روزنامہ جنگ),Pakistan,South Asia & Indian Ocean,
 WSRC-1269,Geo News,Pakistan,South Asia & Indian Ocean,English,National media (other countries),geo.tv,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-1270,Nawaiwaqt (نوائے وقت),Pakistan,South Asia & Indian Ocean,Urdu,National media (other countries),nawaiwaqt.com.pk,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-1271,Pakistan Today,Pakistan,South Asia & Indian Ocean,English,National media (other countries),pakistantoday.com.pk,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,3,
-WSRC-1274,The Express Tribune,Pakistan,South Asia & Indian Ocean,English,National media (other countries),tribune.com.pk,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,18,
+WSRC-1274,The Express Tribune,Pakistan,South Asia & Indian Ocean,English,National media (other countries),tribune.com.pk,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,19,
 WSRC-1275,The Nation (Pakistan),Pakistan,South Asia & Indian Ocean,English,National media (other countries),nation.com.pk,RDIPP OSINT register,https://www.nation.com.pk/rss,Queued (rotation),False,C · Established national media,0,5,
 WSRC-1276,The News International,Pakistan,South Asia & Indian Ocean,English,National media (other countries),thenews.com.pk,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,4,
-WSRC-1265,arynews.tv (ARY News),Pakistan,South Asia & Indian Ocean,English,National media (other countries),arynews.tv,RDIPP OSINT register,,Live,False,C · Established national media,2,2,2026-12-02T02:08+08:00
+WSRC-1265,arynews.tv (ARY News),Pakistan,South Asia & Indian Ocean,English,National media (other countries),arynews.tv,RDIPP OSINT register,,Live,False,C · Established national media,2,3,2026-12-02T02:08+08:00
 WSRC-1273,ProPakistani,Pakistan,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",propakistani.pk,RDIPP OSINT register,,Live,False,D · Regional / specialist,3,7,2026-12-01T14:24+08:00
 WSRC-1090,Bureau of Customs and Border Protection Palau,Palau,Oceania,"Palauan, English",Foreign government & international body,palaugov.pw,RDIPP OSINT register,https://www.palaugov.pw/feed/,Queued (rotation),False,A · Official,0,0,
 WSRC-1091,Island Times Palau,Palau,Oceania,English,"Regional, investigative & specialist media",islandtimes.org,RDIPP OSINT register,https://islandtimes.org/feed/,Queued (rotation),False,D · Regional / specialist,0,0,
@@ -1104,7 +1104,7 @@ WSRC-0013,Policía Nacional de Panamá,Panama,Central America & Caribbean,Spanis
 WSRC-0016,La Estrella de Panamá,Panama,Central America & Caribbean,Spanish,National media (other countries),laestrella.com.pa,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
 WSRC-0017,La Prensa Panama,Panama,Central America & Caribbean,English,National media (other countries),prensa.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,2,
 WSRC-0018,Newsroom Panama,Panama,Central America & Caribbean,English,National media (other countries),newsroompanama.com,RDIPP OSINT register,https://newsroompanama.com/feed/,Queued (rotation),False,C · Established national media,0,0,
-WSRC-0019,Panamá América,Panama,Central America & Caribbean,Spanish,National media (other countries),panamaamerica.com.pa,RDIPP OSINT register,,Live,False,C · Established national media,3,3,2026-12-02T02:08+08:00
+WSRC-0019,Panamá América,Panama,Central America & Caribbean,Spanish,National media (other countries),panamaamerica.com.pa,RDIPP OSINT register,,Live,False,C · Established national media,3,4,2026-12-02T02:08+08:00
 WSRC-1042,PNG Customs Service,Papua New Guinea,Oceania,"English, Tok Pisin, Hiri Motu",Foreign government & international body,customs.gov.pg,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-1044,Royal Papua New Guinea Constabulary,Papua New Guinea,Oceania,"English, Tok Pisin, Hiri Motu",Foreign government & international body,rpngc.gov.pg,RDIPP OSINT register,https://rpngc.gov.pg/feed/,Queued (rotation),False,A · Official,0,0,
 WSRC-1045,Inside PNG,Papua New Guinea,Oceania,English,"Regional, investigative & specialist media",insidepng.com,RDIPP OSINT register,https://insidepng.com/feed/,Queued (rotation),False,D · Regional / specialist,0,0,
@@ -1115,7 +1115,7 @@ WSRC-1048,The National,Papua New Guinea,Oceania,English,National media (other co
 WSRC-1173,Armada Paraguaya,Paraguay,South America,Spanish,Foreign government & international body,armadaparaguaya.mil.py,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-1175,Policía Nacional del Paraguay,Paraguay,South America,Spanish,Foreign government & international body,policianacional.gov.py,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-1176,SENAD Paraguay,Paraguay,South America,"Spanish, Guaraní",Foreign government & international body,senad.gov.py,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
-WSRC-1177,ABC Color Paraguay,Paraguay,South America,English,National media (other countries),abc.com.py,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,4,
+WSRC-1177,ABC Color Paraguay,Paraguay,South America,English,National media (other countries),abc.com.py,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,5,
 WSRC-1178,La Nación Paraguay,Paraguay,South America,Spanish,National media (other countries),lanacion.com.py,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,2,
 WSRC-1179,Última Hora,Paraguay,South America,Spanish,National media (other countries),ultimahora.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
 WSRC-1149,DIRANDRO PNP Peru,Peru,South America,Spanish,Foreign government & international body,gob.pe,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1158,7 +1158,7 @@ WSRC-0839,Al-Raya Qatar (الراية),Qatar,Middle East & North Africa,Arabic,N
 WSRC-0840,Al-Sharq Qatar (الشرق),Qatar,Middle East & North Africa,Arabic,National media (other countries),al-sharq.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0842,Qatar Living / ILoveQatar,Qatar,Middle East & North Africa,English,National media (other countries),iloveqatar.net,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
 WSRC-0843,Qatar Tribune,Qatar,Middle East & North Africa,English,National media (other countries),qatar-tribune.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
-WSRC-0844,The Peninsula Qatar,Qatar,Middle East & North Africa,English,National media (other countries),thepeninsulaqatar.com,RDIPP OSINT register,,Live,False,C · Established national media,2,11,2026-12-02T02:08+08:00
+WSRC-0844,The Peninsula Qatar,Qatar,Middle East & North Africa,English,National media (other countries),thepeninsulaqatar.com,RDIPP OSINT register,,Live,False,C · Established national media,2,14,2026-12-02T02:08+08:00
 WSRC-0137,Eurasianet,Regional (Central Asia & Caucasus),Central Asia & Caucasus,English; Russian,"Regional, investigative & specialist media",eurasianet.org,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-0193,ENACT Africa (East & Southern),Regional (East & Southern Africa),East & Southern Africa,English,"Regional, investigative & specialist media",enactafrica.org,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-0194,Oxpeckers Investigative Environmental Journalism,Regional (East & Southern Africa),East & Southern Africa,English,"Regional, investigative & specialist media",oxpeckers.org,RDIPP OSINT register,https://oxpeckers.org/feed/,Queued (rotation),False,D · Regional / specialist,0,0,
@@ -1169,7 +1169,7 @@ WSRC-0794,Al-Monitor,Regional (Middle East & North Africa),Middle East & North A
 WSRC-0979,Border Report,Regional (North America),North America,English; Spanish,"Regional, investigative & specialist media",borderreport.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,1,8,2026-12-01T14:24+08:00
 WSRC-1105,Mongabay Latam,Regional (South America),South America,Spanish; English,"Regional, investigative & specialist media",es.mongabay.com,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-1103,Diálogo Américas,Regional (South America),South America,English; Spanish; Portuguese,"Regional, investigative & specialist media",dialogo-americas.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,1,0,2026-12-02T02:08+08:00
-WSRC-1330,Mongabay (Asia / Wildlife),Regional (Southeast Asia),Southeast Asia,English; Indonesian,"Regional, investigative & specialist media",news.mongabay.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,4,15,2026-11-30T16:05+08:00
+WSRC-1330,Mongabay (Asia / Wildlife),Regional (Southeast Asia),Southeast Asia,English; Indonesian,"Regional, investigative & specialist media",news.mongabay.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,4,16,2026-11-30T16:05+08:00
 WSRC-1328,BenarNews,Regional (Southeast Asia),Southeast Asia,English; Malay; Indonesian; Thai; Bengali,"Regional, investigative & specialist media",benarnews.org,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-1438,Africa Defense Forum (ADF),Regional (West & Central Africa),West & Central Africa,English; French,"Regional, investigative & specialist media",adf-magazine.com,RDIPP OSINT register,https://adf-magazine.com/feed/,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-0650,DIICOT,Romania,Europe,"Romanian, English",Foreign government & international body,politiaromana.ro,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1226,13 +1226,13 @@ WSRC-1573,STP-Press,Sao Tome and Principe,West & Central Africa,Portuguese,Forei
 WSRC-1574,RSTP (Rádio Somos Todos Primos),Sao Tome and Principe,West & Central Africa,Portuguese,National media (other countries),rstp.st,RDIPP OSINT register,https://rstp.st/feed/,Queued (rotation),False,C · Established national media,0,0,
 WSRC-1575,Téla Nón,Sao Tome and Principe,West & Central Africa,Portuguese,National media (other countries),telanon.info,RDIPP OSINT register,https://www.telanon.info/feed/,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0813,Saudi Press Agency (SPA),Saudi Arabia,Middle East & North Africa,Arabic,Foreign government & international body,spa.gov.sa,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
-WSRC-0814,"Zakat, Tax and Customs Authority (ZATCA)",Saudi Arabia,Middle East & North Africa,Arabic,Foreign government & international body,zatca.gov.sa,RDIPP OSINT register,https://zatca.gov.sa/_layouts/15/feed.aspx?xsl=1&amp;web=%2Fen%2FMediaCenter%2FNews&amp;page=34211e9a-1e10-45e1-a168-b8487aff0988&amp;wp=f04716ad-7fbb-438e-9aa8-645527d7ce83&amp;pageurl=%2Fen%2FMediaCenter%2FNews%2FPages%2Fdefault%2Easpx,Queued (rotation),False,A · Official,0,2,
+WSRC-0814,"Zakat, Tax and Customs Authority (ZATCA)",Saudi Arabia,Middle East & North Africa,Arabic,Foreign government & international body,zatca.gov.sa,RDIPP OSINT register,https://zatca.gov.sa/_layouts/15/feed.aspx?xsl=1&amp;web=%2Fen%2FMediaCenter%2FNews&amp;page=34211e9a-1e10-45e1-a168-b8487aff0988&amp;wp=f04716ad-7fbb-438e-9aa8-645527d7ce83&amp;pageurl=%2Fen%2FMediaCenter%2FNews%2FPages%2Fdefault%2Easpx,Queued (rotation),False,A · Official,0,3,
 WSRC-0815,Ajel News (عاجل),Saudi Arabia,Middle East & North Africa,Arabic,National media (other countries),ajel.sa,RDIPP OSINT register,https://ajel.sa/rss.xml,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0817,Al Riyadh,Saudi Arabia,Middle East & North Africa,English,National media (other countries),alriyadh.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0819,Asharq Al-Awsat,Saudi Arabia,Middle East & North Africa,English,National media (other countries),aawsat.com,RDIPP OSINT register,,Live,False,C · Established national media,1,4,2026-12-02T02:08+08:00
 WSRC-0820,Okaz,Saudi Arabia,Middle East & North Africa,English,National media (other countries),okaz.com.sa,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0821,Sabq Online (سبق),Saudi Arabia,Middle East & North Africa,Arabic,National media (other countries),sabq.org,RDIPP OSINT register,https://sabq.org/api/rss/articles,Queued (rotation),False,C · Established national media,0,0,
-WSRC-0816,Al Arabiya English,Saudi Arabia,Middle East & North Africa,English,"Regional, investigative & specialist media",english.alarabiya.net,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,4,
+WSRC-0816,Al Arabiya English,Saudi Arabia,Middle East & North Africa,English,"Regional, investigative & specialist media",english.alarabiya.net,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,7,
 WSRC-1576,APS Senegal,Senegal,West & Central Africa,French,Foreign government & international body,aps.sn,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-1577,Douanes Sénégalaises (DGD),Senegal,West & Central Africa,French,Foreign government & international body,douanes.sn,RDIPP OSINT register,https://douanes.sn/index.php/feed/,Queued (rotation),False,A · Official,0,0,
 WSRC-1579,OCRTIS Senegal,Senegal,West & Central Africa,French,Foreign government & international body,sec.gouv.sn,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1314,21 +1314,21 @@ WSRC-0381,The Dong-A Ilbo,South Korea,East Asia,Korean,National media (other cou
 WSRC-0339,National Revenue Authority - Customs Division,South Sudan,East & Southern Africa,"English, Arabic",Foreign government & international body,nra.gov.ss,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0340,South Sudan National Police Service,South Sudan,East & Southern Africa,English,Foreign government & international body,ssnps.gov.ss,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0341,Eye Radio,South Sudan,East & Southern Africa,English,National media (other countries),eyeradio.org,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
-WSRC-0342,Eye Radio / Radio Tamazuj,South Sudan,East & Southern Africa,English,National media (other countries),radiotamazuj.org,RDIPP OSINT register,https://www.radiotamazuj.org/en/feed,Queued (rotation),False,C · Established national media,0,0,
-WSRC-0343,Sudan Tribune,South Sudan,East & Southern Africa,English,National media (other countries),sudantribune.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,2,
+WSRC-0342,Eye Radio / Radio Tamazuj,South Sudan,East & Southern Africa,English,National media (other countries),radiotamazuj.org,RDIPP OSINT register,https://www.radiotamazuj.org/en/feed,Queued (rotation),False,C · Established national media,0,1,
+WSRC-0343,Sudan Tribune,South Sudan,East & Southern Africa,English,National media (other countries),sudantribune.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,3,
 WSRC-0516,Agencia Tributaria - Aduanas (Spanish Customs),Spain,Europe,Spanish,Foreign government & international body,sede.agenciatributaria.gob.es,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0517,Guardia Civil,Spain,Europe,Spanish,Foreign government & international body,guardiacivil.es,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0518,Policía Nacional,Spain,Europe,Spanish,Foreign government & international body,policia.es,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0519,El Confidencial,Spain,Europe,Spanish,"Regional, investigative & specialist media",elconfidencial.com,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,1,
 WSRC-0520,El Mundo,Spain,Europe,Spanish,National media (other countries),elmundo.es,RDIPP OSINT register,https://www.elmundo.es/rss/googlenews/espana.xml,Queued (rotation),False,C · Established national media,0,0,
-WSRC-0522,La Vanguardia,Spain,Europe,Spanish,National media (other countries),lavanguardia.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
-WSRC-0523,The Olive Press,Spain,Europe,English,National media (other countries),theolivepress.es,RDIPP OSINT register,,Live,False,C · Established national media,2,4,2026-12-02T02:08+08:00
+WSRC-0522,La Vanguardia,Spain,Europe,Spanish,National media (other countries),lavanguardia.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,2,
+WSRC-0523,The Olive Press,Spain,Europe,English,National media (other countries),theolivepress.es,RDIPP OSINT register,,Live,False,C · Established national media,2,6,2026-12-02T02:08+08:00
 WSRC-0521,El País,Spain,Europe,English,"Regional, investigative & specialist media",elpais.com,RDIPP OSINT register,,Queued (rotation),False,B · Wire / outlet of record,0,3,
 WSRC-1305,Police Narcotics Bureau (PNB),Sri Lanka,South Asia & Indian Ocean,"Sinhala, Tamil, English",Foreign government & international body,police.lk,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-1306,Police Narcotics Bureau (PNB),Sri Lanka,South Asia & Indian Ocean,"Sinhala, Tamil, English",Foreign government & international body,navy.lk,RDIPP OSINT register,,Live,False,A · Official,6,2,2026-12-01T14:24+08:00
 WSRC-1308,Sri Lanka Customs,Sri Lanka,South Asia & Indian Ocean,"Sinhala, Tamil, English",Foreign government & international body,customs.gov.lk,RDIPP OSINT register,https://www.customs.gov.lk/feed/,Queued (rotation),False,A · Official,0,0,
 WSRC-1312,The Sunday Times Sri Lanka,Sri Lanka,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",sundaytimes.lk,RDIPP OSINT register,https://www.sundaytimes.lk/251012/feed,Queued (rotation),False,D · Regional / specialist,0,2,
-WSRC-1309,Ada Derana,Sri Lanka,South Asia & Indian Ocean,English,National media (other countries),adaderana.lk,RDIPP OSINT register,,Live,False,C · Established national media,4,4,2026-12-01T01:18+08:00
+WSRC-1309,Ada Derana,Sri Lanka,South Asia & Indian Ocean,English,National media (other countries),adaderana.lk,RDIPP OSINT register,,Live,False,C · Established national media,4,5,2026-12-01T01:18+08:00
 WSRC-1311,Lankadeepa,Sri Lanka,South Asia & Indian Ocean,Sinhala,National media (other countries),lankadeepa.lk,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-1313,Virakesari,Sri Lanka,South Asia & Indian Ocean,Tamil,National media (other countries),virakesari.lk,RDIPP OSINT register,,Live,False,C · Established national media,1,0,2026-12-01T14:24+08:00
 WSRC-0967,Sudan Customs Authority,Sudan,Middle East & North Africa,"Arabic, English",Foreign government & international body,customs.gov.sd,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1339,7 +1339,7 @@ WSRC-1128,Korps Politie Suriname (Narcotics Brigade),Suriname,South America,"Dut
 WSRC-1130,Suriname Customs Service (Douane Suriname),Suriname,South America,"Dutch, English",Foreign government & international body,douane.sr,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-1131,De Ware Tijd,Suriname,South America,Dutch,National media (other countries),dwtonline.com,RDIPP OSINT register,https://dwtonline.com/feed/,Queued (rotation),False,C · Established national media,0,0,
 WSRC-1132,Starnieuws,Suriname,South America,English,National media (other countries),starnieuws.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
-WSRC-1133,Suriname Herald,Suriname,South America,Dutch,National media (other countries),srherald.com,RDIPP OSINT register,https://www.srherald.com/feed/,Queued (rotation),False,C · Established national media,0,2,
+WSRC-1133,Suriname Herald,Suriname,South America,Dutch,National media (other countries),srherald.com,RDIPP OSINT register,https://www.srherald.com/feed/,Queued (rotation),False,C · Established national media,0,3,
 WSRC-0567,Kustbevakningen (Swedish Coast Guard),Sweden,Europe,Swedish,Foreign government & international body,kustbevakningen.se,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0568,Swedish Customs (Tullverket),Sweden,Europe,Swedish,Foreign government & international body,tullverket.se,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0569,Swedish Police Authority (NOA),Sweden,Europe,Swedish,Foreign government & international body,polisen.se,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1351,13 +1351,13 @@ WSRC-0574,Sveriges Television (SVT Nyheter),Sweden,Europe,Swedish,National media
 WSRC-0575,The Local Sweden,Sweden,Europe,English,National media (other countries),thelocal.se,RDIPP OSINT register,https://feeds.thelocal.com/rss/builder/se,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0509,Federal Office for Customs and Border Security (FOCBS,Switzerland,Europe,"German, French, Italian",Foreign government & international body,bazg.admin.ch,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0510,Fedpol (Federal Office of Police),Switzerland,Europe,"German, French, Italian",Foreign government & international body,fedpol.admin.ch,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
-WSRC-0511,Le Temps,Switzerland,Europe,French,National media (other countries),letemps.ch,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
+WSRC-0511,Le Temps,Switzerland,Europe,French,National media (other countries),letemps.ch,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,2,
 WSRC-0512,Neue Zürcher Zeitung (NZZ),Switzerland,Europe,German,National media (other countries),nzz.ch,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0513,RSI - Radiotelevisione svizzera,Switzerland,Europe,Italian,National media (other countries),rsi.ch,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0515,Tages-Anzeiger,Switzerland,Europe,German,National media (other countries),tagesanzeiger.ch,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0913,Ministry of Interior,Syria,Middle East & North Africa,Arabic,Foreign government & international body,moi.gov.sy,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0914,SANA,Syria,Middle East & North Africa,Arabic,Foreign government & international body,sana.sy,RDIPP OSINT register,https://sana.sy/feed/,Queued (rotation),False,A · Official,0,7,
-WSRC-0916,Enab Baladi,Syria,Middle East & North Africa,"Arabic, English","Regional, investigative & specialist media",enabbaladi.net,RDIPP OSINT register,,Live,False,D · Regional / specialist,3,3,2026-12-02T02:08+08:00
+WSRC-0916,Enab Baladi,Syria,Middle East & North Africa,"Arabic, English","Regional, investigative & specialist media",enabbaladi.net,RDIPP OSINT register,,Live,False,D · Regional / specialist,3,4,2026-12-02T02:08+08:00
 WSRC-0917,Syrian Observatory for Human Rights (SOHR),Syria,Middle East & North Africa,"Arabic, English","Regional, investigative & specialist media",syriahr.com,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-0915,Al-Watan,Syria,Middle East & North Africa,Arabic,National media (other countries),alwatan.sy,RDIPP OSINT register,https://alwatan.sy/feed/,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0405,"Coast Guard Administration, Ocean Affairs Council (CGA)",Taiwan,East Asia,Traditional Chinese,Foreign government & international body,cga.gov.tw,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1366,7 +1366,7 @@ WSRC-0407,Investigation Bureau (MJIB),Taiwan,East Asia,Traditional Chinese,Forei
 WSRC-0408,National Police Agency (NPA),Taiwan,East Asia,Traditional Chinese,Foreign government & international body,npa.gov.tw,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0413,The Reporter (Baodaozhe),Taiwan,East Asia,Traditional Chinese,"Regional, investigative & specialist media",twreporter.org,RDIPP OSINT register,https://www.twreporter.org/a/rss2.xml,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-0409,Central News Agency (CNA),Taiwan,East Asia,Traditional Chinese,National media (other countries),cna.com.tw,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
-WSRC-0411,Liberty Times (Ziyou Shibao),Taiwan,East Asia,Traditional Chinese,National media (other countries),ltn.com.tw,RDIPP OSINT register,https://news.ltn.com.tw/rss/all.xml,Queued (rotation),False,C · Established national media,0,4,
+WSRC-0411,Liberty Times (Ziyou Shibao),Taiwan,East Asia,Traditional Chinese,National media (other countries),ltn.com.tw,RDIPP OSINT register,https://news.ltn.com.tw/rss/all.xml,Queued (rotation),False,C · Established national media,0,5,
 WSRC-0414,United Daily News (UDN),Taiwan,East Asia,Traditional Chinese,National media (other countries),udn.com,RDIPP OSINT register,https://udn.com/news/rssfeed/6638,Queued (rotation),False,C · Established national media,0,4,
 WSRC-0166,Customs Service under Government of Tajikistan,Tajikistan,Central Asia & Caucasus,"Tajik, Russian",Foreign government & international body,customs.tj,RDIPP OSINT register,https://www.customs.tj/index.php?format=feed&amp;type=rss,Queued (rotation),False,A · Official,0,0,
 WSRC-0167,Drug Control Agency (DCA Tajikistan),Tajikistan,Central Asia & Caucasus,"Tajik, Russian",Foreign government & international body,akn.tj,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1389,7 +1389,7 @@ WSRC-1348,Thai Customs Department,Thailand,Southeast Asia,"Thai, English",Foreig
 WSRC-1353,Prachatai,Thailand,Southeast Asia,"Thai, English","Regional, investigative & specialist media",prachatai.com,RDIPP OSINT register,https://prachataienglish.com/rss.xml,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-1350,Khaosod English,Thailand,Southeast Asia,English,National media (other countries),khaosodenglish.com,RDIPP OSINT register,https://www.khaosodenglish.com/feed/,Queued (rotation),False,C · Established national media,0,11,
 WSRC-1351,Khaosod Thai (ข่าวสด),Thailand,Southeast Asia,Thai,National media (other countries),khaosod.co.th,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,4,
-WSRC-1352,Matichon Online (มติชน),Thailand,Southeast Asia,Thai,National media (other countries),matichon.co.th,RDIPP OSINT register,https://www.matichon.co.th/feed,Queued (rotation),False,D · Regional / specialist,0,2,
+WSRC-1352,Matichon Online (มติชน),Thailand,Southeast Asia,Thai,National media (other countries),matichon.co.th,RDIPP OSINT register,https://www.matichon.co.th/feed,Queued (rotation),False,D · Regional / specialist,0,4,
 WSRC-1354,Thai PBS World,Thailand,Southeast Asia,English,National media (other countries),world.thaipbs.or.th,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-1355,Thairath (ไทยรัฐ),Thailand,Southeast Asia,Thai,National media (other countries),thairath.co.th,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,2,
 WSRC-1357,The Thaiger,Thailand,Southeast Asia,English,National media (other countries),thethaiger.com,RDIPP OSINT register,https://thethaiger.com/feed,Live,False,C · Established national media,4,3,2026-12-02T02:08+08:00
@@ -1411,7 +1411,7 @@ WSRC-1071,Tonga Broadcasting Commission (TBC),Tonga,Oceania,English,National med
 WSRC-1068,Tongan Prime Minister's Office,Tonga,Oceania,English,National media (other countries),pmo.gov.to,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0100,Ministry of National Security,Trinidad and Tobago,Central America & Caribbean,English,Foreign government & international body,nationalsecurity.gov.tt,RDIPP OSINT register,https://homelandsecurity.gov.tt/feed/,Queued (rotation),False,A · Official,0,0,
 WSRC-0101,TTPS,Trinidad and Tobago,Central America & Caribbean,English,Foreign government & international body,ttps.gov.tt,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
-WSRC-0102,Trinidad & Tobago Guardian,Trinidad and Tobago,Central America & Caribbean,English,National media (other countries),guardian.co.tt,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,9,
+WSRC-0102,Trinidad & Tobago Guardian,Trinidad and Tobago,Central America & Caribbean,English,National media (other countries),guardian.co.tt,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,11,
 WSRC-0104,Trinidad Express Newspapers,Trinidad and Tobago,Central America & Caribbean,English,National media (other countries),trinidadexpress.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,2,
 WSRC-0973,Direction de lutte contre les stupéfiants,Tunisia,Middle East & North Africa,"Arabic, French",Foreign government & international body,interieur.gov.tn,RDIPP OSINT register,https://www.interieur.gov.tn/ar/feed,Queued (rotation),False,A · Official,0,0,
 WSRC-0974,Douane Tunisienne,Tunisia,Middle East & North Africa,"Arabic, French",Foreign government & international body,douane.gov.tn,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1426,8 +1426,8 @@ WSRC-0872,Sahil Güvenlik Komutanlığı,Turkey,Middle East & North Africa,Turki
 WSRC-0873,Turkish National Police (Narcotics Dept,Turkey,Middle East & North Africa,Turkish,Foreign government & international body,egm.gov.tr,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0879,T24,Turkey,Middle East & North Africa,Turkish,"Regional, investigative & specialist media",t24.com.tr,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-0875,Cumhuriyet,Turkey,Middle East & North Africa,Turkish,National media (other countries),cumhuriyet.com.tr,RDIPP OSINT register,https://www.cumhuriyet.com.tr/rss,Queued (rotation),False,C · Established national media,0,1,
-WSRC-0876,Daily Sabah,Turkey,Middle East & North Africa,English,National media (other countries),dailysabah.com,RDIPP OSINT register,,Live,False,C · Established national media,1,1,2026-11-30T16:05+08:00
-WSRC-0877,Hürriyet,Turkey,Middle East & North Africa,Turkish,National media (other countries),hurriyet.com.tr,RDIPP OSINT register,,Live,False,C · Established national media,4,4,2026-12-01T14:24+08:00
+WSRC-0876,Daily Sabah,Turkey,Middle East & North Africa,English,National media (other countries),dailysabah.com,RDIPP OSINT register,,Live,False,C · Established national media,1,2,2026-11-30T16:05+08:00
+WSRC-0877,Hürriyet,Turkey,Middle East & North Africa,Turkish,National media (other countries),hurriyet.com.tr,RDIPP OSINT register,,Live,False,C · Established national media,4,5,2026-12-01T14:24+08:00
 WSRC-0156,State Customs Service of Turkmenistan,Turkmenistan,Central Asia & Caucasus,"Turkmen, Russian",Foreign government & international body,customs.gov.tm,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0157,Chronicles of Turkmenistan,Turkmenistan,Central Asia & Caucasus,"Russian, English","Regional, investigative & specialist media",hronikatm.com,RDIPP OSINT register,https://www.hronikatm.com/feed/,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-0158,Orient.tm,Turkmenistan,Central Asia & Caucasus,English,National media (other countries),orient.tm,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
@@ -1445,7 +1445,7 @@ WSRC-0251,Uganda Revenue Authority (URA Customs),Uganda,East & Southern Africa,"
 WSRC-0252,Uganda Wildlife Authority (UWA),Uganda,East & Southern Africa,English,Foreign government & international body,ugandawildlife.org,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0253,Bukedde,Uganda,East & Southern Africa,Luganda,National media (other countries),bukedde.co.ug,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-0254,Daily Monitor (Uganda),Uganda,East & Southern Africa,English,National media (other countries),monitor.co.ug,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
-WSRC-0255,New Vision,Uganda,East & Southern Africa,English,National media (other countries),newvision.co.ug,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,2,
+WSRC-0255,New Vision,Uganda,East & Southern Africa,English,National media (other countries),newvision.co.ug,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,3,
 WSRC-0668,National Police Drug Crime Dept,Ukraine,Europe,"Ukrainian, English",Foreign government & international body,npu.gov.ua,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0669,Security Service of Ukraine (SBU),Ukraine,Europe,Ukrainian,Foreign government & international body,ssu.gov.ua,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0670,State Border Guard Service of Ukraine,Ukraine,Europe,Ukrainian,Foreign government & international body,dpsu.gov.ua,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
@@ -1473,14 +1473,14 @@ WSRC-0994,Drug Enforcement Administration (DEA),United States,North America,"Eng
 WSRC-0995,Drug Enforcement Administration (DEA),United States,North America,"English, Spanish",Foreign government & international body,ice.gov,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,28,
 WSRC-0997,U.S. Embassy in Sri Lanka,United States,North America,"English, Spanish",Foreign government & international body,lk.usembassy.gov,RDIPP OSINT register,https://lk.usembassy.gov/feed/,Queued (rotation),False,A · Official,0,0,
 WSRC-0998,U.S. Fish and Wildlife Service (USFWS),United States,North America,English,Foreign government & international body,fws.gov,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
-WSRC-0999,United States Coast Guard (USCG),United States,North America,English,Foreign government & international body,news.uscg.mil,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,10,
+WSRC-0999,United States Coast Guard (USCG),United States,North America,English,Foreign government & international body,news.uscg.mil,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,11,
 WSRC-1007,Univision Noticias,United States,North America,Spanish,National media (other countries),univision.com,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,0,
 WSRC-1181,Dirección General de Represión al Tráfico Ilícito de Drogas,Uruguay,South America,Spanish,Foreign government & international body,minterior.gub.uy,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
-WSRC-1182,Dirección Nacional de Aduanas de Uruguay,Uruguay,South America,Spanish,Foreign government & international body,aduanas.gub.uy,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,4,
+WSRC-1182,Dirección Nacional de Aduanas de Uruguay,Uruguay,South America,Spanish,Foreign government & international body,aduanas.gub.uy,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,5,
 WSRC-1183,Brecha,Uruguay,South America,Spanish,"Regional, investigative & specialist media",brecha.com.uy,RDIPP OSINT register,https://brecha.com.uy/feed/,Queued (rotation),False,D · Regional / specialist,0,0,
 WSRC-1184,El Observador,Uruguay,South America,Spanish,National media (other countries),elobservador.com.uy,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
 WSRC-1185,El País Uruguay,Uruguay,South America,English,National media (other countries),elpais.com.uy,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,1,
-WSRC-1186,Montevideo Portal,Uruguay,South America,Spanish,National media (other countries),montevideo.com.uy,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,3,
+WSRC-1186,Montevideo Portal,Uruguay,South America,Spanish,National media (other countries),montevideo.com.uy,RDIPP OSINT register,,Queued (rotation),False,C · Established national media,0,4,
 WSRC-0149,State Customs Committee of Uzbekistan,Uzbekistan,Central Asia & Caucasus,"Uzbek, Russian",Foreign government & international body,customs.uz,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0150,State Security Service (DXX / DGB),Uzbekistan,Central Asia & Caucasus,"Uzbek, Russian",Foreign government & international body,gov.uz,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-0151,Gazeta.uz,Uzbekistan,Central Asia & Caucasus,"Uzbek, Russian",National media (other countries),gazeta.uz,RDIPP OSINT register,https://www.gazeta.uz/oz/rss/,Queued (rotation),False,C · Established national media,0,1,
@@ -1503,7 +1503,7 @@ WSRC-1399,Vietnam Border Guard (Bo doi Bien phong),Vietnam,Southeast Asia,Vietna
 WSRC-1400,Vietnam Coast Guard (Canh sat Bien Viet Nam),Vietnam,Southeast Asia,Vietnamese,Foreign government & international body,canhsatbien.vn,RDIPP OSINT register,,Queued (rotation),False,A · Official,0,0,
 WSRC-1401,Thanh Nien,Vietnam,Southeast Asia,Vietnamese,National media (other countries),thanhnien.vn,RDIPP OSINT register,https://thanhnien.vn/rss/home.rss,Live,False,C · Established national media,3,0,2026-12-01T14:24+08:00
 WSRC-1402,Tuoi Tre,Vietnam,Southeast Asia,Vietnamese,National media (other countries),tuoitre.vn,RDIPP OSINT register,https://tuoitre.vn/phap-luat.rss,Live,False,C · Established national media,2,2,2026-12-02T02:08+08:00
-WSRC-1404,VietNamNet,Vietnam,Southeast Asia,English,National media (other countries),vietnamnet.vn,RDIPP OSINT register,,Live,False,C · Established national media,3,6,2026-11-30T16:05+08:00
+WSRC-1404,VietNamNet,Vietnam,Southeast Asia,English,National media (other countries),vietnamnet.vn,RDIPP OSINT register,,Live,False,C · Established national media,3,7,2026-11-30T16:05+08:00
 WSRC-1403,Vietnam News Agency (TTXVN / Baotintuc),Vietnam,Southeast Asia,Vietnamese,National media (other countries),baotintuc.vn,RDIPP OSINT register,https://baotintuc.vn/rss/phap-luat-475.rss,Queued (rotation),False,C · Established national media,0,0,
 WSRC-1406,VnExpress International,Vietnam,Southeast Asia,English,National media (other countries),e.vnexpress.net,RDIPP OSINT register,,Live,False,C · Established national media,4,8,2026-11-30T16:05+08:00
 WSRC-0924,Sana'a Center for Strategic Studies,Yemen,Middle East & North Africa,"English, Arabic","Regional, investigative & specialist media",sanaacenter.org,RDIPP OSINT register,,Queued (rotation),False,D · Regional / specialist,0,0,
