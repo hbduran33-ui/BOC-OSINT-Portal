@@ -2,22 +2,6 @@
  "_comment": "Whitelist of reputable sources. Only items published by these domains are accepted. 'feeds' are direct RSS feeds (best effort; status is checked every run). Philippine sources are searched every run; worldwide sources (rotate: true) are searched in turn, a slice per run, in their own language. 'ph_context': true means items from this source are assumed to be about the Philippines; foreign sources must mention the Philippines explicitly. Any official government website (e.g. *.gov, *.gov.xx, *.go.xx, *.gob.xx, *.gouv.fr, *.gc.ca, *.europa.eu, *.int) is also accepted automatically as an official source.",
  "sources": [
   {
-   "id": "PH-GOV-01",
-   "name": "Bureau of Customs (BOC)",
-   "country": "Philippines",
-   "type": "Philippine government agency",
-   "domain": "customs.gov.ph",
-   "feeds": [
-    "https://customs.gov.ph/feed/"
-   ],
-   "ph_context": true,
-   "reputation": "A · Official",
-   "language": "English",
-   "origin": "RMO list",
-   "rotate": false,
-   "region": "Southeast Asia"
-  },
-  {
    "id": "PH-GOV-02",
    "name": "Philippine Drug Enforcement Agency (PDEA)",
    "country": "Philippines",
@@ -23863,5 +23847,6 @@
     "ศุลกากร ยึด ลักลอบ"
    ]
   ]
- }
+ },
+ "_removed_note": "Removed: customs.gov.ph (BOC website refuses automated access and is not in Google's news index; BOC seizures are captured from media reports). Sources found refusing access on 3 updates in a row, with nothing ever found for them through the news index, are dropped automatically (data/source_health.json)."
 }

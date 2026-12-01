@@ -304,9 +304,12 @@ def dedupe_store(store):
         hit = next((x for x in near if same_event(x, r)), None)
         if hit:
             m = merge(hit, r)
-            out[out.index(hit)] = m
-            lst = by_date[hit["date"]]
-            lst[lst.index(hit)] = m
+            out[next(i for i, x in enumerate(out) if x is hit)] = m
+            for k, lst in by_date.items():   # replace by identity; merge() may have changed dates
+                if any(x is hit for x in lst):
+                    by_date[k] = [x for x in lst if x is not hit]
+                    break
+            by_date.setdefault(m["date"], []).append(m)
             merged += 1
         else:
             out.append(r)
@@ -409,10 +412,41 @@ def load_store(rates):
 
 
 # ----------------------------------------------------------------------------- collection
+HEALTH_FILE = "source_health.json"
+REMOVE_AFTER = 3   # consecutive refused checks (with nothing ever found through the news index) before a source is dropped
+
+
+def active_sources(cfg):
+    """Sources still in use: those our own checks found unreadable by every route are left out."""
+    health = load_json(DATA / HEALTH_FILE, {})
+    return [s for s in cfg["sources"] if not health.get(s["id"], {}).get("removed")]
+
+
+def update_health(cfg, status, prev_rows):
+    """A source is removed when its direct feed refuses us (401/403) on REMOVE_AFTER updates in a row AND it has
+    never produced an article or a record through any route (Google's news index included)."""
+    health = load_json(DATA / HEALTH_FILE, {})
+    removed_now = []
+    for s in cfg["sources"]:
+        st = status.get(s["id"]) if status else None
+        if not st or not st["feed_status"]:
+            continue
+        h = health.setdefault(s["id"], {"refused": 0, "ever_found": False})
+        if st["articles"] or prev_rows.get(s["id"], {}).get("records") or prev_rows.get(s["id"], {}).get("articles_scanned"):
+            h["ever_found"] = True
+        refused = any(x.startswith("Blocked") for x in st["feed_status"]) and not any(x.startswith("Live") or x == "Indexed" for x in st["feed_status"])
+        h["refused"] = h["refused"] + 1 if refused else 0
+        if h["refused"] >= REMOVE_AFTER and not h["ever_found"] and not h.get("removed"):
+            h.update({"removed": True, "removed_on": now_pht().date().isoformat(), "name": s["name"], "domain": s["domain"]})
+            removed_now.append(s["name"])
+    save_json(DATA / HEALTH_FILE, health)
+    return removed_now
+
+
 def collect(cfg, fixtures=None, window=None, deadline=None):
     """window=(after, before) ISO dates for a historical month; None = latest news.
     deadline = time.monotonic() value after which remaining queries are skipped."""
-    sources = cfg["sources"]
+    sources = active_sources(cfg) if not fixtures else cfg["sources"]
     ph_t = f"after:{window[0]} before:{window[1]}" if window else "when:3d"
     world_t = f"after:{window[0]} before:{window[1]}" if window else "when:1d"
     world_editions = cfg.get("backfill_editions", [["en-US", "US", "US:en"], ["en-GB", "GB", "GB:en"]]) if window else cfg.get("gnews_editions", [PH_EDITION])
@@ -653,7 +687,12 @@ def write_outputs(store, cfg, status, auto, run_info):
     for r in store:
         for d in [r.get("source_domain")] + [x["domain"] for x in r.get("also_reported_by", [])]:
             cases[d] = cases.get(d, 0) + 1
-    all_sources = cfg["sources"] + list(auto.values()) + [p for p in prev.values() if p.get("auto") and p["domain"] not in auto]
+    removed_now = update_health(cfg, status, prev) if status else []
+    if removed_now:
+        log(f"Removed {len(removed_now)} source(s) that refuse access and are not in the news index: {', '.join(removed_now)}")
+    health = load_json(DATA / HEALTH_FILE, {})
+    run_info["sources_removed"] = sorted(h.get("name", k) for k, h in health.items() if h.get("removed"))
+    all_sources = active_sources(cfg) + list(auto.values()) + [p for p in prev.values() if p.get("auto") and p["domain"] not in auto]
     rows = []
     for s in all_sources:
         st = status.get(s["id"]) if status else None
@@ -691,6 +730,7 @@ def write_outputs(store, cfg, status, auto, run_info):
         "records_total": len(store), "records_by_scope": count,
         "records_added_last_run": sum(run_info["added"].values()), "added_by_scope_last_run": run_info["added"],
         "candidates_last_run": run_info["candidates"], "sources_total": len(rows), "mode": run_info["mode"],
+        "sources_removed": run_info.get("sources_removed", []),
         "retention_years": run_info["retention_years"], "retention_from": run_info["retention_from"],
         "records_deleted_last_run": run_info["deleted"],
         "backfill": {k: v for k, v in load_json(DATA / "backfill_state.json", {}).items() if k != "done"},
@@ -745,13 +785,27 @@ def main():
     ap.add_argument("--fixtures", help="offline test: directory of RSS .xml files")
     ap.add_argument("--rebuild", action="store_true", help="only rebuild outputs from stored records")
     ap.add_argument("--no-backfill", action="store_true", help="skip the historical backfill step")
+    ap.add_argument("--backfill-only", action="store_true", help="only continue the historical backfill (hourly runs)")
     args = ap.parse_args()
+    if os.environ.get("BACKFILL_ONLY", "").lower() == "true":
+        args.backfill_only = True
 
     cfg = load_json(CONFIG, None)
     rates = {k: v for k, v in cfg.get("usd_rates", {}).items() if not k.startswith("_")} or {"USD": 1, "PHP": 0.0172}
     store = load_store(rates)
     status, auto, n_cand, added, mode = None, {}, 0, {k: 0 for k in SCOPES}, "rebuild"
-    if not args.rebuild:
+    if args.backfill_only:
+        st = load_json(DATA / "backfill_state.json", {})
+        if st.get("months_total") and st.get("months_done", 0) >= st["months_total"]:
+            log("Backfill already complete; nothing to do.")
+            return
+        mode = "backfill"
+        years_ = int(cfg.get("retention_years", 3))
+        mins = RUN_BUDGET_MIN - (time.monotonic() - START) / 60 - 1
+        log(f"Backfill-only run, budget {mins:.1f} min")
+        added, bstate = backfill(cfg, store, rates, years_, max(0.0, mins))
+        log(f"Backfill progress: {bstate['months_done']}/{bstate['months_total']} months")
+    elif not args.rebuild:
         mode = "fixtures" if args.fixtures else "live"
         cands, status, auto, _ = collect(cfg, args.fixtures, deadline=START + 20 * 60)
         n_cand = len(cands)

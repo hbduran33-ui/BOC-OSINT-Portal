@@ -118,3 +118,10 @@ countries and territories) build on the public **RDIPP OSINT Source Register** p
 Sri Lanka Customs (https://github.com/sankhaKarunasekara/RDIPP_OSINT). Entries marked Dead or DNS-failed there were
 left out; reputation tiers (A–D) were assigned by RMO. These sources carry `"origin": "RDIPP OSINT register"` in
 `collector/config/sources.json`. Headlines from local-language sources are stored in their original language.
+
+## Unreadable sources are removed
+
+The BOC website (customs.gov.ph) was removed: it refuses automated access and is not in Google's news index;
+BOC seizures are captured from the media reports of its releases. Any source whose feed refuses access (HTTP 401/403)
+on 3 updates in a row, and for which nothing was ever found through the news index, is dropped automatically.
+The list is kept in data/source_health.json and in meta.json ("sources_removed").

@@ -57,3 +57,18 @@ class DedupeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SourceHealthTests(unittest.TestCase):
+    def test_source_removed_only_when_refused_and_never_found(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            C.DATA = Path(d)
+            cfg = {"sources": [{"id": "A", "name": "Refuses", "domain": "a.gov"}, {"id": "B", "name": "Refuses but in news index", "domain": "b.com"}]}
+            for _ in range(3):
+                st = {"A": {"feed_status": ["Blocked (403)", "No recent items"], "articles": 0},
+                      "B": {"feed_status": ["Blocked (403)"], "articles": 2}}
+                C.update_health(cfg, st, {})
+            # A: refused and nothing ever found through the news index -> removed; B: refused but found via the index -> kept
+            self.assertEqual([s["id"] for s in C.active_sources(cfg)], ["B"])
