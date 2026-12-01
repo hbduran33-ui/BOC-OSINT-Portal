@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T15:08+08:00",
+ "generated": "2026-12-01T18:29+08:00",
  "months": [
   {
    "month": "2026-12",
@@ -68,8 +68,38 @@
   },
   {
    "month": "2025-11",
-   "records": 104,
-   "value_usd": 1483496116.6
+   "records": 147,
+   "value_usd": 1497896516.6
+  },
+  {
+   "month": "2025-10",
+   "records": 120,
+   "value_usd": 1536927620.0
+  },
+  {
+   "month": "2025-09",
+   "records": 129,
+   "value_usd": 319092680.0
+  },
+  {
+   "month": "2025-08",
+   "records": 107,
+   "value_usd": 175460690.0
+  },
+  {
+   "month": "2025-07",
+   "records": 123,
+   "value_usd": 375927860.0
+  },
+  {
+   "month": "2025-06",
+   "records": 100,
+   "value_usd": 2032738640.0
+  },
+  {
+   "month": "2025-05",
+   "records": 103,
+   "value_usd": 1503874830.0
   }
  ]
 }
