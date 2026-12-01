@@ -3,8 +3,9 @@ name: Update seizure data & deploy portal
 on:
   schedule:
     # GitHub cron runs in UTC. Philippine Time = UTC+8.
-    - cron: "0 16 * * *"   # 00:00 (12:00 AM) Asia/Manila
-    - cron: "0 4 * * *"    # 12:00 (12:00 PM) Asia/Manila
+    - cron: "0 16 * * *"    # 00:00 (12:00 AM) Asia/Manila - full update
+    - cron: "0 4 * * *"     # 12:00 (12:00 PM) Asia/Manila - full update
+    - cron: "30 * * * *"    # every hour at :30 - history backfill only (stops by itself when 3 years are covered)
   workflow_dispatch: {}     # "Run workflow" button for manual updates
   push:
     branches: [main]        # redeploy when pages or config are edited
@@ -23,6 +24,8 @@ jobs:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,22 +36,27 @@ jobs:
       - name: Collect seizures from reputable sources
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional; leave unset for rule-based extraction
+          BACKFILL_ONLY: ${{ github.event.schedule == '30 * * * *' }}
         run: python collector/collect.py
       - name: Commit updated data
+        id: commit
         run: |
           git config user.name "boc-osint-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           if git diff --cached --quiet; then
             echo "No data changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "data: scheduled update $(TZ=Asia/Manila date '+%Y-%m-%d %H:%M') PHT"
+            git commit -m "data: update $(TZ=Asia/Manila date '+%Y-%m-%d %H:%M') PHT"
+            git pull --rebase
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
   deploy:
     needs: [collect]
-    if: always() && (needs.collect.result == 'success' || needs.collect.result == 'skipped')
+    if: always() && (needs.collect.result == 'skipped' || (needs.collect.result == 'success' && (needs.collect.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')))
     runs-on: ubuntu-latest
     environment:
       name: github-pages
