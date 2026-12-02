@@ -1,22 +1,22 @@
 {
- "last_updated": "2026-12-02T12:07+08:00",
+ "last_updated": "2026-12-02T14:19+08:00",
  "next_scheduled": "2026-12-03T00:00+08:00",
  "schedule": "Daily at 00:00 and 12:00 Philippine Time (UTC+8)",
- "records_total": 4699,
+ "records_total": 4716,
  "records_by_scope": {
-  "Philippines": 664,
+  "Philippines": 665,
   "From the Philippines": 11,
-  "World": 4024
+  "World": 4040
  },
- "records_added_last_run": 0,
+ "records_added_last_run": 17,
  "added_by_scope_last_run": {
-  "Philippines": 0,
+  "Philippines": 1,
   "From the Philippines": 0,
-  "World": 0
+  "World": 16
  },
- "candidates_last_run": 0,
- "sources_total": 1531,
- "mode": "backfill",
+ "candidates_last_run": 3496,
+ "sources_total": 1533,
+ "mode": "live",
  "sources_removed": [],
  "retention_years": 3,
  "retention_from": "2023-12-02",
@@ -24,6 +24,6 @@
  "backfill": {
   "months_total": 36,
   "months_done": 36,
-  "updated": "2026-12-02T02:38+08:00"
+  "updated": "2026-12-02T14:14+08:00"
  }
 }
