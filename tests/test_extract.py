@@ -103,3 +103,21 @@ class TestLocalLanguages(unittest.TestCase):
     def test_foreign_language_domestic_or_non_seizure_dropped(self):
         for t in ["Polizei nimmt Drogendealer in Berliner Wohnung fest", "Alcalde inaugura nuevo mercado municipal"]:
             self.assertFalse(X.is_relevant(t, "", False)[0], t)
+
+
+class TestMoreCurrencies(unittest.TestCase):
+    R = {"USD": 1, "PHP": 0.0172, "MYR": 0.22, "IDR": 6.2e-05, "BRL": 0.18}
+
+    def test_malaysian_and_indonesian_values(self):
+        for t, c, v, cur in [("GOF seizes over RM100mil in smuggled goods in Kelantan", "Malaysia", 1e8, "MYR"),
+                             ("Kedah Customs Foils Two Drug Smuggling Attempts, Seizes Over RM2.5 Million In Drugs", "Malaysia", 2.5e6, "MYR"),
+                             ("Polis rampas dadah bernilai RM3.4 juta", "Malaysia", 3.4e6, "MYR"),
+                             ("Bea Cukai sita sabu senilai Rp 1,2 miliar", "Indonesia", 1.2e9, "IDR"),
+                             ("Receita Federal apreende R$ 300 mil em cigarros", "Brazil", 3e5, "BRL")]:
+            e = X.extract(t, "", False, c, self.R)
+            self.assertEqual((e["value_local"], e["currency"]), (v, cur), t)
+
+    def test_suspects_nationality_is_not_seizure_country(self):
+        e = X.extract("NACOC confirms four Tema Port cocaine bust suspects are Dutch nationals", "", False, "Ghana", self.R)
+        self.assertEqual(e["seizure_country"], "Ghana")
+        self.assertEqual(X.extract("Kedah Customs Foils Two Drug Smuggling Attempts, Seizes Over RM2.5 Million In Drugs", "", False, "Malaysia", self.R)["category"], "Illegal drugs")

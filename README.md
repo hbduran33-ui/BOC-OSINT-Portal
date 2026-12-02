@@ -125,3 +125,11 @@ The BOC website (customs.gov.ph) was removed: it refuses automated access and is
 BOC seizures are captured from the media reports of its releases. Any source whose feed refuses access (HTTP 401/403)
 on 3 updates in a row, and for which nothing was ever found through the news index, is dropped automatically.
 The list is kept in data/source_health.json and in meta.json ("sources_removed").
+
+## Values and quantities from the article text
+
+Headlines often leave out the value or quantity. For records missing either, the collector opens the article
+(Google News links are first resolved to the publisher's page), reads the description and first paragraphs, and fills
+the missing value and/or quantity. It never overwrites a value already read from the headline. About 5 minutes per
+regular update are used for this; once the history backfill is complete, the hourly runs do only this. Each record is
+tried at most twice ("enriched" field). Articles behind paywalls or on sites that refuse automated access cannot be read.

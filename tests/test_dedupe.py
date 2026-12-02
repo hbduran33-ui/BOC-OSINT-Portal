@@ -59,6 +59,26 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class SameStoryTwiceTests(unittest.TestCase):
+    def test_same_story_from_feed_and_news_index_is_one_case(self):
+        # Inquirer feed copy (with summary -> PNP, Northern Mindanao) and Google News copy (headline only -> other place)
+        h = "P2.8M ‘smuggled’ cigarettes seized along Lanao del Norte coast"
+        a = dict(rec(1, "2026-12-01", h), category="Cigarettes & tobacco", value_usd=48160.0, location="Northern Mindanao (Cagayan de Oro)", agencies=["PNP"])
+        b = dict(rec(2, "2026-12-01", h), category="Cigarettes & tobacco", value_usd=48160.0, location="BARMM / Cotabato", agencies=[])
+        store = [a]
+        C.merge_into(store, [b])
+        self.assertEqual(len(store), 1)
+
+    def test_same_words_different_values_stay_separate(self):
+        store = [rec(1, "2024-03-02", "BOC seizes P3 billion vapes")]
+        C.merge_into(store, [rec(2, "2024-03-04", "BOC seizes P4.6 billion vapes")])
+        self.assertEqual(len(store), 2)
+
+    def test_lanao_del_norte_maps_to_cagayan_de_oro(self):
+        self.assertEqual(C.X.place("seized along Lanao del Norte coast")["district"], "Port of Cagayan de Oro")
+        self.assertEqual(C.X.place("seized in Marawi, Lanao del Sur")["location"], "BARMM / Cotabato")
+
+
 class SourceHealthTests(unittest.TestCase):
     def test_source_removed_only_when_refused_and_never_found(self):
         import tempfile

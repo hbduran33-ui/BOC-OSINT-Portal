@@ -117,9 +117,10 @@
         <button class="btn btn-primary" id="btn-export">Export what I'm viewing (CSV)</button>
       </div>
       <div class="table-wrap">
-        <table class="stack">
-          <thead><tr><th>Date</th><th>Seized in</th><th>Commodity</th><th class="num">Quantity</th><th class="num">Value</th><th>Agency</th><th>Route</th><th>Headline &amp; source</th></tr></thead>
-          <tbody id="tbody"><tr><td colspan="8" class="empty-note">Loading world seizures…</td></tr></tbody>
+        <table class="stack fit">
+          <colgroup><col style="width:8.5%"><col style="width:10%"><col style="width:15%"><col style="width:9%"><col style="width:9.5%"><col style="width:16%"><col style="width:32%"></colgroup>
+          <thead><tr><th>Date</th><th>Seized in</th><th>Commodity</th><th class="num">Quantity</th><th class="num">Value</th><th>Agency &amp; route</th><th>Headline &amp; source</th></tr></thead>
+          <tbody id="tbody"><tr><td colspan="7" class="empty-note">Loading world seizures…</td></tr></tbody>
         </table>
       </div>
       <div id="rep-legend"></div>
@@ -262,16 +263,15 @@
         const loc = r.scope === 'Philippines' && r.location ? `<div class="sub">${P.esc(r.location)}</div>` : '';
         return `<tr>
           <td class="mono" style="white-space:nowrap">${P.fmtDate(r.date)}</td>
-          <td style="max-width:160px">${tag}<strong>${P.esc(country(r) || '—')}</strong>${loc}</td>
-          <td><span class="pill pill-accent">${P.esc(r.category)}</span>${r.detail ? `<div class="sub" style="margin-top:4px;max-width:200px">${P.esc(r.detail)}</div>` : ''}</td>
+          <td>${tag}<strong>${P.esc(country(r) || '—')}</strong>${loc}</td>
+          <td><span class="pill pill-accent">${P.esc(r.category)}</span>${r.detail ? `<div class="sub" style="margin-top:4px">${P.esc(r.detail)}</div>` : ''}</td>
           <td class="num" style="white-space:nowrap">${P.qty(r)}</td>
           <td class="num" style="white-space:nowrap;font-weight:600">${P.usd(r.value_usd)}${r.currency && r.currency !== 'USD' ? `<div class="sub" style="font-weight:400">${P.esc(P.local(r.value_local, r.currency))}</div>` : ''}</td>
-          <td style="max-width:150px">${P.esc((r.agencies || []).join(', ') || 'Unspecified')}</td>
-          <td style="white-space:nowrap">${r.origin || (r.destination && r.destination !== country(r)) ? `${P.esc(r.origin || '?')} → ${P.esc(r.destination || country(r) || '?')}` : '<span class="sub">—</span>'}</td>
-          <td style="min-width:300px;max-width:380px"><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)} ↗</a>
+          <td>${P.esc((r.agencies || []).join(', ') || 'Unspecified')}${r.origin || (r.destination && r.destination !== country(r)) ? `<div class="sub route">Route: ${P.esc(r.origin || '?')} → ${P.esc(r.destination || country(r) || '?')}</div>` : ''}</td>
+          <td><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)} ↗</a>
             <div class="sub">${P.rep(r.source_rep)}${P.esc(r.source_name)}${also.length ? ` · also reported by ${also.map(a => `${P.rep(a.rep)}<a href="${P.esc(a.url)}" target="_blank" rel="noopener">${P.esc(a.domain)}</a>`).join(', ')}` : ''}</div></td>
         </tr>`;
-      }).join('') : `<tr><td colspan="8" class="empty-note">${rows.length ? 'No matching seizures. Try clearing some filters.' : 'No world seizures collected for this period yet. They are added at every 00:00 and 12:00 PHT update.'}</td></tr>`;
+      }).join('') : `<tr><td colspan="7" class="empty-note">${rows.length ? 'No matching seizures. Try clearing some filters.' : 'No world seizures collected for this period yet. They are added at every 00:00 and 12:00 PHT update.'}</td></tr>`;
       $('pager-info').textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + PAGE, filtered.length)} of ${filtered.length.toLocaleString()} records`;
       $('page-num').textContent = `Page ${page} of ${pages}`;
       $('btn-prev').disabled = page <= 1; $('btn-next').disabled = page >= pages;
@@ -318,7 +318,7 @@
       periods();
       $('f-period').value = 'all';   // same 3-year window as the Overview
       load();
-    }).catch(e => { $('tbody').innerHTML = '<tr><td colspan="8" class="empty-note">Could not load data. Serve the folder over HTTP (e.g. GitHub Pages).</td></tr>'; console.error(e); });
+    }).catch(e => { $('tbody').innerHTML = '<tr><td colspan="7" class="empty-note">Could not load data. Serve the folder over HTTP (e.g. GitHub Pages).</td></tr>'; console.error(e); });
     document.getElementById('rep-legend').innerHTML = P.repLegend();
     P.onTheme(() => rows && render());
   }

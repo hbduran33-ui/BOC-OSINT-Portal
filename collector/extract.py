@@ -10,7 +10,7 @@ import re
 # earliest in the headline wins; the summary is the fallback.
 # --------------------------------------------------------------------------
 CATEGORIES = [
-    ("Illegal drugs", r"cocaina|eroina|hashish|hachís|haxixe|kokaina|كبتاجون|كبتاغون|captagon|حبوب مخدرة|أقراص مخدرة|cocaína|cocaïne|kokain|kokaina|marihuana|maconha|heroína|héroïne|metanfetamina|méthamphétamine|stupéfiant|estupefaciente|\bsabu\b|ganja|narkoba|ma túy|毒品|冰毒|可卡因|大麻|海洛因|覚醒剤|コカイン|麻薬|마약|필로폰|코카인|مخدرات|كوكايين|حشيش|наркотик|кокаин|героин|uyuşturucu|Drogen|\bdroga\b|stupefacent|ยาเสพติด|ยาบ้า|ไอซ์|shabu|methamphetamine|\bmeth\b|\bice\b(?= (?:drug|haul|worth|shipment))|fentanyl|opioids?|opium|captagon|tramadol|\bkhat\b|hashish|\bhash\b|cannabis resin|\bcrack\b|\bLSD\b|\bGHB\b|amphetamines?|yaba|stimulants?|psychotropic|prohibited drugs?|banned drugs?|illegal substances?|controlled substances?|heroine?\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
+    ("Illegal drugs", r"\bdadah\b|\bin drugs\b|drug smuggling|drug trafficking|drugs? haul|drugs? bust|drugs worth|worth of drugs|seiz\w* (?:\w+ ){0,3}drugs\b|cocaina|eroina|hashish|hachís|haxixe|kokaina|كبتاجون|كبتاغون|captagon|حبوب مخدرة|أقراص مخدرة|cocaína|cocaïne|kokain|kokaina|marihuana|maconha|heroína|héroïne|metanfetamina|méthamphétamine|stupéfiant|estupefaciente|\bsabu\b|ganja|narkoba|ma túy|毒品|冰毒|可卡因|大麻|海洛因|覚醒剤|コカイン|麻薬|마약|필로폰|코카인|مخدرات|كوكايين|حشيش|наркотик|кокаин|героин|uyuşturucu|Drogen|\bdroga\b|stupefacent|ยาเสพติด|ยาบ้า|ไอซ์|shabu|methamphetamine|\bmeth\b|\bice\b(?= (?:drug|haul|worth|shipment))|fentanyl|opioids?|opium|captagon|tramadol|\bkhat\b|hashish|\bhash\b|cannabis resin|\bcrack\b|\bLSD\b|\bGHB\b|amphetamines?|yaba|stimulants?|psychotropic|prohibited drugs?|banned drugs?|illegal substances?|controlled substances?|heroine?\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
     ("Vapes & e-cigarettes", r"vapeador|cigarro eletrônico|cigarette électronique|rokok elektrik|thuốc lá điện tử|電子煙|电子烟|전자담배|электронн\w* сигарет|elektronik sigara|\bvapes?\b|vaping|e-cigarettes?|vaporized nicotine|vape products?"),
     ("Cigarettes & tobacco", r"cigarrillos|tabaco|cigarros|cigarettes de contrebande|\btabac\b|\brokok\b|thuốc lá|香菸|香烟|卷烟|たばこ|담배|سجائر|تبغ|сигарет|\bsigara\b|sigaretten|Zigaretten|sigarette|บุหรี่|cigarettes?|cigars?\b|cigarillos?|tobacco|\breams?\b|\bsigarilyo"),
     ("Agricultural & food products", r"\brice\b|\bsugar\b|onions?|carrots?|garlic|mackerel|frozen (?:meat|fish|chicken|pork|food|agri)|\bpork\b|chicken|\bbeef\b|\bmeat\b|vegetables?|agri(?:cultural)?\b|agri-|fruits?|potato(?:es)?|ginger|food products?|\bfish\b|seafood"),
@@ -114,7 +114,7 @@ PLACES = [
     (r"Tacloban|Leyte|Samar", "Eastern Visayas (Tacloban)", 11.2440, 125.0039, "Port of Tacloban", "Visayas"),
     (r"Surigao", "Surigao", 9.7840, 125.4950, "Port of Surigao", "Mindanao"),
     (r"Agusan|Butuan|Nasipit", "Agusan del Norte", 8.9475, 125.5406, "Port of Surigao", "Mindanao"),
-    (r"Cagayan de Oro|\bCDO\b|Misamis Oriental|Misor|Tagoloan|Iligan|Naawan", "Northern Mindanao (Cagayan de Oro)", 8.4822, 124.6472, "Port of Cagayan de Oro", "Mindanao"),
+    (r"Cagayan de Oro|\bCDO\b|Misamis Oriental|Misor|Tagoloan|Iligan|Naawan|Lanao del Norte|Kolambugan|Kauswagan|Tubod|Maigo|Lala, Lanao", "Northern Mindanao (Cagayan de Oro)", 8.4822, 124.6472, "Port of Cagayan de Oro", "Mindanao"),
     (r"Tawi-Tawi|Bongao", "Tawi-Tawi", 5.0292, 119.7729, "Port of Zamboanga", "Mindanao"),
     (r"\bSulu\b|Jolo", "Sulu", 6.0520, 121.0020, "Port of Zamboanga", "Mindanao"),
     (r"Basilan", "Basilan", 6.5000, 122.0800, "Port of Zamboanga", "Mindanao"),
@@ -123,7 +123,7 @@ PLACES = [
     (r"Zamboanga", "Zamboanga City", 6.9214, 122.0790, "Port of Zamboanga", "Mindanao"),
     (r"Davao del Sur|Sta\.? Cruz|Santa Cruz", "Davao del Sur", 6.8370, 125.4140, "Port of Davao", "Mindanao"),
     (r"General Santos|Sarangani|GenSan", "General Santos", 6.1164, 125.1716, "Port of Davao", "Mindanao"),
-    (r"Cotabato|Maguindanao|Lanao|BARMM|Bangsamoro", "BARMM / Cotabato", 7.2236, 124.2464, "Port of Davao", "Mindanao"),
+    (r"Cotabato|Maguindanao|Lanao del Sur|Marawi|BARMM|Bangsamoro", "BARMM / Cotabato", 7.2236, 124.2464, "Port of Davao", "Mindanao"),
     (r"Davao", "Davao City", 7.0731, 125.6128, "Port of Davao", "Mindanao"),
     (r"Mindanao", "Mindanao (unspecified)", 7.8, 124.8, "", "Mindanao"),
 ]
@@ -209,6 +209,8 @@ DEMONYMS = {
     "new zealand": "New Zealand", "canadian": "Canada", "iranian": "Iran", "afghan": "Afghanistan",
 }
 AGENCY_COUNTRY = [
+    (r"\bNACOC\b|Narcotics Control Commission|Tema Port|Kotoka|Ghana Revenue Authority", "Ghana"),
+    (r"\bGOF\b|General Operations Force|\bPDRM\b|\bMMEA\b|\bAPMM\b", "Malaysia"),
     (r"\bCBP\b|Customs and Border Protection|\bDEA\b|\bFBI\b|\bHSI\b|U\.?S\.? Coast Guard|Homeland Security", "United States"),
     (r"Australian Border Force|\bABF\b|Australian Federal Police|\bAFP\b(?=.*Australia)", "Australia"),
     (r"UK Border Force|\bBorder Force\b|National Crime Agency|\bNCA\b|HMRC", "United Kingdom"),
@@ -265,16 +267,22 @@ VALUE_RE = re.compile(
     r"\s*-?\s*(billion|million|thousand|bilyon|milyon|B|M|K)?(?![A-Za-z])")
 MULT = {"billion": 1e9, "bilyon": 1e9, "b": 1e9, "million": 1e6, "milyon": 1e6, "m": 1e6, "thousand": 1e3, "k": 1e3}
 
+QTY_UNITS = (r"metric tons?|tonnes?|tons?|toneladas?|kilogrammes?|kilograms?|kilogramos?|quilos?|kilos?|kgs?|grammes?|grams?|gramos?|gms?|g(?![a-z])|"
+             r"reams?|master ?cases?|master ?boxes?|cases?|boxes|cartons?|cartones|packs?|packets?|bungkus|sachets?|"
+             r"sticks?|batang|cigarettes|cigars|sacks?|bags|container vans?|containers?|liters?|litres?|litros?|"
+             r"pieces|pcs|units|tablets|pills|capsules|bottles|heads|bales|bricks|blocks|packages|parcels")
 QTY_RE = re.compile(
-    r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*-?\s*"
-    r"(metric tons?|tons?|kilograms?|kilos?|kgs?|grams?|gms?|g(?![a-z])|reams?|master ?cases?|master ?boxes?|cases?|boxes|sacks?|"
-    r"bags|container vans?|containers?|liters?|litres?|pieces|pcs|tablets|bottles|heads|cartons?)\b", re.I)
+    r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,3}(?:\.\d{3})+(?!\.?\d)|\d+(?:[.,]\d+)?)\s*-?\s*"
+    r"(?:(million|thousand|juta|ribu|mil|lakh|crore)\s+)?(?:(?:of|de)\s+)?"
+    r"(" + QTY_UNITS + r")\b", re.I)
 UNIT_NORM = [
-    (r"metric tons?|tons?", "t"), (r"kilograms?|kilos?|kgs?", "kg"), (r"grams?|gms?|g", "g"),
-    (r"reams?", "reams"), (r"master ?cases?|master ?boxes?", "master cases"), (r"cases?", "cases"),
-    (r"boxes|cartons?", "boxes"), (r"sacks?|bags", "sacks/bags"), (r"container vans?|containers?", "containers"),
-    (r"liters?|litres?", "litres"), (r"pieces|pcs", "pieces"), (r"tablets", "tablets"), (r"bottles", "bottles"),
-    (r"heads", "heads"),
+    (r"metric tons?|tonnes?|tons?|toneladas?", "t"), (r"kilogrammes?|kilograms?|kilogramos?|quilos?|kilos?|kgs?", "kg"),
+    (r"grammes?|grams?|gramos?|gms?|g", "g"), (r"reams?", "reams"), (r"master ?cases?|master ?boxes?", "master cases"),
+    (r"cases?", "cases"), (r"boxes|cartons?|cartones", "boxes"), (r"packs?|packets?|bungkus|sachets?", "packs"),
+    (r"sticks?|batang|cigarettes", "sticks"), (r"cigars", "cigars"), (r"sacks?|bags", "sacks/bags"),
+    (r"container vans?|containers?", "containers"), (r"liters?|litres?|litros?", "litres"), (r"pieces|pcs|units", "pieces"),
+    (r"tablets|pills|capsules", "tablets"), (r"bottles", "bottles"), (r"heads", "heads"), (r"bales", "bales"),
+    (r"bricks|blocks", "bricks"), (r"packages|parcels", "packages"),
 ]
 
 CONVEYANCE = [
@@ -364,11 +372,20 @@ def quantity(text):
     m = QTY_RE.search(text or "")
     if not m:
         return None, "", None
-    num = float(m.group(1).replace(",", ""))
-    raw = m.group(2).lower()
+    raw_num, mult, raw = m.group(1), (m.group(2) or "").lower(), m.group(3).lower()
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", raw_num):          # 80.000 batang (dot as thousands separator)
+        raw_num = raw_num.replace(".", "")
+    elif re.fullmatch(r"\d+,\d{1,2}", raw_num):                 # 12,7 juta (comma as decimal)
+        raw_num = raw_num.replace(",", ".")
+    num = float(raw_num.replace(",", "")) * {"million": 1e6, "juta": 1e6, "mil": 1e6, "thousand": 1e3, "ribu": 1e3, "lakh": 1e5, "crore": 1e7}.get(mult, 1)
     unit = next((u for rx, u in UNIT_NORM if re.fullmatch(rx, raw, re.I)), raw)
     kg = num if unit == "kg" else num / 1000 if unit == "g" else num * 1000 if unit == "t" else None
     return num, unit, (round(kg, 3) if kg is not None else None)
+
+
+# Places whose mapping was corrected: stored records with the old mapping are re-mapped from their headline.
+# (pattern in headline, location it was wrongly given)
+PLACE_FIXES = [(re.compile(r"Lanao del Norte", re.I), "BARMM / Cotabato")]
 
 
 def place(text):
@@ -404,7 +421,7 @@ def conveyance(text):
 # collector/config/sources.json ("usd_rates") so they can be edited.
 # --------------------------------------------------------------------------
 _NUM = r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
-_MUL = r"\s*-?\s*(billion|million|thousand|bn|mn|m|b|k|crore|lakh|bilyon|milyon)?(?![A-Za-z])"
+_MUL = r"\s*-?\s*((?i:billion|million|thousand|trillion|bilion|miliar|triliun|juta|ribu|mil|bn|mn|m|b|k|crore|lakh|bilyon|milyon))?(?![A-Za-z])"
 MONEY_PATTERNS = [
     ("USD", r"(?:US\$|USD\s?|U\.S\.\s?\$)" + _NUM + _MUL),
     ("AUD", r"(?:A\$|AU\$|AUD\s?)" + _NUM + _MUL), ("NZD", r"(?:NZ\$|NZD\s?)" + _NUM + _MUL),
@@ -414,12 +431,13 @@ MONEY_PATTERNS = [
     ("EUR", r"(?:€\s?|EUR\s?)" + _NUM + _MUL), ("EUR", _NUM + _MUL + r"\s*euros?\b"),
     ("GBP", r"(?:£\s?|GBP\s?)" + _NUM + _MUL), ("GBP", _NUM + _MUL + r"\s*pounds?\b(?! of)"),
     ("MYR", r"(?:RM\s?|MYR\s?)" + _NUM + _MUL), ("INR", r"(?:₹\s?|Rs\.?\s?|INR\s?)" + _NUM + _MUL),
-    ("INR", _NUM + _MUL + r"\s*rupees?\b"), ("IDR", r"(?:Rp\.?\s?|IDR\s?)" + _NUM + _MUL),
+    ("INR", _NUM + _MUL + r"\s*rupees?\b"), ("IDR", r"(?:Rp\.?\s?|IDR\s?)(\d+,\d{1,2})\s*((?i:miliar|juta|triliun|ribu))"), ("IDR", r"(?:Rp\.?\s?|IDR\s?)" + _NUM + _MUL),
     ("THB", _NUM + _MUL + r"\s*baht\b"), ("JPY", r"(?:¥\s?|JPY\s?)" + _NUM + _MUL), ("JPY", _NUM + _MUL + r"\s*yen\b"),
     ("KRW", _NUM + _MUL + r"\s*won\b"), ("NGN", r"(?:₦\s?|N(?=\d))" + _NUM + _MUL), ("NGN", _NUM + _MUL + r"\s*naira\b"),
     ("AED", r"(?:AED\s?|Dh\s?)" + _NUM + _MUL), ("AED", _NUM + _MUL + r"\s*dirhams?\b"),
     ("ZAR", _NUM + _MUL + r"\s*rand\b"), ("CNY", _NUM + _MUL + r"\s*yuan\b"), ("VND", _NUM + _MUL + r"\s*(?:dong|VND)\b"),
     ("PKR", r"PKR\s?" + _NUM + _MUL),
+    ("BRL", r"R\$\s?" + _NUM + _MUL), ("GHS", r"(?:GH₵\s?|GH¢\s?|GHS\s?|GHC\s?)" + _NUM + _MUL), ("GHS", _NUM + _MUL + r"\s*cedis?\b"),
 ]
 MONEY_RE = [(cur, re.compile(r"(?<![A-Za-z])" + rx)) for cur, rx in MONEY_PATTERNS]
 # Amounts that are payments, not the value of the seized goods ("paid US$49,500 to book a jet").
@@ -427,12 +445,19 @@ NOT_SEIZURE_VALUE_RE = re.compile(r"(?:\bpaid|\bpay(?:s|ing)?|\bbribes?|\bfined?
 DOLLAR_RE = re.compile(r"(?<![A-Z])\$\s?" + _NUM + _MUL)
 DOLLAR_BY_COUNTRY = {"Australia": "AUD", "New Zealand": "NZD", "Canada": "CAD", "Singapore": "SGD",
                      "Hong Kong": "HKD", "Taiwan": "TWD"}
-MULT2 = dict(MULT, bn=1e9, mn=1e6, crore=1e7, lakh=1e5)
+MULT2 = dict(MULT, bn=1e9, mn=1e6, crore=1e7, lakh=1e5, trillion=1e12, bilion=1e9, miliar=1e9, triliun=1e12, juta=1e6, ribu=1e3, mil=1e6)
+# "mil" means million in Malaysian/English news (RM100mil) but thousand in Spanish/Portuguese (R$ 300 mil).
+MIL_THOUSAND = {"BRL", "MXN", "ARS", "COP", "CLP", "PEN", "EUR"}
 
 
-def _amount(m, num_group=1):
-    num = float(m.group(num_group).replace(",", ""))
-    return num * MULT2.get((m.group(num_group + 1) or "").lower(), 1)
+def _amount(m, num_group=1, cur=""):
+    raw, mul = m.group(num_group), (m.group(num_group + 1) or "").lower()
+    if cur in ("IDR", "MYR") and mul in ("juta", "miliar", "triliun", "ribu", "bilion") and re.fullmatch(r"\d+,\d{1,2}", raw):
+        raw = raw.replace(",", ".")          # Indonesian/Malay decimal comma: "Rp 1,2 miliar"
+    num = float(raw.replace(",", ""))
+    if mul == "mil" and cur in MIL_THOUSAND:
+        return num * 1e3
+    return num * MULT2.get(mul, 1)
 
 
 def money(title, summary="", ph_context=True, source_country=""):
@@ -442,7 +467,7 @@ def money(title, summary="", ph_context=True, source_country=""):
         hits = []
         for cur, rx in MONEY_RE:
             for m in rx.finditer(text):
-                hits.append((m.start(), _amount(m), cur))
+                hits.append((m.start(), _amount(m, 1, cur), cur))
         for m in DOLLAR_RE.finditer(text):
             if not any(abs(h[0] - m.start()) <= 3 for h in hits):
                 hits.append((m.start(), _amount(m), DOLLAR_BY_COUNTRY.get(source_country, "USD")))
@@ -459,7 +484,7 @@ def money(title, summary="", ph_context=True, source_country=""):
 
 WORLD_AGENCIES = [
     ("Customs / border agency", r"[Aa]duana|[Aa]lfândega|[Rr]eceita [Ff]ederal|[Dd]ouane|[Bb]ea [Cc]ukai|[Kk]astam|[Hh]ải quan|海關|海关|税関|세관|관세청|جمارك|[Тт]аможн|[Gg]ümrük|[Zz]oll\b|[Dd]ogana|[Gg]uardia di [Ff]inanza|ศุลกากร|[Cc]ustoms|Border Force|Border Protection|\bCBP\b|\bCBSA\b|\bABF\b|Border Guard|Revenue|\bHMRC\b|\bDRI\b|Bea Cukai"),
-    ("Police / drug agency", r"[Pp]olic[ií]a|[Pp]olícia|[Pp]olizia|[Pp]olizei|[Pp]olitie|[Pp]olis|[Pp]olisi|công an|警方|警察|경찰|شرطة|[Пп]олици|[Пп]олиц|[Pp]olis\b|[Pp]olice|\bDEA\b|\bFBI\b|\bHSI\b|Narcotics|Drug Enforcement|\bNCB\b|\bCNB\b|\bNCA\b|Guardia Civil|Carabinieri|\bBNN\b|\bNDLEA\b|\bAADK\b|Anti-Narcotics|gendarmerie|Gendarmerie|Europol|Interpol|INTERPOL"),
+    ("Police / drug agency", r"\bGOF\b|General Operations Force|\bPDRM\b|\bNACOC\b|[Pp]olic[ií]a|[Pp]olícia|[Pp]olizia|[Pp]olizei|[Pp]olitie|[Pp]olis|[Pp]olisi|công an|警方|警察|경찰|شرطة|[Пп]олици|[Пп]олиц|[Pp]olis\b|[Pp]olice|\bDEA\b|\bFBI\b|\bHSI\b|Narcotics|Drug Enforcement|\bNCB\b|\bCNB\b|\bNCA\b|Guardia Civil|Carabinieri|\bBNN\b|\bNDLEA\b|\bAADK\b|Anti-Narcotics|gendarmerie|Gendarmerie|Europol|Interpol|INTERPOL"),
     ("Navy / coast guard / military", r"[Nn]avy|[Nn]aval|[Cc]oast [Gg]uard|[Mm]ilitary|[Aa]rmy|[Mm]arines|[Aa]rmed [Ff]orces|Frontex"),
     ("Wildlife / environment agency", r"[Ww]ildlife (?:Service|Department|authority)|Forest Department|Fish and Wildlife|\bKWS\b"),
 ]
@@ -469,6 +494,9 @@ WORLD_AGENCIES_RE = [(n, re.compile(rx)) for n, rx in WORLD_AGENCIES]
 def world_agencies(text):
     found = sorted((m.start(), n) for n, rx in WORLD_AGENCIES_RE for m in [rx.search(text)] if m)
     return list(dict.fromkeys(n for _, n in found))
+
+
+NATIONALITY_RE = re.compile(r"\b[A-Z][a-z]+(?:-[A-Z][a-z]+)?\s+(?:nationals?|citizens?|passengers?|man|woman|men|women|suspects?|couriers?|traffickers?|crew)\b|\b(?:are|were|is)\s+[A-Z][a-z]+\s+nationals?\b")
 
 
 def seizure_country(title, summary, ph_context, source_country, org="", dst=""):
@@ -490,7 +518,7 @@ def seizure_country(title, summary, ph_context, source_country, org="", dst=""):
     for rx, c in AGENCY_COUNTRY_RE:
         if rx.search(title):
             return c
-    skip = []
+    skip = [m.span() for m in NATIONALITY_RE.finditer(text)]
     for rx in (ORIGIN_RE, DEST_RE):
         skip += [m.span() for m in rx.finditer(text)]
     m = IN_PLACE_RE.search(title)

@@ -23637,7 +23637,9 @@
   "ZAR": 0.055,
   "CNY": 0.14,
   "VND": 3.9e-05,
-  "PKR": 0.0036
+  "PKR": 0.0036,
+  "BRL": 0.18,
+  "GHS": 0.065
  },
  "retention_years": 3,
  "_retention_note": "Records whose seizure date is older than retention_years are deleted automatically on every run.",

@@ -75,11 +75,11 @@ FULL_FIELDS = ["id", "scope", "date", "year", "month", "seizure_country", "categ
                "qty_kg", "value_local", "currency", "value_usd", "value_php", "agency", "agencies", "boc_involved",
                "district", "location", "island_group", "lat", "lon", "origin", "destination", "ph_bound", "conveyance",
                "link_type", "ph_origin_basis", "trade_basis", "headline", "source_name", "source_domain", "source_type", "source_rep", "url", "also_reported_by",
-               "method", "first_seen"]
+               "method", "first_seen", "enriched"]
 # Compact columns for the (much larger) world files.
 WORLD_COLS = ["id", "date", "seizure_country", "category", "detail", "quantity", "unit", "qty_kg", "value_local",
               "currency", "value_usd", "agencies", "origin", "destination", "ph_bound", "conveyance", "headline",
-              "source_name", "source_domain", "source_type", "url", "also", "source_rep"]
+              "source_name", "source_domain", "source_type", "url", "also", "source_rep", "enriched"]
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -274,6 +274,14 @@ def same_event(a, b):
         return False
     if a.get("seizure_country") and b.get("seizure_country") and a["seizure_country"] != b["seizure_country"]:
         return False
+    ta, tb = tokens(a["headline"]), tokens(b["headline"])
+    jac = len(ta & tb) / len(ta | tb) if ta and tb else 0
+    va, vb = a.get("value_usd"), b.get("value_usd")
+    conflict = (va and vb and abs(va - vb) / max(va, vb) > 0.05) or (qa and qb and abs(qa - qb) / max(qa, qb) > 0.05)
+    if jac >= 0.85 and days <= 3 and not conflict:
+        return True                # same headline (e.g. one outlet's story found twice): same case, whatever the mapping
+    if va and vb and abs(va - vb) / max(va, vb) < 0.01 and jac >= 0.4 and days <= 2:
+        return True                # same value and largely the same words: same case even if places were read differently
     if a.get("location") and b.get("location") and a["location"] != b["location"]:
         return False
     if same_qty:
@@ -283,15 +291,13 @@ def same_event(a, b):
         typo = rare and abs(ratio - 10) / 10 <= 0.02      # e.g. "52 kg" misreported for "521 kg"
         if abs(qa - qb) / max(qa, qb) > 0.05 and not typo:
             return False
-    va, vb = a.get("value_usd"), b.get("value_usd")
     if va and vb and abs(va - vb) / max(va, vb) < 0.03:
         return True
     if rare:
         return True                # PH-origin seizures abroad are rare: same country + commodity + week = same case
     if va and vb:
         return False
-    ta, tb = tokens(a["headline"]), tokens(b["headline"])
-    return bool(ta and tb and len(ta & tb) / len(ta | tb) >= 0.6)
+    return jac >= 0.6
 
 
 def dedupe_store(store):
@@ -379,7 +385,28 @@ def migrate(rec, rates):
             rec["link_type"] = "Domestic (within the Philippines)"
     rec.setdefault("ph_bound", rec.get("destination") == "Philippines")
     rec.setdefault("also_reported_by", [])
+    if str(rec.get("method", "auto")).startswith("auto"):
+        refresh(rec, rates)
     return rec
+
+
+def refresh(rec, rates):
+    """Re-read fields that newer rules can now fill from the stored headline (values, agencies, seizure country)."""
+    h = rec.get("headline") or ""
+    in_ph = rec.get("scope") == "Philippines"
+    if not rec.get("value_usd"):
+        amount, cur = X.money(h, "", ph_context=in_ph, source_country=rec.get("seizure_country", ""))
+        if amount and cur in rates:
+            usd = round(amount * rates[cur], 2)
+            rec.update(value_local=amount, currency=cur, value_usd=usd,
+                       value_php=amount if cur == "PHP" else (round(usd / rates["PHP"], 2) if rates.get("PHP") else None))
+    if not in_ph:
+        if not rec.get("agencies"):
+            rec["agencies"] = X.world_agencies(h)
+        if X.NATIONALITY_RE.search(h):
+            c = X.seizure_country(h, "", False, "")
+            if c and c != rec.get("seizure_country") and c != "Philippines":
+                rec["seizure_country"] = c
 
 
 def world_to_row(r):
@@ -387,7 +414,7 @@ def world_to_row(r):
             r.get("unit"), r.get("qty_kg"), r.get("value_local"), r.get("currency"), r.get("value_usd"),
             r.get("agencies") or [], r.get("origin"), r.get("destination"), bool(r.get("ph_bound")), r.get("conveyance"),
             r.get("headline"), r.get("source_name"), r.get("source_domain"), r.get("source_type"), r.get("url"),
-            [[x["domain"], x["url"]] for x in r.get("also_reported_by", [])], r.get("source_rep", "")]
+            [[x["domain"], x["url"]] for x in r.get("also_reported_by", [])], r.get("source_rep", ""), r.get("enriched", "")]
 
 
 def row_to_world(row, cols):
@@ -626,6 +653,9 @@ def apply_trade_scope(store):
             if cat != "Other / unspecified" and cat != r.get("category"):
                 r["category"], r["detail"] = cat, X.detail(cat, r.get("headline", ""))
         r["trade_basis"] = r.get("trade_basis") or basis
+        for rx, wrong in X.PLACE_FIXES:
+            if r.get("location") == wrong and rx.search(r.get("headline", "")):
+                r.update(X.place(r["headline"]))
         kept.append(r)
     return kept, dropped
 
@@ -739,6 +769,141 @@ def write_outputs(store, cfg, status, auto, run_info):
     return meta
 
 
+# ----------------------------------------------------------------------------- article reading (values & quantities)
+# Headlines often leave out the value or the quantity that the article states. For records missing either, the
+# collector opens the article itself (resolving Google News links to the publisher's page first) and reads the lead.
+ENRICH_MAX_TRIES = 2
+ENRICH = {"minutes": 5.0}          # per regular run; hourly runs use the whole budget once the backfill is complete
+ART_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8", "Accept-Language": "en;q=0.9",
+}
+
+
+def http_get(url, timeout=20, limit=600_000):
+    req = urllib.request.Request(url, headers=ART_HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(limit).decode("utf-8", "replace")
+
+
+def gnews_id(url):
+    m = re.search(r"news\.google\.com/(?:rss/)?articles/([A-Za-z0-9_-]+)", url or "")
+    return m.group(1) if m else ""
+
+
+def resolve_gnews(urls):
+    """Google News article links -> publisher URLs (Google's own decoding endpoint, in one batch)."""
+    params, out = {}, {}
+    for u in urls:
+        gid = gnews_id(u)
+        if not gid:
+            continue
+        try:
+            page = http_get(f"https://news.google.com/articles/{gid}", limit=300_000)
+            sg = re.search(r'data-n-a-sg="([^"]+)"', page)
+            ts = re.search(r'data-n-a-ts="([^"]+)"', page)
+            if sg and ts:
+                params[u] = (gid, ts.group(1), sg.group(1))
+        except Exception:
+            continue
+        time.sleep(0.3)
+    if not params:
+        return out
+    reqs = [["Fbv4je", '["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],'
+             '"X","X",1,[1,1,1],1,1,null,0,0,null,0],"%s",%s,"%s"]' % p] for p in params.values()]
+    data = ("f.req=" + urllib.parse.quote(json.dumps([reqs]))).encode()
+    try:
+        req = urllib.request.Request("https://news.google.com/_/DotsSplashUi/data/batchexecute", data=data,
+                                     headers=dict(ART_HEADERS, **{"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"}))
+        with urllib.request.urlopen(req, timeout=30) as r:
+            text = r.read().decode("utf-8", "replace")
+    except Exception:
+        return out
+    found = parse_batch(text)
+    for u, real in zip(params.keys(), found):
+        out[u] = real
+    return out
+
+
+def parse_batch(text):
+    """Publisher URLs from a Google batchexecute reply (they sit inside JSON-in-JSON, so quotes are escaped)."""
+    return [u.encode().decode("unicode_escape") for u in re.findall(r'garturlres\\",\\"(https?://[^\\"]+)\\"', text)]
+
+
+def article_lead(page):
+    """The description and the first paragraphs of an article page: where the seizure facts are stated."""
+    parts = []
+    for rx in (r'<meta[^>]+property="og:description"[^>]+content="([^"]*)"', r'<meta[^>]+content="([^"]*)"[^>]+property="og:description"',
+               r'<meta[^>]+name="description"[^>]+content="([^"]*)"'):
+        m = re.search(rx, page, re.I)
+        if m:
+            parts.append(html.unescape(m.group(1)))
+            break
+    body = page
+    m = re.search(r"<article\b.*?</article>", page, re.S | re.I)
+    if m:
+        body = m.group(0)
+    paras = [clean(html.unescape(re.sub(r"<[^>]+>", " ", p))) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", body, re.S | re.I)]
+    paras = [p for p in paras if len(p) > 60 and not re.search(r"cookie|subscribe|newsletter|all rights reserved|advertis", p, re.I)]
+    parts += paras[:4]
+    return " ".join(parts)[:4000]
+
+
+def fill_from_text(r, text, rates):
+    """Fill a missing value and/or quantity from article text. Returns the names of the fields filled."""
+    got = []
+    in_ph = r.get("scope") == "Philippines"
+    if not r.get("value_usd"):
+        amount, cur = X.money(text, "", ph_context=in_ph, source_country=r.get("seizure_country", ""))
+        if amount and cur in rates:
+            usd = round(amount * rates[cur], 2)
+            r.update(value_local=amount, currency=cur, value_usd=usd,
+                     value_php=amount if cur == "PHP" else (round(usd / rates["PHP"], 2) if rates.get("PHP") else None))
+            got.append("value")
+    if not r.get("quantity"):
+        qty, unit, kg = X.quantity(text)
+        if qty:
+            r.update(quantity=qty, unit=unit, qty_kg=kg)
+            got.append("quantity")
+    return got
+
+
+def enrich(store, rates, minutes):
+    """Open the articles of records that lack a value or a quantity, newest first, within a time budget."""
+    deadline = time.monotonic() + minutes * 60
+    todo = [r for r in store if str(r.get("method", "auto")).startswith("auto") and (not r.get("value_usd") or not r.get("quantity"))
+            and int(str(r.get("enriched") or "0").split(":")[0] or 0) < ENRICH_MAX_TRIES and r.get("url")]
+    todo.sort(key=lambda r: r["date"], reverse=True)
+    stats = {"opened": 0, "value": 0, "quantity": 0, "failed": 0}
+    for i in range(0, len(todo), 10):
+        if time.monotonic() > deadline:
+            break
+        batch = todo[i:i + 10]
+        real = resolve_gnews([r["url"] for r in batch if gnews_id(r["url"])])
+        for r in batch:
+            if time.monotonic() > deadline:
+                break
+            tries = int(str(r.get("enriched") or "0").split(":")[0] or 0) + 1
+            url = real.get(r["url"]) or (r["url"] if not gnews_id(r["url"]) else "")
+            got = []
+            if url:
+                try:
+                    got = fill_from_text(r, article_lead(http_get(url)), rates)
+                    stats["opened"] += 1
+                except Exception:
+                    stats["failed"] += 1
+            else:
+                stats["failed"] += 1
+            for g in got:
+                stats[g] += 1
+            # done when both are known or nothing more can be found; otherwise retry on a later run
+            r["enriched"] = f"{ENRICH_MAX_TRIES if (got or url) else tries}:{'+'.join(got) or 'none'}"
+            time.sleep(0.4)
+    log(f"Article reading: opened {stats['opened']} articles, filled {stats['value']} values and {stats['quantity']} quantities "
+        f"({stats['failed']} could not be opened; {max(0, len(todo) - stats['opened'] - stats['failed'])} left for later runs)")
+    return stats
+
+
 # ----------------------------------------------------------------------------- historical backfill
 def backfill(cfg, store, rates, years, minutes):
     """Search past months one at a time (newest first) until the whole retention window is covered.
@@ -786,6 +951,7 @@ def main():
     ap.add_argument("--rebuild", action="store_true", help="only rebuild outputs from stored records")
     ap.add_argument("--no-backfill", action="store_true", help="skip the historical backfill step")
     ap.add_argument("--backfill-only", action="store_true", help="only continue the historical backfill (hourly runs)")
+    ap.add_argument("--no-enrich", action="store_true", help="do not open articles to fill missing values / quantities")
     args = ap.parse_args()
     if os.environ.get("BACKFILL_ONLY", "").lower() == "true":
         args.backfill_only = True
@@ -796,15 +962,16 @@ def main():
     status, auto, n_cand, added, mode = None, {}, 0, {k: 0 for k in SCOPES}, "rebuild"
     if args.backfill_only:
         st = load_json(DATA / "backfill_state.json", {})
-        if st.get("months_total") and st.get("months_done", 0) >= st["months_total"]:
-            log("Backfill already complete; nothing to do.")
-            return
         mode = "backfill"
-        years_ = int(cfg.get("retention_years", 3))
-        mins = RUN_BUDGET_MIN - (time.monotonic() - START) / 60 - 1
-        log(f"Backfill-only run, budget {mins:.1f} min")
-        added, bstate = backfill(cfg, store, rates, years_, max(0.0, mins))
-        log(f"Backfill progress: {bstate['months_done']}/{bstate['months_total']} months")
+        if st.get("months_total") and st.get("months_done", 0) >= st["months_total"]:
+            log("Backfill complete; this hourly run only reads articles to fill missing values and quantities.")
+            ENRICH["minutes"] = RUN_BUDGET_MIN - 2
+        else:
+            years_ = int(cfg.get("retention_years", 3))
+            mins = RUN_BUDGET_MIN - (time.monotonic() - START) / 60 - 1 - ENRICH["minutes"]
+            log(f"Backfill-only run, budget {mins:.1f} min")
+            added, bstate = backfill(cfg, store, rates, years_, max(0.0, mins))
+            log(f"Backfill progress: {bstate['months_done']}/{bstate['months_total']} months")
     elif not args.rebuild:
         mode = "fixtures" if args.fixtures else "live"
         cands, status, auto, _ = collect(cfg, args.fixtures, deadline=START + 20 * 60)
@@ -814,7 +981,7 @@ def main():
         log(f"{n_cand} items from reputable sources, {len(new)} seizure reports, new events: {added}")
         if not args.fixtures and not args.no_backfill:
             years_ = int(cfg.get("retention_years", 3))
-            left = RUN_BUDGET_MIN - (time.monotonic() - START) / 60
+            left = RUN_BUDGET_MIN - (time.monotonic() - START) / 60 - ENRICH["minutes"]
             mins = min(float(os.environ.get("BACKFILL_MINUTES", cfg.get("backfill_minutes_per_run", 12))), left)
             log(f"Backfill budget this run: {mins:.1f} min")
             b_added, bstate = backfill(cfg, store, rates, years_, max(0.0, mins))
@@ -823,6 +990,9 @@ def main():
             log(f"Backfill progress: {bstate['months_done']}/{bstate['months_total']} months")
     store, not_trade = apply_trade_scope(store)
     store, n_merged = dedupe_store(store)
+    if mode in ("live", "backfill") and not args.no_enrich:
+        left = RUN_BUDGET_MIN + 1 - (time.monotonic() - START) / 60
+        enrich(store, rates, max(0.0, min(ENRICH["minutes"], left)))
     log(f"Duplicate check: merged {n_merged} report(s) into existing cases")
     log(f"Customs / international trade scope: removed {not_trade} record(s) with no customs or cross-border link")
     years = int(cfg.get("retention_years", 3))

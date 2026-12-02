@@ -121,12 +121,13 @@
         <button class="btn btn-primary" id="btn-export">Export what I'm viewing (CSV)</button>
       </div>
       <div class="table-wrap">
-        <table class="stack">
+        <table class="stack fit">
+          <colgroup><col style="width:8.5%"><col style="width:14%"><col style="width:8.5%"><col style="width:9.5%"><col style="width:16%"><col style="width:14%"><col style="width:29.5%"></colgroup>
           <thead><tr>
             <th>Date</th><th>Commodity</th><th class="num">Quantity</th><th class="num">Value</th>
-            <th>Agency</th><th>Location / BOC district</th><th>Route</th><th>Headline &amp; source</th>
+            <th>Agency &amp; route</th><th>Location / BOC district</th><th>Headline &amp; source</th>
           </tr></thead>
-          <tbody id="tbody"><tr><td colspan="8" class="empty-note">Loading seizure records…</td></tr></tbody>
+          <tbody id="tbody"><tr><td colspan="7" class="empty-note">Loading seizure records…</td></tr></tbody>
         </table>
       </div>
       <div id="rep-legend"></div>
@@ -220,16 +221,15 @@
         const also = (r.also_reported_by || []);
         return `<tr>
           <td class="mono" style="white-space:nowrap">${P.fmtDate(r.date)}</td>
-          <td><span class="pill pill-accent">${P.esc(r.category)}</span>${r.detail ? `<div class="sub" style="margin-top:4px;max-width:200px">${P.esc(r.detail)}</div>` : ''}</td>
+          <td><span class="pill pill-accent">${P.esc(r.category)}</span>${r.detail ? `<div class="sub" style="margin-top:4px">${P.esc(r.detail)}</div>` : ''}</td>
           <td class="num" style="white-space:nowrap">${P.qty(r)}</td>
           <td class="num" style="white-space:nowrap;font-weight:600" title="${P.php(r.value_php, false)}">${P.php(r.value_php)}${r.currency && r.currency !== 'PHP' ? `<div class="sub" style="font-weight:400">${P.esc(P.local(r.value_local, r.currency))}</div>` : ''}</td>
-          <td style="max-width:150px">${r.boc_involved ? '<span class="pill pill-boc">BOC</span> ' : ''}${P.esc((r.agencies || []).filter(a => a !== 'BOC').join(', ') || (r.boc_involved ? '' : 'Unspecified'))}</td>
-          <td style="max-width:170px">${P.esc(r.location || 'Philippines')}${r.district ? `<div class="sub">${P.esc(shortDist(r.district))}</div>` : ''}</td>
-          <td style="white-space:nowrap">${P.route(r)}</td>
-          <td style="min-width:300px;max-width:380px"><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)} ↗</a>
+          <td>${r.boc_involved ? '<span class="pill pill-boc">BOC</span> ' : ''}${P.esc((r.agencies || []).filter(a => a !== 'BOC').join(', ') || (r.boc_involved ? '' : 'Unspecified'))}<div class="sub route">${r.origin || (r.destination && r.destination !== 'Philippines') ? 'Route: ' : ''}${P.route(r)}</div></td>
+          <td>${P.esc(r.location || 'Philippines')}${r.district ? `<div class="sub">${P.esc(shortDist(r.district))}</div>` : ''}</td>
+          <td><a href="${P.esc(r.url)}" target="_blank" rel="noopener">${P.esc(r.headline)} ↗</a>
             <div class="sub">${P.rep(r.source_rep)}${P.esc(r.source_name)}${also.length ? ` · also reported by ${also.map(a => `${P.rep(a.rep)}<a href="${P.esc(a.url)}" target="_blank" rel="noopener">${P.esc(a.domain)}</a>`).join(', ')}` : ''}</div></td>
         </tr>`;
-      }).join('') : '<tr><td colspan="8" class="empty-note">No matching seizure records. Try clearing some filters.</td></tr>';
+      }).join('') : '<tr><td colspan="7" class="empty-note">No matching seizure records. Try clearing some filters.</td></tr>';
       $('pager-info').textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + PAGE, filtered.length)} of ${filtered.length.toLocaleString()} records`;
       $('page-num').textContent = `Page ${page} of ${pages}`;
       $('btn-prev').disabled = page <= 1; $('btn-next').disabled = page >= pages;
@@ -282,7 +282,7 @@
       if (u.get('location')) { location_ = u.get('location'); clearChips(); }
       if (u.get('boc')) { bocOnly = true; clearChips(); document.querySelector('#quick-chips [data-preset="boc"]').classList.add('active'); }
       apply();
-    }).catch(e => { $('tbody').innerHTML = '<tr><td colspan="8" class="empty-note">Could not load data. Serve the folder over HTTP (e.g. GitHub Pages).</td></tr>'; console.error(e); });
+    }).catch(e => { $('tbody').innerHTML = '<tr><td colspan="7" class="empty-note">Could not load data. Serve the folder over HTTP (e.g. GitHub Pages).</td></tr>'; console.error(e); });
     document.getElementById('rep-legend').innerHTML = P.repLegend();
     P.onTheme(() => D && render());
   </script>
