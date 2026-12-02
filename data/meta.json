@@ -1,10 +1,10 @@
 {
- "last_updated": "2026-12-02T09:27+08:00",
- "next_scheduled": "2026-12-02T12:00+08:00",
+ "last_updated": "2026-12-02T12:07+08:00",
+ "next_scheduled": "2026-12-03T00:00+08:00",
  "schedule": "Daily at 00:00 and 12:00 Philippine Time (UTC+8)",
- "records_total": 4700,
+ "records_total": 4699,
  "records_by_scope": {
-  "Philippines": 665,
+  "Philippines": 664,
   "From the Philippines": 11,
   "World": 4024
  },
