@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T02:38+08:00",
+ "generated": "2026-12-02T09:27+08:00",
  "rows": [
   {
    "id": "PH-GOV-02",
@@ -221,7 +221,7 @@
    "auto": false,
    "reputation": "C · Established national media",
    "articles_scanned": 1121,
-   "records": 251,
+   "records": 249,
    "last_checked": "2026-12-02T02:08+08:00"
   },
   {
@@ -348,7 +348,7 @@
    "auto": false,
    "reputation": "C · Established national media",
    "articles_scanned": 940,
-   "records": 95,
+   "records": 93,
    "last_checked": "2026-12-02T02:08+08:00"
   },
   {
@@ -365,7 +365,7 @@
    "auto": false,
    "reputation": "D · Regional / specialist",
    "articles_scanned": 59,
-   "records": 89,
+   "records": 87,
    "last_checked": "2026-12-02T02:08+08:00"
   },
   {

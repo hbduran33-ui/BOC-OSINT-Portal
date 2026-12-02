@@ -1,190 +1,190 @@
 {
- "generated": "2026-12-02T02:38+08:00",
+ "generated": "2026-12-02T09:27+08:00",
  "months": [
   {
    "month": "2026-12",
    "records": 22,
-   "value_usd": 0
+   "value_usd": 23944800.0
   },
   {
    "month": "2026-11",
-   "records": 322,
-   "value_usd": 732303765.02
+   "records": 320,
+   "value_usd": 775379095.02
   },
   {
    "month": "2026-10",
    "records": 125,
-   "value_usd": 276325499.0
+   "value_usd": 279344499.0
   },
   {
    "month": "2026-09",
    "records": 87,
-   "value_usd": 767641260.0
+   "value_usd": 777671860.0
   },
   {
    "month": "2026-08",
    "records": 116,
-   "value_usd": 673648428.0
+   "value_usd": 690328228.0
   },
   {
    "month": "2026-07",
-   "records": 195,
-   "value_usd": 780455258.0
+   "records": 191,
+   "value_usd": 1147316118.0
   },
   {
    "month": "2026-06",
-   "records": 204,
-   "value_usd": 1956252784.4
+   "records": 202,
+   "value_usd": 1978071304.4
   },
   {
    "month": "2026-05",
-   "records": 177,
-   "value_usd": 540534807.32
+   "records": 174,
+   "value_usd": 557343227.32
   },
   {
    "month": "2026-04",
-   "records": 130,
-   "value_usd": 882217660.0
+   "records": 129,
+   "value_usd": 887436026.0
   },
   {
    "month": "2026-03",
-   "records": 131,
-   "value_usd": 257113800.0
+   "records": 130,
+   "value_usd": 375712700.0
   },
   {
    "month": "2026-02",
-   "records": 132,
-   "value_usd": 4454098500.0
+   "records": 131,
+   "value_usd": 4466196515.34
   },
   {
    "month": "2026-01",
    "records": 116,
-   "value_usd": 1316707922.5
+   "value_usd": 1334373922.5
   },
   {
    "month": "2025-12",
-   "records": 155,
-   "value_usd": 100790330.0
+   "records": 154,
+   "value_usd": 148462330.0
   },
   {
    "month": "2025-11",
    "records": 147,
-   "value_usd": 1497896516.6
+   "value_usd": 1515628056.6
   },
   {
    "month": "2025-10",
-   "records": 120,
-   "value_usd": 1536927620.0
+   "records": 119,
+   "value_usd": 1548501370.0
   },
   {
    "month": "2025-09",
-   "records": 129,
-   "value_usd": 319092680.0
+   "records": 126,
+   "value_usd": 349935620.0
   },
   {
    "month": "2025-08",
-   "records": 107,
-   "value_usd": 175460690.0
+   "records": 106,
+   "value_usd": 338761690.0
   },
   {
    "month": "2025-07",
-   "records": 123,
-   "value_usd": 375927860.0
+   "records": 121,
+   "value_usd": 407843100.0
   },
   {
    "month": "2025-06",
-   "records": 100,
-   "value_usd": 2032738640.0
+   "records": 97,
+   "value_usd": 2044332820.0
   },
   {
    "month": "2025-05",
    "records": 118,
-   "value_usd": 1514874830.0
+   "value_usd": 1954824330.0
   },
   {
    "month": "2025-04",
    "records": 79,
-   "value_usd": 89237221.24
+   "value_usd": 92036301.24
   },
   {
    "month": "2025-03",
    "records": 108,
-   "value_usd": 3615748690.0
+   "value_usd": 3659772550.0
   },
   {
    "month": "2025-02",
    "records": 79,
-   "value_usd": 173515400.0
+   "value_usd": 198170100.0
   },
   {
    "month": "2025-01",
    "records": 83,
-   "value_usd": 3966751940.0
+   "value_usd": 3972514060.0
   },
   {
    "month": "2024-12",
    "records": 96,
-   "value_usd": 786478000.0
+   "value_usd": 790460680.0
   },
   {
    "month": "2024-11",
-   "records": 99,
-   "value_usd": 410159115.0
+   "records": 98,
+   "value_usd": 411482385.0
   },
   {
    "month": "2024-10",
    "records": 81,
-   "value_usd": 139600255.0
+   "value_usd": 149576255.0
   },
   {
    "month": "2024-09",
    "records": 71,
-   "value_usd": 513287220.0
+   "value_usd": 523704360.0
   },
   {
    "month": "2024-08",
-   "records": 74,
-   "value_usd": 12095656730.0
+   "records": 73,
+   "value_usd": 12110158330.0
   },
   {
    "month": "2024-07",
-   "records": 80,
-   "value_usd": 57395920.0
+   "records": 79,
+   "value_usd": 73361320.0
   },
   {
    "month": "2024-06",
    "records": 64,
-   "value_usd": 568765880.0
+   "value_usd": 569693820.0
   },
   {
    "month": "2024-05",
    "records": 64,
-   "value_usd": 21641820.0
+   "value_usd": 22884080.0
   },
   {
    "month": "2024-04",
    "records": 70,
-   "value_usd": 43480963.0
+   "value_usd": 43563563.0
   },
   {
    "month": "2024-03",
    "records": 66,
-   "value_usd": 64976475.0
+   "value_usd": 65295075.0
   },
   {
    "month": "2024-02",
    "records": 61,
-   "value_usd": 621554360.0
+   "value_usd": 637800360.0
   },
   {
    "month": "2024-01",
-   "records": 77,
-   "value_usd": 51295962.6
+   "records": 76,
+   "value_usd": 67038210.6
   },
   {
    "month": "2023-12",
    "records": 45,
-   "value_usd": 130602980.0
+   "value_usd": 137502980.0
   }
  ]
 }

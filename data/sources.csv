@@ -11,15 +11,15 @@ PH-GOV-10,Philippine Navy,Philippines,Southeast Asia,English,Philippine governme
 PH-GOV-11,Philippine Ports Authority (PPA),Philippines,Southeast Asia,English,Philippine government agency,ppa.com.ph,RMO list,,Live,False,A · Official,0,1,2026-12-02T02:08+08:00
 PH-GOV-12,Bureau of Fisheries and Aquatic Resources (BFAR),Philippines,Southeast Asia,English,Philippine government agency,bfar.da.gov.ph,RMO list,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
 PH-GOV-13,Department of Environment and Natural Resources (DENR),Philippines,Southeast Asia,English,Philippine government agency,denr.gov.ph,RMO list,,Live,False,A · Official,0,0,2026-12-02T02:08+08:00
-PH-MED-01,Philippine Daily Inquirer,Philippines,Southeast Asia,English,Philippine national media,inquirer.net,RMO list,https://newsinfo.inquirer.net/feed,Live (RSS),False,C · Established national media,1121,251,2026-12-02T02:08+08:00
+PH-MED-01,Philippine Daily Inquirer,Philippines,Southeast Asia,English,Philippine national media,inquirer.net,RMO list,https://newsinfo.inquirer.net/feed,Live (RSS),False,C · Established national media,1121,249,2026-12-02T02:08+08:00
 PH-MED-02,The Philippine Star,Philippines,Southeast Asia,English,Philippine national media,philstar.com,RMO list,https://www.philstar.com/rss/nation,Live (RSS),False,C · Established national media,565,101,2026-12-02T02:08+08:00
 PH-MED-03,Manila Bulletin,Philippines,Southeast Asia,English,Philippine national media,mb.com.ph,RMO list,,Live,False,C · Established national media,40,104,2026-12-02T02:08+08:00
 PH-MED-04,GMA News,Philippines,Southeast Asia,English,Philippine national media,gmanetwork.com,RMO list,https://data.gmanetwork.com/gno/rss/news/nation/feed.xml,Live (RSS),False,C · Established national media,236,91,2026-12-02T02:08+08:00
 PH-MED-05,ABS-CBN News,Philippines,Southeast Asia,English,Philippine national media,abs-cbn.com,RMO list,,Live,False,C · Established national media,245,28,2026-12-02T02:08+08:00
 PH-MED-06,Rappler,Philippines,Southeast Asia,English,Philippine national media,rappler.com,RMO list,https://www.rappler.com/feed/,Live (RSS),False,C · Established national media,148,5,2026-12-02T02:08+08:00
 PH-MED-07,The Manila Times,Philippines,Southeast Asia,English,Philippine national media,manilatimes.net,RMO list,https://www.manilatimes.net/news/feed/,Live (RSS),False,C · Established national media,706,18,2026-12-02T02:08+08:00
-PH-MED-08,Daily Tribune,Philippines,Southeast Asia,English,Philippine national media,tribune.net.ph,RMO list,,Live,False,C · Established national media,940,95,2026-12-02T02:08+08:00
-PH-MED-09,SunStar,Philippines,Southeast Asia,English,Philippine national media,sunstar.com.ph,RMO list,,Live,False,D · Regional / specialist,59,89,2026-12-02T02:08+08:00
+PH-MED-08,Daily Tribune,Philippines,Southeast Asia,English,Philippine national media,tribune.net.ph,RMO list,,Live,False,C · Established national media,940,93,2026-12-02T02:08+08:00
+PH-MED-09,SunStar,Philippines,Southeast Asia,English,Philippine national media,sunstar.com.ph,RMO list,,Live,False,D · Regional / specialist,59,87,2026-12-02T02:08+08:00
 PH-MED-10,BusinessWorld,Philippines,Southeast Asia,English,Philippine national media,bworldonline.com,RMO list,https://www.bworldonline.com/feed/,Live (RSS),False,D · Regional / specialist,295,21,2026-12-02T02:08+08:00
 PH-MED-11,BusinessMirror,Philippines,Southeast Asia,English,Philippine national media,businessmirror.com.ph,RMO list,https://businessmirror.com.ph/feed/,Live,False,D · Regional / specialist,598,3,2026-12-02T02:08+08:00
 PH-MED-12,News5 / TV5,Philippines,Southeast Asia,English,Philippine national media,news.tv5.com.ph,RMO list,,Live,False,C · Established national media,23,1,2026-12-02T02:08+08:00
