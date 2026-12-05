@@ -108,7 +108,7 @@ W-AP-05,Stuff,New Zealand,Oceania,English,International media,stuff.co.nz,RMO li
 W-AP-06,The Times of India,India,South Asia & Indian Ocean,English,International media,indiatimes.com,RMO list,,Live,False,C · Established national media,16,61,2026-12-04T02:05+08:00
 W-AP-07,Hindustan Times,India,South Asia & Indian Ocean,English,International media,hindustantimes.com,RMO list,,Live,False,C · Established national media,112,54,2026-12-04T02:05+08:00
 W-AP-08,The Hindu,India,South Asia & Indian Ocean,English,International media,thehindu.com,RMO list,,Live,False,C · Established national media,249,85,2026-12-05T13:04+08:00
-W-AP-09,The Indian Express,India,South Asia & Indian Ocean,English,International media,indianexpress.com,RMO list,,Live,False,C · Established national media,182,43,2026-12-05T13:04+08:00
+W-AP-09,The Indian Express,India,South Asia & Indian Ocean,English,International media,indianexpress.com,RMO list,,Live,False,C · Established national media,182,42,2026-12-05T13:04+08:00
 W-AP-10,NDTV,India,South Asia & Indian Ocean,English,International media,ndtv.com,RMO list,,Live,False,C · Established national media,184,30,2026-12-05T13:04+08:00
 W-AP-11,Dawn,Pakistan,South Asia & Indian Ocean,English,International media,dawn.com,RMO list,,Live,False,C · Established national media,96,11,2026-12-04T02:05+08:00
 W-AP-12,The Daily Star,Bangladesh,South Asia & Indian Ocean,English,International media,thedailystar.net,RMO list,,Live,False,C · Established national media,202,6,2026-12-04T02:05+08:00
@@ -358,7 +358,7 @@ WSRC-1477,Cameroon Tribune,Cameroon,West & Central Africa,English,National media
 WSRC-1479,Mimi Mefo Info,Cameroon,West & Central Africa,English,National media (other countries),mimimefoinfos.com,RDIPP OSINT register,https://mimimefoinfos.com/feed/,Live (RSS),False,C · Established national media,20,0,2026-12-05T01:06+08:00
 WSRC-0980,Canada Border Services Agency (CBSA),Canada,North America,"English, French",Foreign government & international body,cbsa-asfc.gc.ca,RDIPP OSINT register,,Live,False,A · Official,18,0,2026-12-05T01:06+08:00
 WSRC-0983,Royal Canadian Mounted Police (RCMP),Canada,North America,"English, French",Foreign government & international body,rcmp-grc.gc.ca,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-05T01:06+08:00
-WSRC-0986,CTV News,Canada,North America,English,National media (other countries),ctvnews.ca,RDIPP OSINT register,,Live,False,C · Established national media,250,74,2026-12-05T13:04+08:00
+WSRC-0986,CTV News,Canada,North America,English,National media (other countries),ctvnews.ca,RDIPP OSINT register,,Live,False,C · Established national media,250,73,2026-12-05T13:04+08:00
 WSRC-0987,Global News,Canada,North America,English,National media (other countries),globalnews.ca,RDIPP OSINT register,,Live,False,C · Established national media,157,22,2026-12-05T01:06+08:00
 WSRC-0988,Indo-Canadian Voice,Canada,North America,English,National media (other countries),voiceonline.com,RDIPP OSINT register,https://voiceonline.com/feed/,Live (RSS),False,C · Established national media,34,8,2026-12-05T01:06+08:00
 WSRC-0989,Journal de Montréal,Canada,North America,French-Canadian,National media (other countries),journaldemontreal.com,RDIPP OSINT register,https://www.journaldemontreal.com/rss.xml,Live (RSS),False,C · Established national media,84,0,2026-12-05T01:06+08:00
@@ -706,7 +706,7 @@ WSRC-1240,The Print,India,South Asia & Indian Ocean,English,National media (othe
 WSRC-1241,The Statesman,India,South Asia & Indian Ocean,English,National media (other countries),thestatesman.com,RDIPP OSINT register,,Live,False,C · Established national media,77,4,2026-12-01T14:24+08:00
 WSRC-1242,The Times of India,India,South Asia & Indian Ocean,English,National media (other countries),timesofindia.indiatimes.com,RDIPP OSINT register,,Live,False,C · Established national media,367,197,2026-12-05T13:04+08:00
 WSRC-1243,The Wire,India,South Asia & Indian Ocean,English,National media (other countries),thewire.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,15,0,2026-12-01T14:24+08:00
-WSRC-1206,ANI News,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",aninews.in,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,115,70,2026-12-05T13:04+08:00
+WSRC-1206,ANI News,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",aninews.in,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,115,69,2026-12-05T13:04+08:00
 WSRC-1220,India Today,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",indiatoday.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,114,61,2026-12-05T01:06+08:00
 WSRC-1222,LiveLaw,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",livelaw.in,RDIPP OSINT register,https://www.livelaw.in/google_feeds.xml,Live (RSS),False,D · Regional / specialist,131,2,2026-12-01T14:24+08:00
 WSRC-1230,PTI News,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",ptinews.com,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,27,0,2026-12-01T14:24+08:00
@@ -1232,7 +1232,7 @@ WSRC-0817,Al Riyadh,Saudi Arabia,Middle East & North Africa,English,National med
 WSRC-0819,Asharq Al-Awsat,Saudi Arabia,Middle East & North Africa,English,National media (other countries),aawsat.com,RDIPP OSINT register,,Live,False,C · Established national media,103,4,2026-12-03T14:22+08:00
 WSRC-0820,Okaz,Saudi Arabia,Middle East & North Africa,English,National media (other countries),okaz.com.sa,RDIPP OSINT register,,Live,False,C · Established national media,1,1,2026-12-03T01:59+08:00
 WSRC-0821,Sabq Online (سبق),Saudi Arabia,Middle East & North Africa,Arabic,National media (other countries),sabq.org,RDIPP OSINT register,https://sabq.org/api/rss/articles,Live (RSS),False,C · Established national media,150,3,2026-12-03T01:59+08:00
-WSRC-0816,Al Arabiya English,Saudi Arabia,Middle East & North Africa,English,"Regional, investigative & specialist media",english.alarabiya.net,RDIPP OSINT register,,Live,False,D · Regional / specialist,100,7,2026-12-03T01:59+08:00
+WSRC-0816,Al Arabiya English,Saudi Arabia,Middle East & North Africa,English,"Regional, investigative & specialist media",english.alarabiya.net,RDIPP OSINT register,,Live,False,D · Regional / specialist,100,6,2026-12-03T01:59+08:00
 WSRC-1576,APS Senegal,Senegal,West & Central Africa,French,Foreign government & international body,aps.sn,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-03T01:59+08:00
 WSRC-1577,Douanes Sénégalaises (DGD),Senegal,West & Central Africa,French,Foreign government & international body,douanes.sn,RDIPP OSINT register,https://douanes.sn/index.php/feed/,Live,False,A · Official,0,0,2026-12-03T01:59+08:00
 WSRC-1579,OCRTIS Senegal,Senegal,West & Central Africa,French,Foreign government & international body,sec.gouv.sn,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-03T01:59+08:00
@@ -1357,7 +1357,7 @@ WSRC-0513,RSI - Radiotelevisione svizzera,Switzerland,Europe,Italian,National me
 WSRC-0515,Tages-Anzeiger,Switzerland,Europe,German,National media (other countries),tagesanzeiger.ch,RDIPP OSINT register,,Live,False,C · Established national media,30,0,2026-12-03T14:22+08:00
 WSRC-0913,Ministry of Interior,Syria,Middle East & North Africa,Arabic,Foreign government & international body,moi.gov.sy,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-03T14:22+08:00
 WSRC-0914,SANA,Syria,Middle East & North Africa,Arabic,Foreign government & international body,sana.sy,RDIPP OSINT register,https://sana.sy/feed/,Live,False,A · Official,105,14,2026-12-04T13:17+08:00
-WSRC-0916,Enab Baladi,Syria,Middle East & North Africa,"Arabic, English","Regional, investigative & specialist media",enabbaladi.net,RDIPP OSINT register,,Live,False,D · Regional / specialist,8,4,2026-12-03T14:22+08:00
+WSRC-0916,Enab Baladi,Syria,Middle East & North Africa,"Arabic, English","Regional, investigative & specialist media",enabbaladi.net,RDIPP OSINT register,,Live,False,D · Regional / specialist,8,3,2026-12-03T14:22+08:00
 WSRC-0917,Syrian Observatory for Human Rights (SOHR),Syria,Middle East & North Africa,"Arabic, English","Regional, investigative & specialist media",syriahr.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,1,0,2026-12-03T14:22+08:00
 WSRC-0915,Al-Watan,Syria,Middle East & North Africa,Arabic,National media (other countries),alwatan.sy,RDIPP OSINT register,https://alwatan.sy/feed/,Live (RSS),False,C · Established national media,130,0,2026-12-03T14:22+08:00
 WSRC-0405,"Coast Guard Administration, Ocean Affairs Council (CGA)",Taiwan,East Asia,Traditional Chinese,Foreign government & international body,cga.gov.tw,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-03T14:22+08:00
