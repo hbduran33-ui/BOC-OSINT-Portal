@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-05T11:31+08:00",
+ "generated": "2026-12-05T13:04+08:00",
  "months": [
   {
    "month": "2026-12",
-   "records": 133,
-   "value_usd": 466521685.0
+   "records": 146,
+   "value_usd": 472872175.0
   },
   {
    "month": "2026-11",
-   "records": 344,
+   "records": 345,
    "value_usd": 775929095.02
   },
   {
