@@ -88,7 +88,7 @@
   "ever_found": true
  },
  "PH-MED-11": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "PH-MED-12": {
@@ -2237,7 +2237,7 @@
  },
  "ADD-PS-01": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0011": {
   "refused": 0,
@@ -2268,7 +2268,7 @@
   "ever_found": true
  },
  "WSRC-1042": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": false
  },
  "WSRC-1044": {
@@ -2572,7 +2572,7 @@
   "ever_found": true
  },
  "WSRC-0528": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": false
  },
  "WSRC-0530": {
@@ -2673,7 +2673,7 @@
  },
  "WSRC-0136": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0135": {
   "refused": 0,
