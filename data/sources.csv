@@ -499,7 +499,7 @@ WSRC-0881,Egyptian Customs Authority (ECA),Egypt,Middle East & North Africa,"Ara
 WSRC-0885,Mada Masr,Egypt,Middle East & North Africa,"Arabic, English","Regional, investigative & specialist media",madamasr.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,2,0,2026-12-05T01:06+08:00
 WSRC-0882,Ahram Online,Egypt,Middle East & North Africa,English,National media (other countries),english.ahram.org.eg,RDIPP OSINT register,,Live,False,C · Established national media,68,1,2026-12-05T01:06+08:00
 WSRC-0883,Al-Ahram,Egypt,Middle East & North Africa,Arabic,National media (other countries),ahram.org.eg,RDIPP OSINT register,,Live,False,C · Established national media,205,4,2026-12-05T01:06+08:00
-WSRC-0884,Al-Masry Al-Youm,Egypt,Middle East & North Africa,Arabic,National media (other countries),almasryalyoum.com,RDIPP OSINT register,,Live,False,C · Established national media,107,19,2026-12-05T01:06+08:00
+WSRC-0884,Al-Masry Al-Youm,Egypt,Middle East & North Africa,Arabic,National media (other countries),almasryalyoum.com,RDIPP OSINT register,,Live,False,C · Established national media,107,18,2026-12-05T01:06+08:00
 WSRC-0886,Youm7,Egypt,Middle East & North Africa,Arabic,National media (other countries),youm7.com,RDIPP OSINT register,,Live,False,C · Established national media,206,12,2026-12-05T01:06+08:00
 WSRC-0041,DAN Policía Nacional Civil,El Salvador,Central America & Caribbean,Spanish,Foreign government & international body,pnc.gob.sv,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-05T01:06+08:00
 WSRC-0044,Fuerza Armada de El Salvador (FAES),El Salvador,Central America & Caribbean,Spanish,Foreign government & international body,fuerzaarmada.mil.sv,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-05T01:06+08:00
@@ -706,7 +706,7 @@ WSRC-1240,The Print,India,South Asia & Indian Ocean,English,National media (othe
 WSRC-1241,The Statesman,India,South Asia & Indian Ocean,English,National media (other countries),thestatesman.com,RDIPP OSINT register,,Live,False,C · Established national media,151,4,2026-12-06T00:55+08:00
 WSRC-1242,The Times of India,India,South Asia & Indian Ocean,English,National media (other countries),timesofindia.indiatimes.com,RDIPP OSINT register,,Live,False,C · Established national media,493,200,2026-12-06T13:06+08:00
 WSRC-1243,The Wire,India,South Asia & Indian Ocean,English,National media (other countries),thewire.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,27,0,2026-12-06T00:55+08:00
-WSRC-1206,ANI News,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",aninews.in,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,215,69,2026-12-06T00:55+08:00
+WSRC-1206,ANI News,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",aninews.in,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,215,68,2026-12-06T00:55+08:00
 WSRC-1220,India Today,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",indiatoday.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,215,62,2026-12-06T13:06+08:00
 WSRC-1222,LiveLaw,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",livelaw.in,RDIPP OSINT register,https://www.livelaw.in/google_feeds.xml,Live,False,D · Regional / specialist,250,3,2026-12-06T13:06+08:00
 WSRC-1230,PTI News,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",ptinews.com,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,110,3,2026-12-06T00:55+08:00
@@ -1115,7 +1115,7 @@ WSRC-1048,The National,Papua New Guinea,Oceania,English,National media (other co
 WSRC-1173,Armada Paraguaya,Paraguay,South America,Spanish,Foreign government & international body,armadaparaguaya.mil.py,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-03T01:59+08:00
 WSRC-1175,Policía Nacional del Paraguay,Paraguay,South America,Spanish,Foreign government & international body,policianacional.gov.py,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-03T01:59+08:00
 WSRC-1176,SENAD Paraguay,Paraguay,South America,"Spanish, Guaraní",Foreign government & international body,senad.gov.py,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-03T01:59+08:00
-WSRC-1177,ABC Color Paraguay,Paraguay,South America,English,National media (other countries),abc.com.py,RDIPP OSINT register,,Live,False,C · Established national media,0,5,2026-12-03T01:59+08:00
+WSRC-1177,ABC Color Paraguay,Paraguay,South America,English,National media (other countries),abc.com.py,RDIPP OSINT register,,Live,False,C · Established national media,0,4,2026-12-03T01:59+08:00
 WSRC-1178,La Nación Paraguay,Paraguay,South America,Spanish,National media (other countries),lanacion.com.py,RDIPP OSINT register,,Live,False,C · Established national media,62,2,2026-12-03T01:59+08:00
 WSRC-1179,Última Hora,Paraguay,South America,Spanish,National media (other countries),ultimahora.com,RDIPP OSINT register,,Live,False,C · Established national media,72,1,2026-12-03T01:59+08:00
 WSRC-1149,DIRANDRO PNP Peru,Peru,South America,Spanish,Foreign government & international body,gob.pe,RDIPP OSINT register,,Live,False,A · Official,50,0,2026-12-03T01:59+08:00
