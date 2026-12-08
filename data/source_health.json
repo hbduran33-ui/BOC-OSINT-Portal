@@ -4000,7 +4000,7 @@
   "ever_found": false
  },
  "W-AM-16": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "W-AP-01": {
@@ -4081,7 +4081,7 @@
  },
  "W-AP-20": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "W-AP-21": {
   "refused": 0,
@@ -4124,7 +4124,7 @@
   "ever_found": true
  },
  "W-AP-31": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "W-AP-32": {
@@ -4573,7 +4573,7 @@
  },
  "WSRC-0107": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0108": {
   "refused": 0,
@@ -4656,7 +4656,7 @@
   "ever_found": true
  },
  "WSRC-1024": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-1025": {
@@ -4760,7 +4760,7 @@
   "ever_found": true
  },
  "WSRC-0859": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-0860": {
@@ -4792,7 +4792,7 @@
   "ever_found": false
  },
  "WSRC-1299": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-1300": {
@@ -4868,7 +4868,7 @@
   "ever_found": true
  },
  "WSRC-0504": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-0506": {
