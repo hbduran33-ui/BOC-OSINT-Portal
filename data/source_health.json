@@ -36,7 +36,7 @@
   "ever_found": false
  },
  "PH-GOV-11": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "PH-GOV-12": {
@@ -381,7 +381,7 @@
  },
  "WSRC-0793": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0033": {
   "refused": 0,
@@ -521,7 +521,7 @@
  },
  "WSRC-0607": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-1196": {
   "refused": 0,
@@ -612,7 +612,7 @@
   "ever_found": true
  },
  "WSRC-1223": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": false
  },
  "WSRC-1224": {
@@ -820,7 +820,7 @@
   "ever_found": false
  },
  "WSRC-0928": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-1395": {
@@ -881,7 +881,7 @@
  },
  "WSRC-0080": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0081": {
   "refused": 0,
@@ -968,7 +968,7 @@
   "ever_found": true
  },
  "WSRC-0139": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-0140": {
