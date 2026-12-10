@@ -16,7 +16,7 @@
   "ever_found": false
  },
  "PH-GOV-06": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "PH-GOV-07": {
@@ -56,7 +56,7 @@
   "ever_found": true
  },
  "PH-MED-03": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "PH-MED-04": {
@@ -2009,7 +2009,7 @@
  },
  "WSRC-1440": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-1441": {
   "refused": 0,
@@ -2109,7 +2109,7 @@
  },
  "WSRC-0582": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0583": {
   "refused": 0,
@@ -2268,7 +2268,7 @@
   "ever_found": true
  },
  "WSRC-1042": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": false
  },
  "WSRC-1044": {
