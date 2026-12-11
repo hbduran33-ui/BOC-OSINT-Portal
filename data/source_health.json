@@ -2568,7 +2568,7 @@
   "ever_found": true
  },
  "WSRC-0524": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-0528": {
@@ -2729,7 +2729,7 @@
  },
  "ADD-ST-01": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-1573": {
   "refused": 0,
@@ -2777,7 +2777,7 @@
  },
  "WSRC-1576": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-1577": {
   "refused": 0,
@@ -3241,7 +3241,7 @@
  },
  "WSRC-0509": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0510": {
   "refused": 0,
