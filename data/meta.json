@@ -1,12 +1,12 @@
 {
- "last_updated": "2026-12-11T23:06+08:00",
- "next_scheduled": "2026-12-12T00:00+08:00",
+ "last_updated": "2026-12-12T00:57+08:00",
+ "next_scheduled": "2026-12-12T12:00+08:00",
  "schedule": "Daily at 00:00 and 12:00 Philippine Time (UTC+8)",
- "records_total": 5073,
+ "records_total": 5071,
  "records_by_scope": {
   "Philippines": 690,
   "From the Philippines": 12,
-  "World": 4371
+  "World": 4369
  },
  "records_added_last_run": 0,
  "added_by_scope_last_run": {
@@ -19,8 +19,8 @@
  "mode": "backfill",
  "sources_removed": [],
  "retention_years": 3,
- "retention_from": "2023-12-11",
- "records_deleted_last_run": 0,
+ "retention_from": "2023-12-12",
+ "records_deleted_last_run": 2,
  "backfill": {
   "months_total": 36,
   "months_done": 36,
