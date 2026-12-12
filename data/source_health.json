@@ -3928,8 +3928,8 @@
   "ever_found": true
  },
  "W-EU-17": {
-  "refused": 1,
-  "ever_found": false
+  "refused": 0,
+  "ever_found": true
  },
  "W-EU-18": {
   "refused": 0,
@@ -4000,7 +4000,7 @@
   "ever_found": false
  },
  "W-AM-16": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "W-AP-01": {
@@ -4124,7 +4124,7 @@
   "ever_found": true
  },
  "W-AP-31": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "W-AP-32": {
@@ -4656,7 +4656,7 @@
   "ever_found": true
  },
  "WSRC-1024": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-1025": {
