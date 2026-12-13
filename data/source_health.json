@@ -109,7 +109,7 @@
  },
  "WSRC-1528": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-1529": {
   "refused": 0,
@@ -5600,8 +5600,12 @@
   "ever_found": true
  },
  "WSRC-0536": {
-  "refused": 2,
-  "ever_found": false
+  "refused": 3,
+  "ever_found": false,
+  "removed": true,
+  "removed_on": "2026-12-13",
+  "name": "Drug Law Enforcement Unit (YKAN)",
+  "domain": "police.gov.cy"
  },
  "WSRC-0537": {
   "refused": 0,
@@ -6005,7 +6009,7 @@
  },
  "WSRC-0594": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0595": {
   "refused": 0,
@@ -6044,7 +6048,7 @@
   "ever_found": true
  },
  "WSRC-0471": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-0467": {
