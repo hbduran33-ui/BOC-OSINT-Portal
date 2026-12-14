@@ -303,7 +303,7 @@ WSRC-0275,Daily News Botswana,Botswana,East & Southern Africa,English,National m
 WSRC-0276,Mmegi Online,Botswana,East & Southern Africa,English,National media (other countries),mmegi.bw,RDIPP OSINT register,,Live,False,C · Established national media,4,0,2026-12-13T01:12+08:00
 WSRC-0278,The Voice Botswana,Botswana,East & Southern Africa,English,National media (other countries),thevoicebw.com,RDIPP OSINT register,,Live,False,C · Established national media,2,0,2026-12-13T01:12+08:00
 WSRC-1106,Agência Brasil,Brazil,South America,Portuguese,Foreign government & international body,agenciabrasil.ebc.com.br,RDIPP OSINT register,,Live,False,A · Official,231,7,2026-12-13T01:12+08:00
-WSRC-1107,Receita Federal do Brasil (Customs),Brazil,South America,Portuguese,Foreign government & international body,gov.br,RDIPP OSINT register,,Live,False,A · Official,437,29,2026-12-14T13:51+08:00
+WSRC-1107,Receita Federal do Brasil (Customs),Brazil,South America,Portuguese,Foreign government & international body,gov.br,RDIPP OSINT register,,Live,False,A · Official,437,28,2026-12-14T13:51+08:00
 WSRC-1108,Agência Pública,Brazil,South America,Portuguese,"Regional, investigative & specialist media",apublica.org,RDIPP OSINT register,,Live,False,D · Regional / specialist,6,0,2026-12-13T01:12+08:00
 WSRC-1109,Folha de S.Paulo,Brazil,South America,Portuguese,National media (other countries),folha.uol.com.br,RDIPP OSINT register,,Live,False,C · Established national media,352,1,2026-12-13T01:12+08:00
 WSRC-1110,G1 (Globo),Brazil,South America,Portuguese,National media (other countries),g1.globo.com,RDIPP OSINT register,,Live,False,C · Established national media,450,81,2026-12-13T01:12+08:00
@@ -314,7 +314,7 @@ TERR-VG-04,BVI Beacon,British Virgin Islands,Other / Territory,English,National 
 TERR-VG-03,Virgin Islands News Online (VINO),British Virgin Islands,Other / Territory,English,National media (other countries),virginislandsnewsonline.com,RDIPP OSINT register,,Live,False,C · Established national media,2,0,2026-12-13T01:12+08:00
 WSRC-1422,Narcotics Control Bureau (NCB Brunei),Brunei,Southeast Asia,"Malay, English",Foreign government & international body,narcotics.gov.bn,RDIPP OSINT register,https://www.narcotics.gov.bn/feed/,Live (RSS),False,A · Official,40,0,2026-12-13T01:12+08:00
 WSRC-1428,The Scoop,Brunei,Southeast Asia,English,"Regional, investigative & specialist media",thescoop.co,RDIPP OSINT register,https://thescoop.co/feed/,Live (RSS),False,D · Regional / specialist,40,0,2026-12-13T01:12+08:00
-WSRC-1425,Borneo Bulletin,Brunei,Southeast Asia,English,National media (other countries),borneobulletin.com.bn,RDIPP OSINT register,,Live,False,C · Established national media,387,36,2026-12-13T01:12+08:00
+WSRC-1425,Borneo Bulletin,Brunei,Southeast Asia,English,National media (other countries),borneobulletin.com.bn,RDIPP OSINT register,,Live,False,C · Established national media,387,35,2026-12-13T01:12+08:00
 WSRC-1426,Media Permata,Brunei,Southeast Asia,Malay,National media (other countries),mediapermata.com.bn,RDIPP OSINT register,,Live,False,C · Established national media,294,0,2026-12-13T01:12+08:00
 WSRC-1427,Pelita Brunei,Brunei,Southeast Asia,Malay,National media (other countries),pelitabrunei.gov.bn,RDIPP OSINT register,,Live,False,C · Established national media,5,0,2026-12-13T01:12+08:00
 WSRC-0659,GDBOP Bulgaria,Bulgaria,Europe,"Bulgarian, English",Foreign government & international body,mvr.bg,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-13T01:12+08:00
