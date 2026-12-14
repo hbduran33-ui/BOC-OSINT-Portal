@@ -23458,6 +23458,21 @@
    "reputation": "C · Established national media",
    "origin": "RDIPP OSINT register",
    "rotate": true
+  },
+  {
+   "id": "WLD-CA-GOV",
+   "name": "Government of Canada news (CBSA, RCMP)",
+   "country": "Canada",
+   "region": "North America",
+   "type": "Foreign government & international body",
+   "category": "Official Customs",
+   "language": "English",
+   "domain": "canada.ca",
+   "feeds": [],
+   "ph_context": false,
+   "reputation": "A · Official",
+   "origin": "RMO list",
+   "rotate": true
   }
  ],
  "topic_queries": [
@@ -23850,5 +23865,14 @@
    ]
   ]
  },
- "_removed_note": "Removed: customs.gov.ph (BOC website refuses automated access and is not in Google's news index; BOC seizures are captured from media reports). Sources found refusing access on 3 updates in a row, with nothing ever found for them through the news index, are dropped automatically (data/source_health.json)."
+ "_removed_note": "Removed: customs.gov.ph (BOC website refuses automated access and is not in Google's news index; BOC seizures are captured from media reports). Sources found refusing access on 3 updates in a row, with nothing ever found for them through the news index, are dropped automatically (data/source_health.json).",
+ "ph_bound_queries": [
+  "\"destined for the Philippines\" seized",
+  "\"bound for the Philippines\" seized",
+  "\"bound for Manila\" seized",
+  "\"shipment to the Philippines\" seized",
+  "\"en route to the Philippines\" seized",
+  "\"destined for Manila\" drugs",
+  "export \"to the Philippines\" customs seized"
+ ]
 }

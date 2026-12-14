@@ -61,6 +61,14 @@ TIER = {"Philippine government agency": 0, "Foreign government & international b
 SCOPES = ("Philippines", "From the Philippines", "World")
 
 # Official government domains anywhere in the world are accepted automatically.
+OFFICIAL_PORTALS = {"canada.ca", "rcmp.ca", "zoll.de", "bka.de", "government.nl", "politie.nl", "om.nl", "fiod.nl",
+                    "belastingdienst.nl", "police.uk", "unodc.org", "wcoomd.org", "interpol.int", "europol.europa.eu",
+                    "customs.govt.nz", "police.govt.nz", "abf.gov.au", "afp.gov.au", "cbp.gov", "dea.gov", "justice.gov", "ice.gov"}
+def is_portal(domain):
+    d = domain.lower().removeprefix("www.")
+    return any(d == p or d.endswith("." + p) for p in OFFICIAL_PORTALS)
+
+
 GOV_RE = re.compile(r"(^|\.)(gov|go|gob|gouv|govt|gv|government|mil)\.[a-z]{2}$|\.(gov|mil|int)$|\.europa\.eu$|\.gc\.ca$|\.admin\.ch$|(^|\.)gov\.uk$")
 TLD_COUNTRY = {"ph": "Philippines", "uk": "United Kingdom", "au": "Australia", "nz": "New Zealand", "ca": "Canada",
                "in": "India", "my": "Malaysia", "sg": "Singapore", "hk": "Hong Kong", "id": "Indonesia", "th": "Thailand",
@@ -120,7 +128,7 @@ def match_source(domain, sources, auto):
                 best = s
     if best:
         return best
-    if domain and GOV_RE.search(domain):
+    if domain and (GOV_RE.search(domain) or is_portal(domain)):
         if domain not in auto:
             tld = domain.rsplit(".", 1)[-1]
             country = TLD_COUNTRY.get(tld, "United States" if tld in ("gov", "mil") else "International")
@@ -470,9 +478,10 @@ def update_health(cfg, status, prev_rows):
     return removed_now
 
 
-def collect(cfg, fixtures=None, window=None, deadline=None):
+def collect(cfg, fixtures=None, window=None, deadline=None, only=None):
     """window=(after, before) ISO dates for a historical month; None = latest news.
-    deadline = time.monotonic() value after which remaining queries are skipped."""
+    deadline = time.monotonic() value after which remaining queries are skipped.
+    only = list of queries: run just these (all editions) - used to search past months for newly added queries."""
     sources = active_sources(cfg) if not fixtures else cfg["sources"]
     ph_t = f"after:{window[0]} before:{window[1]}" if window else "when:3d"
     world_t = f"after:{window[0]} before:{window[1]}" if window else "when:1d"
@@ -481,29 +490,33 @@ def collect(cfg, fixtures=None, window=None, deadline=None):
     status = {s["id"]: {"feed_status": [], "articles": 0} for s in sources}
     candidates = []
     jobs = []  # (kind, url, source_or_None)
-    for s in sources:
+    if only:
+        for ed in world_editions:
+            for q in only:
+                jobs.append(("gnews-origin", gnews(f"{q} {ph_t}", ed), None))
+    for s in ([] if only else sources):
         if not window and not s.get("rotate"):
             for f in s.get("feeds", []):
                 jobs.append(("feed", f, s))
         if s.get("ph_context"):
             q = f'site:{s["domain"]} (seized OR seizes OR intercepted OR smuggled OR confiscated OR nabbed OR foiled) {ph_t}'
             jobs.append(("gnews-site", gnews(q, PH_EDITION), s))
-    for q in cfg.get("topic_queries", []):
+    for q in ([] if only else cfg.get("topic_queries", [])):
         jobs.append(("gnews-topic", gnews(f"{q} {ph_t}", PH_EDITION), None))
     full = set(cfg.get("full_world_editions", [])) if not window else None
-    for ed in world_editions:
-        for q in cfg.get("ph_origin_queries", []):
+    for ed in ([] if only else world_editions):
+        for q in cfg.get("ph_origin_queries", []) + (cfg.get("ph_bound_queries", []) if (full is None or ed[1] in full) else []):
             jobs.append(("gnews-origin", gnews(f"{q} {ph_t}", ed), None))
         wq = cfg.get("world_queries", []) if (full is None or ed[1] in full) else cfg.get("core_world_queries", cfg.get("world_queries", []))
         for q in wq:
             jobs.append(("gnews-world", gnews(f"{q} {world_t}", ed), None))
     langs = cfg.get("languages", {})
     # Local-language searches (Spanish, Portuguese, French, Arabic, Chinese ...)
-    for lang, (hl, gl, ceid, _terms, qs) in langs.items():
+    for lang, (hl, gl, ceid, _terms, qs) in ({} if only else langs).items():
         for q in qs:
             jobs.append(("gnews-world", gnews(f"{q} {world_t if not window else ph_t}", [hl, gl, ceid]), None))
     # Rotating per-source searches: every worldwide source is visited in turn, a slice per run.
-    if not window and not fixtures:
+    if not window and not fixtures and not only:
         pool = [s for s in sources if s.get("rotate")]
         n = int(cfg.get("rotation_per_run", 180))
         rot = load_json(DATA / "rotation_state.json", {"pos": 0})
@@ -684,7 +697,7 @@ def stamp_reputation(store, cfg):
     def of(domain):
         if domain in rep:
             return rep[domain]
-        return "A · Official" if GOV_RE.search(domain or "") else ""
+        return "A · Official" if (GOV_RE.search(domain or "") or is_portal(domain or "")) else ""
     for r in store:
         r["source_rep"] = of(r.get("source_domain"))
         for x in r.get("also_reported_by", []):
@@ -939,8 +952,27 @@ def backfill(cfg, store, rates, years, minutes):
         log(f"  {mo}: {len(cands)} items, {len(new)} seizure reports, new events {got}")
         if finished:
             done.add(mo)
+    # Queries added later (e.g. "bound for the Philippines") are also run over months already searched.
+    extra = [q for q in cfg.get("ph_bound_queries", []) if q not in state.get("extra_queries_done", {}).get("_queries", [])]
+    xdone = set(state.get("extra_queries_done", {}).get("months", [])) if not extra else set()
+    xq = cfg.get("ph_bound_queries", [])
+    for mo in [m_ for m_ in months if m_ in done and m_ not in xdone]:
+        if time.monotonic() > deadline - 60 or not xq:
+            break
+        y, m = int(mo[:4]), int(mo[5:])
+        after, before = f"{mo}-01", f"{y + (m == 12):04d}-{(m % 12) + 1:02d}-01"
+        cands, _, _, finished = collect(cfg, window=(after, before), deadline=deadline, only=xq)
+        new = build_records(cands, rates, min_date=first)
+        got = merge_into(store, new)
+        for k in added:
+            added[k] += got[k]
+        log(f"  {mo} (new PH-bound searches): {len(cands)} items, new events {got}")
+        if finished:
+            xdone.add(mo)
     state = {"done": sorted(done, reverse=True), "months_total": len(months),
-             "months_done": len([mo for mo in months if mo in done]), "updated": now_pht().isoformat(timespec="minutes")}
+             "months_done": len([mo for mo in months if mo in done]), "updated": now_pht().isoformat(timespec="minutes"),
+             "extra_queries_done": {"_queries": xq, "months": sorted(xdone, reverse=True)},
+             "extra_complete": all(m_ in xdone for m_ in months)}
     save_json(DATA / "backfill_state.json", state)
     return added, state
 
@@ -963,7 +995,7 @@ def main():
     if args.backfill_only:
         st = load_json(DATA / "backfill_state.json", {})
         mode = "backfill"
-        if st.get("months_total") and st.get("months_done", 0) >= st["months_total"]:
+        if st.get("months_total") and st.get("months_done", 0) >= st["months_total"] and st.get("extra_complete"):
             log("Backfill complete; this hourly run only reads articles to fill missing values and quantities.")
             ENRICH["minutes"] = RUN_BUDGET_MIN - 2
         else:
