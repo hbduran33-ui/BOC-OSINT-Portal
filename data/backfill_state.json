@@ -39,5 +39,37 @@
  ],
  "months_total": 36,
  "months_done": 36,
- "updated": "2026-12-15T01:44+08:00"
+ "updated": "2026-12-15T08:31+08:00",
+ "extra_queries_done": {
+  "_queries": [
+   "\"destined for the Philippines\" seized",
+   "\"bound for the Philippines\" seized",
+   "\"bound for Manila\" seized",
+   "\"shipment to the Philippines\" seized",
+   "\"en route to the Philippines\" seized",
+   "\"destined for Manila\" drugs",
+   "export \"to the Philippines\" customs seized"
+  ],
+  "months": [
+   "2026-11",
+   "2026-10",
+   "2026-09",
+   "2026-08",
+   "2026-07",
+   "2026-06",
+   "2026-05",
+   "2026-04",
+   "2026-03",
+   "2026-02",
+   "2026-01",
+   "2025-12",
+   "2025-11",
+   "2025-10",
+   "2025-09",
+   "2025-08",
+   "2025-07",
+   "2025-06"
+  ]
+ },
+ "extra_complete": false
 }
