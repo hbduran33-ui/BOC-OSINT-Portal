@@ -36,7 +36,7 @@
   "ever_found": false
  },
  "PH-GOV-11": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "PH-GOV-12": {
@@ -3049,7 +3049,7 @@
  },
  "WSRC-0372": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0373": {
   "refused": 0,
@@ -3197,7 +3197,7 @@
  },
  "WSRC-1132": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-1133": {
   "refused": 0,
@@ -3205,7 +3205,7 @@
  },
  "WSRC-0567": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0568": {
   "refused": 0,
@@ -3372,7 +3372,7 @@
   "ever_found": true
  },
  "WSRC-1345": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": false
  },
  "WSRC-1346": {
@@ -3424,7 +3424,7 @@
   "ever_found": true
  },
  "WSRC-1432": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": false
  },
  "WSRC-1433": {
@@ -3456,7 +3456,7 @@
   "ever_found": true
  },
  "WSRC-1595": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-1596": {
@@ -3521,7 +3521,7 @@
  },
  "WSRC-0869": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0870": {
   "refused": 0,
@@ -6092,6 +6092,10 @@
   "ever_found": true
  },
  "WSRC-1523": {
+  "refused": 0,
+  "ever_found": true
+ },
+ "WLD-CA-GOV": {
   "refused": 0,
   "ever_found": true
  }
