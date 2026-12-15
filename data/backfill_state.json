@@ -39,7 +39,7 @@
  ],
  "months_total": 36,
  "months_done": 36,
- "updated": "2026-12-15T08:54+08:00",
+ "updated": "2026-12-15T11:07+08:00",
  "extra_queries_done": {
   "_queries": [
    "\"destined for the Philippines\" seized",
@@ -84,8 +84,10 @@
    "2024-05",
    "2024-04",
    "2024-03",
-   "2024-02"
+   "2024-02",
+   "2024-01",
+   "2023-12"
   ]
  },
- "extra_complete": false
+ "extra_complete": true
 }
