@@ -23468,11 +23468,15 @@
    "category": "Official Customs",
    "language": "English",
    "domain": "canada.ca",
-   "feeds": [],
+   "feeds": [
+    "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=canadaborderservicesagency&sort=publishedDate&orderBy=desc&pick=1000&format=atom&atomtitle=CBSA",
+    "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=royalcanadianmountedpolice&sort=publishedDate&orderBy=desc&pick=300&format=atom&atomtitle=RCMP"
+   ],
    "ph_context": false,
    "reputation": "A · Official",
    "origin": "RMO list",
-   "rotate": true
+   "rotate": false,
+   "history_feed": true
   }
  ],
  "topic_queries": [
@@ -23654,7 +23658,20 @@
   "VND": 3.9e-05,
   "PKR": 0.0036,
   "BRL": 0.18,
-  "GHS": 0.065
+  "GHS": 0.065,
+  "JMD": 0.0064,
+  "TTD": 0.147,
+  "FJD": 0.44,
+  "BND": 0.74,
+  "NAD": 0.054,
+  "BBD": 0.5,
+  "BZD": 0.5,
+  "GYD": 0.0048,
+  "LKR": 0.0033,
+  "NPR": 0.0074,
+  "MUR": 0.022,
+  "SCR": 0.073,
+  "BDT": 0.0082
  },
  "retention_years": 3,
  "_retention_note": "Records whose seizure date is older than retention_years are deleted automatically on every run.",

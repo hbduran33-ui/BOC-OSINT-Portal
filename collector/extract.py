@@ -10,18 +10,18 @@ import re
 # earliest in the headline wins; the summary is the fallback.
 # --------------------------------------------------------------------------
 CATEGORIES = [
-    ("Illegal drugs", r"\bdadah\b|\bin drugs\b|drug smuggling|drug trafficking|drugs? haul|drugs? bust|drugs worth|worth of drugs|seiz\w* (?:\w+ ){0,3}drugs\b|cocaina|eroina|hashish|hachís|haxixe|kokaina|كبتاجون|كبتاغون|captagon|حبوب مخدرة|أقراص مخدرة|cocaína|cocaïne|kokain|kokaina|marihuana|maconha|heroína|héroïne|metanfetamina|méthamphétamine|stupéfiant|estupefaciente|\bsabu\b|ganja|narkoba|ma túy|毒品|冰毒|可卡因|大麻|海洛因|覚醒剤|コカイン|麻薬|마약|필로폰|코카인|مخدرات|كوكايين|حشيش|наркотик|кокаин|героин|uyuşturucu|Drogen|\bdroga\b|stupefacent|ยาเสพติด|ยาบ้า|ไอซ์|shabu|methamphetamine|\bmeth\b|\bice\b(?= (?:drug|haul|worth|shipment))|fentanyl|opioids?|opium|captagon|tramadol|\bkhat\b|hashish|\bhash\b|cannabis resin|\bcrack\b|\bLSD\b|\bGHB\b|amphetamines?|yaba|stimulants?|psychotropic|prohibited drugs?|banned drugs?|illegal substances?|controlled substances?|heroine?\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
-    ("Vapes & e-cigarettes", r"vapeador|cigarro eletrônico|cigarette électronique|rokok elektrik|thuốc lá điện tử|電子煙|电子烟|전자담배|электронн\w* сигарет|elektronik sigara|\bvapes?\b|vaping|e-cigarettes?|vaporized nicotine|vape products?"),
-    ("Cigarettes & tobacco", r"cigarrillos|tabaco|cigarros|cigarettes de contrebande|\btabac\b|\brokok\b|thuốc lá|香菸|香烟|卷烟|たばこ|담배|سجائر|تبغ|сигарет|\bsigara\b|sigaretten|Zigaretten|sigarette|บุหรี่|cigarettes?|cigars?\b|cigarillos?|tobacco|\breams?\b|\bsigarilyo"),
-    ("Agricultural & food products", r"\brice\b|\bsugar\b|onions?|carrots?|garlic|mackerel|frozen (?:meat|fish|chicken|pork|food|agri)|\bpork\b|chicken|\bbeef\b|\bmeat\b|vegetables?|agri(?:cultural)?\b|agri-|fruits?|potato(?:es)?|ginger|food products?|\bfish\b|seafood"),
-    ("Fuel & petroleum", r"combustible|gasolina|diésel|combustível|carburant|\bBBM\b|solar ilegal|xăng|燃油|柴油|軽油|유류|وقود|топлив|akaryakıt|brandstof|Kraftstoff|carburante|น้ำมันเถื่อน|\bfuel\b|diesel|gasoline|petroleum|\bLPG\b|oil smuggling"),
+    ("Illegal drugs", r"\bsyabu\b|hydroponic|\bweed\b|etomidate|\bK2\b|kratom|\bbhang\b|charas|\byaba\b|\bdadah\b|\bin drugs\b|drug smuggling|drug trafficking|drugs? haul|drugs? bust|drugs worth|worth of drugs|seiz\w* (?:\w+ ){0,3}drugs\b|cocaina|eroina|hashish|hachís|haxixe|kokaina|كبتاجون|كبتاغون|captagon|حبوب مخدرة|أقراص مخدرة|cocaína|cocaïne|kokain|kokaina|marihuana|maconha|heroína|héroïne|metanfetamina|méthamphétamine|stupéfiant|estupefaciente|\bsabu\b|ganja|narkoba|ma túy|毒品|冰毒|可卡因|大麻|海洛因|覚醒剤|コカイン|麻薬|마약|필로폰|코카인|مخدرات|كوكايين|حشيش|наркотик|кокаин|героин|uyuşturucu|Drogen|\bdroga\b|stupefacent|ยาเสพติด|ยาบ้า|ไอซ์|shabu|methamphetamine|\bmeth\b|\bice\b(?= (?:drug|haul|worth|shipment))|fentanyl|opioids?|opium|captagon|tramadol|\bkhat\b|hashish|\bhash\b|cannabis resin|\bcrack\b|\bLSD\b|\bGHB\b|amphetamines?|yaba|stimulants?|psychotropic|prohibited drugs?|banned drugs?|illegal substances?|controlled substances?|heroine?\b|cocaine|marijuana|\bkush\b|cannabis|ecstasy|\bmdma\b|ketamine|heroin|party drugs?|illegal drugs?|dangerous drugs?|illicit drugs?|narcotics?|\bdrugs? (?:shipment|haul|bust)"),
+    ("Vapes & e-cigarettes", r"vaporis|vaporiz|vapeador|cigarro eletrônico|cigarette électronique|rokok elektrik|thuốc lá điện tử|電子煙|电子烟|전자담배|электронн\w* сигарет|elektronik sigara|\bvapes?\b|vaping|e-cigarettes?|vaporized nicotine|vape products?"),
+    ("Cigarettes & tobacco", r"\bciggies?\b|\bcigs?\b|kretek|\bbidis?\b|chewing tobacco|shisha|\bhookah\b|cigarrillos|tabaco|cigarros|cigarettes de contrebande|\btabac\b|\brokok\b|thuốc lá|香菸|香烟|卷烟|たばこ|담배|سجائر|تبغ|сигарет|\bsigara\b|sigaretten|Zigaretten|sigarette|บุหรี่|cigarettes?|cigars?\b|cigarillos?|tobacco|\breams?\b|\bsigarilyo"),
+    ("Agricultural & food products", r"\bfood\b|foodstuffs?|areca|betel|poppy seeds|kendu|cocoa|cacao|coffee|\bgarlic\b|\bmeat\b|\bchicken\b|\bpork\b|\bbeef\b|frozen fish|\bfruits?\b|vegetables|\bcarrots?\b|potatoes|\bcattle\b|livestock|\bgoats?\b|\bcows?\b|\brice\b|\bsugar\b|onions?|carrots?|garlic|mackerel|frozen (?:meat|fish|chicken|pork|food|agri)|\bpork\b|chicken|\bbeef\b|\bmeat\b|vegetables?|agri(?:cultural)?\b|agri-|fruits?|potato(?:es)?|ginger|food products?|\bfish\b|seafood"),
+    ("Fuel & petroleum", r"\bpetrol\b|\bPMS\b|\bdiesel\b|kerosene|\bLPG\b|smuggled oil|combustible|gasolina|diésel|combustível|carburant|\bBBM\b|solar ilegal|xăng|燃油|柴油|軽油|유류|وقود|топлив|akaryakıt|brandstof|Kraftstoff|carburante|น้ำมันเถื่อน|\bfuel\b|diesel|gasoline|petroleum|\bLPG\b|oil smuggling"),
     ("Counterfeit & IPR goods", r"falsificad|piratería|contrefaçon|contrefait|barang palsu|hàng giả|仿冒|假冒|偽物|위조|مقلد|контрафакт|sahte|namaak|Fälschung|contraffa|สินค้าปลอม|counterfeit|\bfake\b|imitation|\bIPR\b|knock-?offs?|pirated"),
-    ("Firearms & explosives", r"armas de fuego|\barmas\b|armes|senjata api|vũ khí|槍|枪|銃|총기|أسلحة|оружи|\bsilah|wapens|Waffen|\barmi\b|อาวุธปืน|firearms?|\bguns?\b|rifles?|pistols?|ammunition|explosives?|bullets|grenades?"),
-    ("Wildlife & natural resources", r"marfim|marfil|ivoire|pangolín|pangolim|trenggiling|tê tê|ngà voi|象牙|穿山甲|عاج|слонов\w* кост|fildişi|ivoor|Elfenbein|avorio|งาช้าง|นอแรด|vida silvestre|fauna silvestre|faune sauvage|satwa liar|動物|野生動物|wildlife|endangered|pangolin|turtles?|tortoises?|\bbirds?\b|reptiles?|ivory|lumber|timber|\blogs\b|corals?|sea cucumbers?|CITES|exotic animals?|giant clams?"),
-    ("Currency & precious metals", r"divisas|efectivo|dinero en efectivo|dinheiro|espèces|devises|uang tunai|ngoại tệ|現金|现金|외화|عملات|валют|döviz|contant geld|Bargeld|contanti|\boro\b|\bouro\b|emas|vàng|黃金|黄金|金塊|금괴|ذهب|золот|altın|goud|\bGold\b|undeclared (?:cash|money|currency|dollars)|foreign currency|\bcash\b|\bgold\b|jewel(?:ry|lery)"),
-    ("Vehicles & machinery", r"vehicles?|luxury cars?|motorcycles?|\bcars\b|heavy equipment"),
-    ("Pharmaceuticals & chemicals", r"pharmaceutical|medicines?|unregistered drugs|precursor|chemicals?"),
-    ("General merchandise & misdeclared goods", r"used clothing|ukay|general merchandise|assorted goods|electronics?|misdeclared|undeclared goods|smuggled goods|contraband"),
+    ("Firearms & explosives", r"firecrackers?|fireworks|armas de fuego|\barmas\b|armes|senjata api|vũ khí|槍|枪|銃|총기|أسلحة|оружи|\bsilah|wapens|Waffen|\barmi\b|อาวุธปืน|firearms?|\bguns?\b|rifles?|pistols?|ammunition|explosives?|bullets|grenades?"),
+    ("Wildlife & natural resources", r"leopard|tigers?\b|tigress|tarantulas?|parrots?|snake venom|\bvenom\b|\beels?\b|turtles?|tortoises?|lizards?|corals?|shark fins?|sea cucumbers?|\bsnakes?\b|vipers?|monkeys?|orangutans?|rosewood|sandalwood|red sanders|marfim|marfil|ivoire|pangolín|pangolim|trenggiling|tê tê|ngà voi|象牙|穿山甲|عاج|слонов\w* кост|fildişi|ivoor|Elfenbein|avorio|งาช้าง|นอแรด|vida silvestre|fauna silvestre|faune sauvage|satwa liar|動物|野生動物|wildlife|endangered|pangolin|turtles?|tortoises?|\bbirds?\b|reptiles?|ivory|lumber|timber|\blogs\b|corals?|sea cucumbers?|CITES|exotic animals?|giant clams?"),
+    ("Currency & precious metals", r"counterfeit currency|fake currency|banknotes|divisas|efectivo|dinero en efectivo|dinheiro|espèces|devises|uang tunai|ngoại tệ|現金|现金|외화|عملات|валют|döviz|contant geld|Bargeld|contanti|\boro\b|\bouro\b|emas|vàng|黃金|黄金|金塊|금괴|ذهب|золот|altın|goud|\bGold\b|undeclared (?:cash|money|currency|dollars)|foreign currency|\bcash\b|\bgold\b|jewel(?:ry|lery)"),
+    ("Vehicles & machinery", r"motorcycle parts|vehicles?|luxury cars?|motorcycles?|\bcars\b|heavy equipment"),
+    ("Pharmaceuticals & chemicals", r"medications?|unlicensed medic|cyanide|precursors?|steroids|pharmaceutical|medicines?|unregistered drugs|precursor|chemicals?"),
+    ("General merchandise & misdeclared goods", r"smartphones|gadgets|game cards|trading cards|textiles|garments|cosmetics|liquor|\bwine\b|\bbeer\b|artifacts|antiquities|\bAI chips?\b|semiconductors?|e-waste|electronic waste|used clothing|ukay|general merchandise|assorted goods|electronics?|misdeclared|undeclared goods|smuggled goods|contraband"),
 ]
 CATEGORIES_RE = [(name, re.compile(rx, re.I)) for name, rx in CATEGORIES]
 
@@ -296,14 +296,19 @@ CONVEYANCE_RE = [(n, re.compile(rx, re.I)) for n, rx in CONVEYANCE]
 
 SEIZURE_RE = re.compile(r"incaut|decomis|aseguran|aseguró|asegura\b|interceptan|confiscan|apreend|apreensão|apreensões|saisi|saisie|confisqu|disita|menyita|penyitaan|digagalkan|menggagalkan|gagalkan|amankan|diamankan|dirampas|merampas|rampasan|thu giữ|tịch thu|bắt giữ|phát hiện|查獲|查获|緝獲|缉获|截獲|截获|檢獲|检获|起獲|起获|沒收|没收|押収|摘発|적발|압수|ضبط|حجز|مصادرة|إحباط|изъял|изъят|изъяти|задержан|пресечен|ele geçir|yakalandı|el konuldu|onderschept|in beslag|beslaglegging|aangetroffen|beschlagnahm|sichergestellt|abgefangen|stellt\b.{0,60}\bsicher\b|stellen\b.{0,60}\bsicher\b|Sicherstellung|sequestr|intercettat|ยึด|จับกุม|seiz|confiscat|intercept|\bnab|haul|foil|\bbust|recover|nasabat|kumpiska|apprehen|forfeit|thwart|uncover|\bfinds?\b|\bfound\b|discover|offload|detect|\bcaught\b|\braid", re.I)
 ARREST_RE = re.compile(r"arrest|nabbed|detained|charged", re.I)
+GEOPOLITICS_RE = re.compile(r"Ayungin|Scarborough|West Philippine Sea|South China Sea|Second Thomas|resupply mission|Spratly", re.I)
 EXCLUDE_RE = re.compile(r"destroy|destruction|condemn|disposal|auction|\bburn|incinerat|donat|distribut", re.I)
 COURT_RE = re.compile(r"\bcourt\b|\btrial\b|convict|sentenc|\bjailed\b|\bacquit|\bverdict|\bappeal|\bplead|\bguilty\b|\bindict|\bextradit|\bICC\b", re.I)
-NOT_A_SEIZURE_RE = re.compile(r"\bvows?\b|\bwarns?\b|\burges?\b|\bplans?\b|\bseeks?\b|\beyes\b|\bintensif|crackdown|\bcampaign|\bdrive\b|"
+# Follow-up stories about an earlier seizure: dropped even when they mention "seized" / "intercepted".
+FOLLOW_UP_RE = re.compile(r"\bno charges\b|\b(?:one|two|\d+) (?:week|month)s? after\b|\bnot linked\b|\bwatched after\b|\brevok|permit (?:cancel|revok)|cancel\w* (?:\w+ ){0,3}permit|\bthis time\b|"
+                          r"\bbefore seizure\b|(?:orders?|begins?|launch\w*|opens?|starts?)\s+(?:an?\s+)?(?:\w+\s+)?probe\b|\bprobe (?:underway|launched)\b|^\W*(?:\w+\s+){0,2}probe into\b|\bcompensation\b|\bhands? over seized\b|"
+                          r"\bto distribute seized\b|\bstore and maintain\b", re.I)
+NOT_A_SEIZURE_RE = re.compile(r"fake (?:\w+ )?identit|identity fraud|\bimpersonat|\bvows?\b|\bwarns?\b|\burges?\b|\bplans?\b|\bseeks?\b|\beyes\b|\bintensif|crackdown|\bcampaign|\bdrive\b|"
                               r"\bregrets?\b|\blaments?\b|\breacts?\b|\bdenies\b|\bdeny\b|\bcondemns?\b|\bslams?\b|\bprobe[ds]?\b|\bprobing\b|investigat|\blinked to\b.*\bprobed?\b|"
                               r"\btrial\b|\bcourt\b|\bICC\b|\bprobe\b|\bhearing\b|\bsenate\b|\bsenator|\bcongress|\bbill\b|\blaw\b|"
                               r"sentenc|convict|\bjail|acquit|\bverdict|\bappeal|\bpolicy|\bmeasures?\b|\bguidelines?\b|"
                               r"\bwebinar|\bforum\b|\bsummit|\bMOU\b|\bMOA\b|\bpartnership|\btraining\b|\bworkshop|\binterview|\bopinion|\beditorial|\bcolumn\b", re.I)
-SUMMARY_RE = re.compile(r"\bin 20\d\d\b(?! (?:operation|raid))|this year|so far|since january|year-to-date|\bytd\b|first (?:quarter|half|semester)|in \d+ years|record[- ]high|total seizures?|\bannual\b|accomplishments?", re.I)
+SUMMARY_RE = re.compile(r"\bin (?:January|February|March|April|May|June|July|August|September|October|November|December)(?: 20\d\d)?\W*$|\b(?:last|past) (?:month|week|\d+ (?:days|weeks|months))\b|delivering results|announces? record|\bHow (?:\w+ ){0,3}helped smuggle\b|since the (?:start|beginning)|this summer|this (?:fiscal )?year|\bFY ?\d|fiscal year|\breports? (?:shows?|reveals?)\b|as (?:\w+ )?(?:busts|seizures) (?:jump|rise|surge|soar)|bringing (?:\w+ ){0,4}to\b|most seizures|raps vs \d{2,}|against \d{3,} |\d{3,} (?:people|persons|suspects) (?:arrested|charged)|last year|vorig jaar|l'an dernier|l'année dernière|el año pasado|ano passado|neared \d|record (?:year|high)|\bin 20\d\d\b(?! (?:operation|raid))|this year|so far|since january|year-to-date|\bytd\b|first (?:quarter|half|semester)|in \d+ years|record[- ]high|total seizures?|\bannual\b|accomplishments?", re.I)
 
 
 def first_match(regex_list, text):
@@ -319,10 +324,18 @@ def first_match(regex_list, text):
 GENERAL = "General merchandise & misdeclared goods"
 
 
+# Broad words, used only when no specific commodity is named ("Over 6 kg drugs seized", "seize cash").
+CATEGORY_HINTS = [(c, re.compile(rx, re.I)) for c, rx in [('Illegal drugs', '\\bdrugs?\\b|narcotics?|psychotropic'), ('Currency & precious metals', '\\bcash\\b|\\bgold\\b|\\bsilver\\b'), ('Vehicles & machinery', '\\bdrones?\\b|spare parts|auto parts'), ('Pharmaceuticals & chemicals', 'chemicals?|\\bpills\\b(?! of)'), ('Wildlife & natural resources', '\\bskins?\\b|\\bhides?\\b|\\blogs?\\b|\\bbirds?\\b|timber'), ('General merchandise & misdeclared goods', '\\bphones?\\b|electronics?|consumer goods|alcohol'), ('Fuel & petroleum', '\\boil\\b(?= (?:tanker|smuggl|worth))')]]
+
+
 def category(title, summary=""):
     specific = [c for c in CATEGORIES_RE if c[0] != GENERAL]
     for text in (title, summary):
         hit = first_match(specific, text)
+        if hit:
+            return hit
+    for text in (title, summary):
+        hit = first_match(CATEGORY_HINTS, text)
         if hit:
             return hit
     if first_match([c for c in CATEGORIES_RE if c[0] == GENERAL], f"{title} {summary}"):
@@ -421,7 +434,7 @@ def conveyance(text):
 # collector/config/sources.json ("usd_rates") so they can be edited.
 # --------------------------------------------------------------------------
 _NUM = r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
-_MUL = r"\s*-?\s*((?i:billion|million|thousand|trillion|bilion|miliar|triliun|juta|ribu|mil|bn|mn|m|b|k|crore|lakh|bilyon|milyon))?(?![A-Za-z])"
+_MUL = r"\s*-?\s*((?i:billion|million|thousand|trillion|bilion|miliar|triliun|juta|ribu|mil|bn|mn|m|b|k|crore|cr|lakh|lac|bilyon|milyon))?(?![A-Za-z])"
 MONEY_PATTERNS = [
     ("USD", r"(?:US\$|USD\s?|U\.S\.\s?\$)" + _NUM + _MUL),
     ("AUD", r"(?:A\$|AU\$|AUD\s?)" + _NUM + _MUL), ("NZD", r"(?:NZ\$|NZD\s?)" + _NUM + _MUL),
@@ -437,15 +450,29 @@ MONEY_PATTERNS = [
     ("AED", r"(?:AED\s?|Dh\s?)" + _NUM + _MUL), ("AED", _NUM + _MUL + r"\s*dirhams?\b"),
     ("ZAR", _NUM + _MUL + r"\s*rand\b"), ("CNY", _NUM + _MUL + r"\s*yuan\b"), ("VND", _NUM + _MUL + r"\s*(?:dong|VND)\b"),
     ("PKR", r"PKR\s?" + _NUM + _MUL),
-    ("BRL", r"R\$\s?" + _NUM + _MUL), ("GHS", r"(?:GH₵\s?|GH¢\s?|GHS\s?|GHC\s?)" + _NUM + _MUL), ("GHS", _NUM + _MUL + r"\s*cedis?\b"),
+    ("BRL", r"R\$\s?" + _NUM + _MUL), ("BDT", r"(?:Tk\.?\s?|৳\s?|BDT\s?)" + _NUM + _MUL), ("GHS", r"(?:GH₵\s?|GH¢\s?|GHS\s?|GHC\s?)" + _NUM + _MUL), ("GHS", _NUM + _MUL + r"\s*cedis?\b"),
 ]
 MONEY_RE = [(cur, re.compile(r"(?<![A-Za-z])" + rx)) for cur, rx in MONEY_PATTERNS]
 # Amounts that are payments, not the value of the seized goods ("paid US$49,500 to book a jet").
 NOT_SEIZURE_VALUE_RE = re.compile(r"(?:\bpaid|\bpay(?:s|ing)?|\bbribes?|\bfined?|\bfines\b|\breward|\bbounty|\bfees?\b|\bbook(?:ing|ed)?\b|\bransom|\bbail|\bsalary|\bcost of)\W+(?:\w+\W+){0,3}$", re.I)
 DOLLAR_RE = re.compile(r"(?<![A-Z])\$\s?" + _NUM + _MUL)
+RUPEE_BY_COUNTRY = {"Pakistan": "PKR", "Sri Lanka": "LKR", "Nepal": "NPR", "Mauritius": "MUR", "Seychelles": "SCR"}
+COUNTRY_CANON = {"Hong Kong, China": "Hong Kong", "Hong Kong SAR": "Hong Kong", "Macao, China": "Macau", "Macao": "Macau",
+                 "Taiwan, China": "Taiwan", "Republic of Korea": "South Korea", "Korea": "South Korea", "Viet Nam": "Vietnam",
+                 "Türkiye": "Turkey", "Russian Federation": "Russia", "Czechia": "Czech Republic", "UAE": "United Arab Emirates",
+                 "USA": "United States", "UK": "United Kingdom", "Ivory Coast": "Côte d'Ivoire"}
+
+
+def canon_country(c):
+    """One name per country; regional labels (e.g. 'Regional (Europe)') are not a seizure country."""
+    c = COUNTRY_CANON.get(c or "", c or "")
+    return "" if c.startswith("Regional") or c in ("International", "Global") else c
+
+
 DOLLAR_BY_COUNTRY = {"Australia": "AUD", "New Zealand": "NZD", "Canada": "CAD", "Singapore": "SGD",
-                     "Hong Kong": "HKD", "Taiwan": "TWD"}
-MULT2 = dict(MULT, bn=1e9, mn=1e6, crore=1e7, lakh=1e5, trillion=1e12, bilion=1e9, miliar=1e9, triliun=1e12, juta=1e6, ribu=1e3, mil=1e6)
+                     "Hong Kong": "HKD", "Taiwan": "TWD", "Jamaica": "JMD", "Trinidad and Tobago": "TTD", "Fiji": "FJD",
+                     "Brunei": "BND", "Namibia": "NAD", "Barbados": "BBD", "Belize": "BZD", "Guyana": "GYD"}
+MULT2 = dict(MULT, bn=1e9, mn=1e6, crore=1e7, cr=1e7, lakh=1e5, lac=1e5, trillion=1e12, bilion=1e9, miliar=1e9, triliun=1e12, juta=1e6, ribu=1e3, mil=1e6)
 # "mil" means million in Malaysian/English news (RM100mil) but thousand in Spanish/Portuguese (R$ 300 mil).
 MIL_THOUSAND = {"BRL", "MXN", "ARS", "COP", "CLP", "PEN", "EUR"}
 
@@ -483,8 +510,8 @@ def money(title, summary="", ph_context=True, source_country=""):
 
 
 WORLD_AGENCIES = [
-    ("Customs / border agency", r"[Aa]duana|[Aa]lfândega|[Rr]eceita [Ff]ederal|[Dd]ouane|[Bb]ea [Cc]ukai|[Kk]astam|[Hh]ải quan|海關|海关|税関|세관|관세청|جمارك|[Тт]аможн|[Gg]ümrük|[Zz]oll\b|[Dd]ogana|[Gg]uardia di [Ff]inanza|ศุลกากร|[Cc]ustoms|Border Force|Border Protection|\bCBP\b|\bCBSA\b|\bABF\b|Border Guard|Revenue|\bHMRC\b|\bDRI\b|Bea Cukai"),
-    ("Police / drug agency", r"\bGOF\b|General Operations Force|\bPDRM\b|\bNACOC\b|[Pp]olic[ií]a|[Pp]olícia|[Pp]olizia|[Pp]olizei|[Pp]olitie|[Pp]olis|[Pp]olisi|công an|警方|警察|경찰|شرطة|[Пп]олици|[Пп]олиц|[Pp]olis\b|[Pp]olice|\bDEA\b|\bFBI\b|\bHSI\b|Narcotics|Drug Enforcement|\bNCB\b|\bCNB\b|\bNCA\b|Guardia Civil|Carabinieri|\bBNN\b|\bNDLEA\b|\bAADK\b|Anti-Narcotics|gendarmerie|Gendarmerie|Europol|Interpol|INTERPOL"),
+    ("Customs / border agency", r"\bRevenue officers?\b|Revenue Commissioners|\bDRI\b|Directorate of Revenue Intelligence|\bCBIC\b|\bBSF\b|Border Security Force|\bBGB\b|\bICA\b|\bFBR\b|\bZATCA\b|\bNCS\b|Nigeria Customs|\bKRA\b|\bSARS\b|Border Force|\bABF\b|\bCBSA\b|\bCBP\b|\bHMRC\b|\bC&ED\b|Excise|Guardia Civil|\bGNR\b|\bJKDM\b|\bAADK\b|\bMMEA\b|\bAPMM\b|Frontier Corps|\bRangers\b|[Aa]duana|[Aa]lfândega|[Rr]eceita [Ff]ederal|[Dd]ouane|[Bb]ea [Cc]ukai|[Kk]astam|[Hh]ải quan|海關|海关|税関|세관|관세청|جمارك|[Тт]аможн|[Gg]ümrük|[Zz]oll\b|[Dd]ogana|[Gg]uardia di [Ff]inanza|ศุลกากร|[Cc]ustoms|Border Force|Border Protection|\bCBP\b|\bCBSA\b|\bABF\b|Border Guard|Revenue|\bHMRC\b|\bDRI\b|Bea Cukai"),
+    ("Police / drug agency", r"\bCISF\b|\bNCB\b|Narcotics Control Bureau|\bANF\b|Anti-Narcotics Force|\bFIA\b|\bBNN\b|\bCNB\b|\bNDLEA\b|\bDNC\b|\bDEA\b|\bHSI\b|\bFBI\b|\bRCMP\b|\bAFP\b(?=.{0,40}(?:Australia|Federal))|Australian Federal Police|\bNCA\b|National Crime Agency|\bPSNI\b|\bGarda[ií]?\b|\bCarabinieri\b|\bGendarmerie\b|\bSTF\b|\bCID\b|\bNIA\b|\bEFCC\b|\bNAFDAC\b|\bcops?\b|[Pp]olice|\bGOF\b|General Operations Force|\bPDRM\b|\bNACOC\b|[Pp]olic[ií]a|[Pp]olícia|[Pp]olizia|[Pp]olizei|[Pp]olitie|[Pp]olis|[Pp]olisi|công an|警方|警察|경찰|شرطة|[Пп]олици|[Пп]олиц|[Pp]olis\b|[Pp]olice|\bDEA\b|\bFBI\b|\bHSI\b|Narcotics|Drug Enforcement|\bNCB\b|\bCNB\b|\bNCA\b|Guardia Civil|Carabinieri|\bBNN\b|\bNDLEA\b|\bAADK\b|Anti-Narcotics|gendarmerie|Gendarmerie|Europol|Interpol|INTERPOL"),
     ("Navy / coast guard / military", r"[Nn]avy|[Nn]aval|[Cc]oast [Gg]uard|[Mm]ilitary|[Aa]rmy|[Mm]arines|[Aa]rmed [Ff]orces|Frontex"),
     ("Wildlife / environment agency", r"[Ww]ildlife (?:Service|Department|authority)|Forest Department|Fish and Wildlife|\bKWS\b"),
 ]
@@ -496,12 +523,62 @@ def world_agencies(text):
     return list(dict.fromkeys(n for _, n in found))
 
 
-NATIONALITY_RE = re.compile(r"\b[A-Z][a-z]+(?:-[A-Z][a-z]+)?\s+(?:nationals?|citizens?|passengers?|man|woman|men|women|suspects?|couriers?|traffickers?|crew)\b|\b(?:are|were|is)\s+[A-Z][a-z]+\s+nationals?\b")
+NATIONALITY_RE = re.compile(r"\b[A-Z][a-z]+(?:-[A-Z][a-z]+)?\s+(?:nationals?|citizens?|passengers?|man|woman|men|women|suspects?|couriers?|traffickers?|crew|boats?|vessels?|ships?|dhows?|trawlers?|trucks?|-flagged \w+)\b|\b(?:are|were|is)\s+[A-Z][a-z]+\s+nationals?\b")
+
+
+PH_SIGN_RE = re.compile(r"\bBOC\b|\bBoC\b|Bureau of Customs|\bPDEA\b|\bPNP\b|\bNBI\b|\bPCG\b|\bNAIA\b|\bCIDG\b|\bPNP-|"
+                        r"(?<![A-Za-z])(?:P|₱|PHP\s?)\d|\bpesos?\b|\bBarangay\b|\bbrgy\b|Mindanao|Luzon|Visayas", re.I)
+def foreign_subject(title):
+    """'Malaysia foils ...', 'Peru airport thwarts ...', 'Japan Customs finds ...': a foreign country acting as the subject."""
+    m = re.match(r"^(?:[^:]{0,80}:\s*)?(?:the\s+)?([A-Z][\w'.-]*(?:\s+[A-Z][\w'.-]*){0,2})(?:'s)?(?:\s+[A-Za-z]+){0,3}?\s+"
+                 r"(?:seiz|foil|intercept|thwart|nab|arrest|confiscat|find|found|bust|catch|caught|stop)", title)
+    if not m:
+        return ""
+    words = m.group(1).split()
+    for n in range(len(words), 0, -1):
+        c = COUNTRY_ALIASES.get(" ".join(words[:n]).lower())
+        if c:
+            return c
+    return ""
+
+
+def norm_abbrev(t):
+    """'U.K.' / 'U.S.' / 'U.A.E.' -> country names, so the country rules can read them."""
+    return re.sub(r"\bU\.S\.(?:A\.)?", "United States", re.sub(r"\bU\.K\.", "United Kingdom", re.sub(r"\bU\.A\.E\.", "UAE", t or "")))
 
 
 def seizure_country(title, summary, ph_context, source_country, org="", dst=""):
     """Best guess of the country where the seizure was made."""
+    title, summary = norm_abbrev(title), norm_abbrev(summary)
     text = f"{title}. {summary}"
+    if ph_context:
+        # A Philippine outlet reports a Philippine seizure unless the headline clearly places it abroad. Nationalities
+        # ("Canadian parcel", "7 Chinese nabbed") and origins ("Laos drug shipment") are not the place of seizure.
+        m = SEIZURE_PLACE_RE.search(title)
+        if m and not re.search(r"shipment|cargo|parcel|package|consignment|from", m.group(0), re.I) and not place(title)["location"]:
+            c = COUNTRY_ALIASES.get(m.group(1).lower())
+            if c and c != "Philippines":
+                return c
+        if PH_SIGN_RE.search(title) or place(title)["location"]:
+            m = IN_PLACE_RE.search(title)
+            if not (m and COUNTRY_ALIASES[m.group(1).lower()] != "Philippines" and not ORIGIN_RE.search(title[max(0, m.start() - 15):m.end()])
+                    and not PH_SIGN_RE.search(title[:m.start()])):
+                return "Philippines"
+        c = foreign_subject(title)
+        if c:
+            return c
+        for rx, c in AGENCY_COUNTRY_RE:
+            if rx.search(title) and c != "Philippines":
+                return c
+        m = IN_PLACE_RE.search(title)
+        if m and COUNTRY_ALIASES[m.group(1).lower()] != "Philippines" and not ORIGIN_RE.search(title[max(0, m.start() - 15):m.end()]):
+            return COUNTRY_ALIASES[m.group(1).lower()]
+        m = SEIZURE_PLACE_RE.search(title)
+        if m and not re.search(r"shipment|cargo|parcel|package|consignment|from", m.group(0), re.I):
+            c = COUNTRY_ALIASES.get(m.group(1).lower())
+            if c:
+                return c
+        return "Philippines"
     # A place stated with the seizure itself wins ("Laos meth seizure", "seized in Laos", "at Rotterdam port").
     m = SEIZURE_PLACE_RE.search(title)
     if m:
@@ -567,6 +644,18 @@ def trade_basis(text):
     return ""
 
 
+ADJ_SEIZED_RE = re.compile(r"\b(?:into|of|on|over|to|about|behind|after|the|a|an|its|their)\s+(?:foiled|intercepted|seized|confiscated|thwarted)\s+(?=[A-Za-z'‘])", re.I)
+
+
+def seizure_act(title):
+    """True when the headline reports the act of seizing (a verb), not only a 'seized ...' / 'foiled ...' item it talks about."""
+    t = ADJ_SEIZED_RE.sub(" ", title)
+    if re.search(r"announc\w* (?:the )?seizure|reports? (?:a |the )?seizure", t, re.I):
+        return True
+    t = re.sub(r"\bseizures?\b|\bconfiscations?\b|\binterceptions?\b", " ", t, flags=re.I)
+    return bool(SEIZURE_RE.search(t))
+
+
 def is_relevant(title, summary, ph_context=True, world=True):
     text = f"{title} {summary}"
     # The headline itself must report a seizure / interception (summaries can carry other stories).
@@ -577,11 +666,16 @@ def is_relevant(title, summary, ph_context=True, world=True):
         return False, "no seizure in headline"
     if COURT_RE.search(title):
         return False, "court / case news about an older seizure"
-    if NOT_A_SEIZURE_RE.search(title) and not re.search(r"\bseiz\w*|intercept\w*|confiscat\w*", title.split(":")[-1], re.I):
+    if FOLLOW_UP_RE.search(title):
+        return False, "follow-up story about an earlier seizure"
+    specific = bool(re.search(r"seizure|haul", title, re.I) and (QTY_RE.search(title) or money(title, "")[0])) and not SUMMARY_RE.search(title)
+    if NOT_A_SEIZURE_RE.search(title) and not seizure_act(title) and not (specific and not re.search(r"\bvows?\b|\bslams?\b|\bdenies\b|\bfake\b", title, re.I)):
         return False, "statement / policy news"
     if EXCLUDE_RE.search(title) and not re.search(r"seiz|intercept|confiscat", title, re.I):
         return False, "destruction/disposal"
-    if SUMMARY_RE.search(title):
+    if GEOPOLITICS_RE.search(title):
+        return False, "maritime dispute incident, not illicit trade"
+    if SUMMARY_RE.search(title) and not re.search(r"\b\d+(?:st|nd|rd|th) such\b", title):
         return False, "aggregate statistics"
     if not world and not ph_context and not PH_LINK_RE.search(text):
         return False, "no Philippine link"
@@ -608,7 +702,7 @@ def extract(title, summary, ph_context=True, source_country="", rates=None):
     if not org and PH_ORIGIN_RE.search(text):
         org = "Philippines"
     dst = destination(text)
-    country = seizure_country(title, summary, ph_context, source_country, org, dst)
+    country = canon_country(seizure_country(title, summary, ph_context, canon_country(source_country), org, dst))
     in_ph = country == "Philippines"
     pl = place(text) if (in_ph and (ph_context or PH_LINK_RE.search(text))) else \
         {"location": "", "lat": None, "lon": None, "district": "", "island_group": ""}
@@ -616,7 +710,11 @@ def extract(title, summary, ph_context=True, source_country="", rates=None):
         org = ""
     basis = "" if in_ph else ph_origin_basis(text, org)
     ags = agencies(text, domestic=ph_context or in_ph) if in_ph else world_agencies(text)
-    amount, cur = money(title, summary, ph_context=ph_context or in_ph, source_country=source_country)
+    # A bare "$" is the currency of the country where the seizure was made (HK$ in Hong Kong, A$ in Australia ...).
+    dollar_country = country if (country in DOLLAR_BY_COUNTRY or country == "United States") else source_country
+    amount, cur = money(title, summary, ph_context=ph_context or in_ph, source_country=dollar_country)
+    if cur == "INR" and country in RUPEE_BY_COUNTRY and not re.search(r"₹|\bINR\b|Indian rupee", text):
+        cur = RUPEE_BY_COUNTRY[country]          # "Rs" in a Pakistani / Sri Lankan report is the local rupee
     usd = round(amount * rates[cur], 2) if amount and cur in rates else None
     php = amount if cur == "PHP" else (round(usd / rates["PHP"], 2) if usd and rates.get("PHP") else None)
     if not dst and in_ph:

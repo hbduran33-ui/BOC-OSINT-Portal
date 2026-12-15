@@ -133,3 +133,15 @@ Headlines often leave out the value or quantity. For records missing either, the
 the missing value and/or quantity. It never overwrites a value already read from the headline. About 5 minutes per
 regular update are used for this; once the history backfill is complete, the hourly runs do only this. Each record is
 tried at most twice ("enriched" field). Articles behind paywalls or on sites that refuse automated access cannot be read.
+
+## Data checks applied to stored records (every update)
+
+Each update re-checks every automatic record with the current rules:
+- follow-up stories (probes, charges, permits revoked, "not linked", hand-overs) and period totals
+  ("last year", "in October", "FY26", "since the start of") are removed;
+- Philippine outlets: nationalities and origins ("Canadian parcel", "Chinese national", "Laos shipment") are not the
+  place of seizure; the record stays in the Philippines unless the headline places the seizure abroad;
+- a bare "$" or "Rs" is read as the local currency of the country where the seizure was made (HK$, A$, J$, PKR, LKR ...);
+- one name per country (Hong Kong, Macau ...); regional source labels are not used as seizure countries;
+- same-day reports of one seizure by different outlets are merged.
+Official feeds: Government of Canada news (CBSA, RCMP) is read directly, back to the start of the 3-year window.

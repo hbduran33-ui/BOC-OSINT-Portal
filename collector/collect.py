@@ -28,6 +28,7 @@ import csv
 import email.utils
 import hashlib
 import html
+import collections
 import json
 import os
 import re
@@ -288,6 +289,9 @@ def same_event(a, b):
     conflict = (va and vb and abs(va - vb) / max(va, vb) > 0.05) or (qa and qb and abs(qa - qb) / max(qa, qb) > 0.05)
     if jac >= 0.85 and days <= 3 and not conflict:
         return True                # same headline (e.g. one outlet's story found twice): same case, whatever the mapping
+    if (a.get("scope") == b.get("scope") == "World" and days <= 1 and not conflict and jac >= 0.35
+            and (a.get("detail") or "") == (b.get("detail") or "") and (qa or va) is None and (qb or vb) is None):
+        return True                # two outlets, same day, same country and commodity, no figures to tell them apart
     if va and vb and abs(va - vb) / max(va, vb) < 0.01 and jac >= 0.4 and days <= 2:
         return True                # same value and largely the same words: same case even if places were read differently
     if a.get("location") and b.get("location") and a["location"] != b["location"]:
@@ -402,14 +406,28 @@ def refresh(rec, rates):
     """Re-read fields that newer rules can now fill from the stored headline (values, agencies, seizure country)."""
     h = rec.get("headline") or ""
     in_ph = rec.get("scope") == "Philippines"
+    sc = rec["seizure_country"] = X.canon_country(rec.get("seizure_country", ""))
+    if rec.get("origin"):
+        rec["origin"] = X.canon_country(rec["origin"])
+    if rec.get("currency") == "INR" and sc in X.RUPEE_BY_COUNTRY and not re.search(r"₹|\bINR\b|Indian rupee", h):
+        rec["value_usd"] = None                  # read again below as the local rupee
+    bare_dollar = re.search(r"(?<![A-Za-z])\$\s?\d", h) and not re.search(r"\b(?:US|USD|U\.S\.)\s?\$|\bUSD\b", h)
+    if rec.get("value_usd") and rec.get("currency") == "USD" and sc in X.DOLLAR_BY_COUNTRY and bare_dollar:
+        rec["value_usd"] = None          # "$" in a Hong Kong / Australian ... report is the local dollar: read again below
+    if not rec.get("quantity"):
+        qty, unit, kg = X.quantity(h)
+        if qty:
+            rec.update(quantity=qty, unit=unit, qty_kg=kg)
     if not rec.get("value_usd"):
-        amount, cur = X.money(h, "", ph_context=in_ph, source_country=rec.get("seizure_country", ""))
+        amount, cur = X.money(h, "", ph_context=in_ph, source_country=sc)
+        if cur == "INR" and sc in X.RUPEE_BY_COUNTRY and not re.search(r"₹|\bINR\b|Indian rupee", h):
+            cur = X.RUPEE_BY_COUNTRY[sc]
         if amount and cur in rates:
             usd = round(amount * rates[cur], 2)
             rec.update(value_local=amount, currency=cur, value_usd=usd,
                        value_php=amount if cur == "PHP" else (round(usd / rates["PHP"], 2) if rates.get("PHP") else None))
     if not in_ph:
-        if not rec.get("agencies"):
+        if not rec.get("agencies") or rec.get("agencies") == ["Unspecified"]:
             rec["agencies"] = X.world_agencies(h)
         if X.NATIONALITY_RE.search(h):
             c = X.seizure_country(h, "", False, "")
@@ -586,7 +604,8 @@ def build_records(candidates, rates, min_date=None):
         if not ok:
             continue
         d = parse_date(it["published"]) or t_now
-        if d.date() < min_date:
+        # Official feeds that carry years of releases (history_feed) are read back to the start of the retention window.
+        if d.date() < (retention_cutoff(3) if s.get("history_feed") and min_date > retention_cutoff(3) else min_date):
             continue
         rec = X.extract(title, summary, ph_context=s["ph_context"], source_country=s["country"], rates=rates)
         rec.update({
@@ -642,6 +661,45 @@ def retention_cutoff(years):
         return today.replace(year=today.year - years)
     except ValueError:  # 29 February
         return today.replace(year=today.year - years, day=28)
+
+
+GEO_FIELDS = ("scope", "seizure_country", "location", "district", "island_group", "lat", "lon", "origin", "destination",
+              "ph_bound", "link_type", "ph_origin_basis")
+
+
+def recheck(store, cfg, rates):
+    """Apply today's rules to stored automatic records: drop follow-up / non-seizure stories, and re-place
+    seizures reported by Philippine outlets (nationality or origin words are not the place of seizure)."""
+    kept, dropped, moved = [], collections.Counter(), 0
+    sources = cfg["sources"]
+    for r in store:
+        if not str(r.get("method", "auto")).startswith("auto"):
+            kept.append(r)
+            continue
+        s = match_source(r.get("source_domain", ""), sources, {}) or {}
+        ph = bool(s.get("ph_context"))
+        ok, why = X.is_relevant(r.get("headline", ""), "", ph or r.get("scope") != "World")
+        if not ok:
+            dropped[why] += 1
+            continue
+        if not ph and X.norm_abbrev(r.get("headline", "")) != r.get("headline", ""):
+            c = X.seizure_country(r["headline"], "", False, s.get("country", ""))
+            if c and c != r.get("seizure_country") and r.get("scope") == "World":
+                r["seizure_country"] = c
+                moved += 1
+        if ph:
+            c = X.seizure_country(r["headline"], "", True, s.get("country", "Philippines"))
+            if c and c != r.get("seizure_country"):
+                e = X.extract(r["headline"], r.get("detail", ""), True, s.get("country", "Philippines"), rates)
+                for k in GEO_FIELDS:
+                    if k in e:
+                        r[k] = e[k]
+                r["seizure_country"] = c
+                moved += 1
+        kept.append(r)
+    if dropped or moved:
+        log(f"Re-check with current rules: removed {sum(dropped.values())} ({dict(dropped)}), re-placed {moved}")
+    return kept
 
 
 def apply_trade_scope(store):
@@ -1020,6 +1078,7 @@ def main():
             for k in added:
                 added[k] += b_added[k]
             log(f"Backfill progress: {bstate['months_done']}/{bstate['months_total']} months")
+    store = recheck(store, cfg, rates)
     store, not_trade = apply_trade_scope(store)
     store, n_merged = dedupe_store(store)
     if mode in ("live", "backfill") and not args.no_enrich:
