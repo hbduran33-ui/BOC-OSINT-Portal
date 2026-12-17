@@ -145,3 +145,16 @@ Each update re-checks every automatic record with the current rules:
 - one name per country (Hong Kong, Macau ...); regional source labels are not used as seizure countries;
 - same-day reports of one seizure by different outlets are merged.
 Official feeds: Government of Canada news (CBSA, RCMP) is read directly, back to the start of the 3-year window.
+
+## Summaries
+
+Every record has a `summary` column in seizures.csv and the world CSVs (and in "Export what I'm viewing"):
+- with an ANTHROPIC_API_KEY repository secret, Claude writes a 2-sentence summary in its own words from the
+  article's opening (who seized what, how much, value, where, concealment, route, arrests) - `summary_source`
+  "Claude (article text)";
+- without it, a factual summary is built from the record (agency, quantity, commodity, value, place, date, route,
+  conveyance) - `summary_source` "rules (headline + article facts)".
+On the website the summary shows when you hover over a headline.
+- `key_quote`: one short phrase from the article in its own wording (at most 14 words), the sentence that states the
+  seizure, cut around the seizure verb. Taken from the publisher's feed description or the article's opening. It is kept
+  short on purpose: a quotation with a link to the source, not a copy of the article.

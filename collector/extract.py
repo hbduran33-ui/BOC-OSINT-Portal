@@ -300,7 +300,7 @@ GEOPOLITICS_RE = re.compile(r"Ayungin|Scarborough|West Philippine Sea|South Chin
 EXCLUDE_RE = re.compile(r"destroy|destruction|condemn|disposal|auction|\bburn|incinerat|donat|distribut", re.I)
 COURT_RE = re.compile(r"\bcourt\b|\btrial\b|convict|sentenc|\bjailed\b|\bacquit|\bverdict|\bappeal|\bplead|\bguilty\b|\bindict|\bextradit|\bICC\b", re.I)
 # Follow-up stories about an earlier seizure: dropped even when they mention "seized" / "intercepted".
-FOLLOW_UP_RE = re.compile(r"\bno charges\b|\b(?:one|two|\d+) (?:week|month)s? after\b|\bnot linked\b|\bwatched after\b|\brevok|permit (?:cancel|revok)|cancel\w* (?:\w+ ){0,3}permit|\bthis time\b|"
+FOLLOW_UP_RE = re.compile(r"\bdestroy(?:s|ed)\b|\bdestruction\b|\bincinerat|\bburn(?:s|ed|t) (?:\w+ ){0,3}(?:seized|confiscated|drugs|contraband)|\bno charges\b|\b(?:one|two|\d+) (?:week|month)s? after\b|\bnot linked\b|\bwatched after\b|\brevok|permit (?:cancel|revok)|cancel\w* (?:\w+ ){0,3}permit|\bthis time\b|"
                           r"\bbefore seizure\b|(?:orders?|begins?|launch\w*|opens?|starts?)\s+(?:an?\s+)?(?:\w+\s+)?probe\b|\bprobe (?:underway|launched)\b|^\W*(?:\w+\s+){0,2}probe into\b|\bcompensation\b|\bhands? over seized\b|"
                           r"\bto distribute seized\b|\bstore and maintain\b", re.I)
 NOT_A_SEIZURE_RE = re.compile(r"fake (?:\w+ )?identit|identity fraud|\bimpersonat|\bvows?\b|\bwarns?\b|\burges?\b|\bplans?\b|\bseeks?\b|\beyes\b|\bintensif|crackdown|\bcampaign|\bdrive\b|"
@@ -450,7 +450,7 @@ MONEY_PATTERNS = [
     ("AED", r"(?:AED\s?|Dh\s?)" + _NUM + _MUL), ("AED", _NUM + _MUL + r"\s*dirhams?\b"),
     ("ZAR", _NUM + _MUL + r"\s*rand\b"), ("CNY", _NUM + _MUL + r"\s*yuan\b"), ("VND", _NUM + _MUL + r"\s*(?:dong|VND)\b"),
     ("PKR", r"PKR\s?" + _NUM + _MUL),
-    ("BRL", r"R\$\s?" + _NUM + _MUL), ("BDT", r"(?:Tk\.?\s?|৳\s?|BDT\s?)" + _NUM + _MUL), ("GHS", r"(?:GH₵\s?|GH¢\s?|GHS\s?|GHC\s?)" + _NUM + _MUL), ("GHS", _NUM + _MUL + r"\s*cedis?\b"),
+    ("BRL", r"R\$\s?" + _NUM + _MUL), ("ZAR", r"(?<![A-Za-z$])R\s?(\d+(?:[.,]\d+)?)\s*-?\s*((?i:billion|million|bn|mn|m))(?![A-Za-z])"), ("BDT", r"(?:Tk\.?\s?|৳\s?|BDT\s?)" + _NUM + _MUL), ("GHS", r"(?:GH₵\s?|GH¢\s?|GHS\s?|GHC\s?)" + _NUM + _MUL), ("GHS", _NUM + _MUL + r"\s*cedis?\b"),
 ]
 MONEY_RE = [(cur, re.compile(r"(?<![A-Za-z])" + rx)) for cur, rx in MONEY_PATTERNS]
 # Amounts that are payments, not the value of the seized goods ("paid US$49,500 to book a jet").
@@ -503,7 +503,8 @@ def money(title, summary="", ph_context=True, source_country=""):
                 if not any(abs(h[0] - m.start()) <= 4 for h in hits):
                     num = float(m.group(1).replace(",", "")) * MULT.get((m.group(2) or "").lower(), 1)
                     hits.append((m.start(), num, "PHP"))
-        hits = [h for h in sorted(hits) if h[1] >= 1000 and not NOT_SEIZURE_VALUE_RE.search(text[max(0, h[0] - 40):h[0]])]
+        hits = [h for h in sorted(hits) if h[1] >= 1000 and not NOT_SEIZURE_VALUE_RE.search(text[max(0, h[0] - 40):h[0]])
+                and not (h[2] == "ZAR" and source_country not in ("South Africa", "Namibia", "Lesotho", "Eswatini"))]
         if hits:
             return round(hits[0][1], 2), hits[0][2]
     return None, ""

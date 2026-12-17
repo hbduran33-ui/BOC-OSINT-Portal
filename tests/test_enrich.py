@@ -39,8 +39,9 @@ class EnrichTests(unittest.TestCase):
         a = self.rec(url="https://news.google.com/rss/articles/CBMiABC123?oc=5")
         b = self.rec(id="y", value_usd=5.0, quantity=3, url="https://e.com/y")      # nothing missing: skipped
         st = C.enrich([a, b], RATES, 1)
-        self.assertEqual((st["value"], st["quantity"], st["opened"]), (1, 1, 1))
-        self.assertTrue(a["enriched"].startswith("2:")); self.assertNotIn("enriched", b)
+        self.assertEqual((st["value"], st["quantity"], st["opened"], st["quotes"]), (1, 1, 2, 2))   # b opened only for its quote
+        self.assertTrue(a["enriched"].startswith("2:"))
+        self.assertIn("seized 85.3 kilogrammes of syabu", a["key_quote"]); self.assertLessEqual(len(a["key_quote"].strip("…").split()), 14)
         self.assertEqual(C.enrich([a], RATES, 1)["opened"], 0)                       # not opened again
 
     def test_batchexecute_reply_parsing(self):

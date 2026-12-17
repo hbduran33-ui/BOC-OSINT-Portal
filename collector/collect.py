@@ -84,11 +84,11 @@ FULL_FIELDS = ["id", "scope", "date", "year", "month", "seizure_country", "categ
                "qty_kg", "value_local", "currency", "value_usd", "value_php", "agency", "agencies", "boc_involved",
                "district", "location", "island_group", "lat", "lon", "origin", "destination", "ph_bound", "conveyance",
                "link_type", "ph_origin_basis", "trade_basis", "headline", "source_name", "source_domain", "source_type", "source_rep", "url", "also_reported_by",
-               "method", "first_seen", "enriched"]
+               "method", "first_seen", "enriched", "summary", "summary_source", "ai_summary", "ai_tries", "key_quote", "quote_tries"]
 # Compact columns for the (much larger) world files.
 WORLD_COLS = ["id", "date", "seizure_country", "category", "detail", "quantity", "unit", "qty_kg", "value_local",
               "currency", "value_usd", "agencies", "origin", "destination", "ph_bound", "conveyance", "headline",
-              "source_name", "source_domain", "source_type", "url", "also", "source_rep", "enriched"]
+              "source_name", "source_domain", "source_type", "url", "also", "source_rep", "enriched", "summary", "summary_source", "ai_summary", "ai_tries", "key_quote", "quote_tries"]
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -440,7 +440,9 @@ def world_to_row(r):
             r.get("unit"), r.get("qty_kg"), r.get("value_local"), r.get("currency"), r.get("value_usd"),
             r.get("agencies") or [], r.get("origin"), r.get("destination"), bool(r.get("ph_bound")), r.get("conveyance"),
             r.get("headline"), r.get("source_name"), r.get("source_domain"), r.get("source_type"), r.get("url"),
-            [[x["domain"], x["url"]] for x in r.get("also_reported_by", [])], r.get("source_rep", ""), r.get("enriched", "")]
+            [[x["domain"], x["url"]] for x in r.get("also_reported_by", [])], r.get("source_rep", ""), r.get("enriched", ""),
+            r.get("summary", ""), r.get("summary_source", ""), r.get("ai_summary", ""), r.get("ai_tries", 0),
+            r.get("key_quote", ""), r.get("quote_tries", 0)]
 
 
 def row_to_world(row, cols):
@@ -614,6 +616,8 @@ def build_records(candidates, rates, min_date=None):
             "source_domain": s["domain"], "source_type": s["type"], "source_rep": s.get("reputation", ""), "url": it["link"],
             "also_reported_by": [], "method": "auto (rules)", "first_seen": t_now.isoformat(timespec="minutes"),
         })
+        if summary and not rec.get("key_quote"):
+            rec["key_quote"] = key_quote(summary)
         rec = llm_refine(title, summary, rec, rates)
         if rec.pop("_reject", None):
             continue
@@ -765,6 +769,8 @@ def stamp_reputation(store, cfg):
 def write_outputs(store, cfg, status, auto, run_info):
     DATA.mkdir(exist_ok=True)
     stamp_reputation(store, cfg)
+    for r in store:
+        set_summary(r)
     ph = [r for r in store if r["scope"] in ("Philippines", "From the Philippines")]
     world = [r for r in store if r["scope"] == "World"]
     save_json(DATA / "seizures.json", {"generated": run_info["finished"], "rows": ph}, compact=True)
@@ -939,13 +945,129 @@ def fill_from_text(r, text, rates):
     return got
 
 
+# ----------------------------------------------------------------------------- summaries
+SUMMARY_MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
+
+
+def _fmt_qty(r):
+    q, u = r.get("quantity"), r.get("unit") or ""
+    if not q:
+        return ""
+    q = float(q)
+    n = f"{q:,.0f}" if q >= 1000 else f"{q:,.2f}".rstrip("0").rstrip(".")
+    return f"{n} {u}".strip()
+
+
+def _fmt_money(r):
+    v, c = r.get("value_local"), r.get("currency") or ""
+    if not v:
+        return ""
+    v = float(v)
+    for div, suf in ((1e9, " billion"), (1e6, " million"), (1e3, " thousand")):
+        if v >= div:
+            txt = f"{c} {v / div:,.2f}".rstrip("0").rstrip(".") + suf
+            break
+    else:
+        txt = f"{c} {v:,.0f}"
+    if c != "USD" and r.get("value_usd"):
+        u = float(r["value_usd"])
+        txt += f" (about US${u / 1e6:,.1f} million)" if u >= 1e6 else f" (about US${u:,.0f})"
+    return txt
+
+
+def fact_summary(r):
+    """A one-to-two sentence summary built from the record's facts (used when no AI summary is available)."""
+    short = {"Customs / border agency": "Customs", "Police / drug agency": "Police", "Navy / coast guard / military": "Navy / coast guard",
+             "Wildlife / environment agency": "Wildlife authorities", "Navy / AFP": "Navy / AFP"}
+    ags = [short.get(a, a) for a in (r.get("agencies") or []) if a and a != "Unspecified"]
+    who = " and ".join(ags[:2]) if ags else "Authorities"
+    what = (r.get("detail") or r.get("category") or "contraband").lower()
+    if what.startswith("other"):
+        what = "contraband"
+    qty, val = _fmt_qty(r), _fmt_money(r)
+    obj = f"{qty} of {what}" if qty else what
+    where = r.get("location") if r.get("scope") != "World" and r.get("location") else ""
+    country = r.get("seizure_country") or ""
+    the = {"Philippines", "Netherlands", "United States", "United Kingdom", "United Arab Emirates", "Bahamas", "Maldives",
+           "Gambia", "Czech Republic", "Dominican Republic", "Central African Republic", "Democratic Republic of the Congo"}
+    place = ", ".join(x for x in (where, ("the " + country) if country in the else country) if x)
+    when = datetime.fromisoformat(r["date"]).strftime("%d %b %Y") if r.get("date") else ""
+    s1 = f"{who} seized {obj}" + (f" worth {val}" if val else "") + (f" in {place}" if place else "") + (f" (reported {when})" if when else "") + "."
+    bits = []
+    if r.get("origin") or r.get("destination"):
+        bits.append(f"Route: {r.get('origin') or 'unknown origin'} → {r.get('destination') or country or 'unknown destination'}.")
+    if r.get("conveyance"):
+        bits.append(f"Conveyance: {r['conveyance']}.")
+    if r.get("ph_origin_basis") and r.get("scope") != "Philippines":
+        bits.append(f"Philippine link ({r['ph_origin_basis'][0].lower() + r['ph_origin_basis'][1:]}).")
+    return " ".join([s1] + bits)
+
+
+def ai_summary(r, lead):
+    """Two-sentence summary in Claude's own words from the article's opening (needs ANTHROPIC_API_KEY)."""
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key or not lead:
+        return ""
+    prompt = ("Summarise this customs / illicit-trade seizure news report for a customs risk analyst in at most 2 sentences "
+              "(max 55 words), in your own words (no quotations). State who seized what, how much, its value, where and when, "
+              "how it was concealed or detected, the route, and any arrests - only facts stated in the text. Reply with the summary only.\n\n"
+              f"Headline: {r.get('headline', '')}\nArticle opening: {lead[:3000]}")
+    body = json.dumps({"model": SUMMARY_MODEL, "max_tokens": 160, "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as resp:
+            return clean(json.loads(resp.read())["content"][0]["text"])[:600]
+    except Exception as e:
+        log("  AI summary skipped:", e)
+        return ""
+
+
+QUOTE_MAX_WORDS = 14
+
+
+def key_quote(text):
+    """A short phrase in the reporter's own words (at most 14 words) that states the seizure: the sentence that
+    reports the seizure, cut to the words around the seizure verb. Kept short on purpose: a quotation, not a copy."""
+    cands = []
+    for n, sent in enumerate(re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“\"])", clean(text or ""))):
+        if len(sent) < 25 or re.search(r"cookie|subscribe|newsletter|advertis|all rights reserved|click here", sent, re.I):
+            continue
+        if not X.SEIZURE_RE.search(sent):
+            continue
+        score = 2 * bool(X.QTY_RE.search(sent)) + 2 * bool(X.money(sent, "")[0]) + bool(re.search(r"\bseiz|confiscat|intercept", sent, re.I))
+        cands.append((-score, n, sent))
+    for _, _, sent in sorted(cands)[:1]:
+        words = sent.split()
+        idx = next((i for i, w in enumerate(words) if X.SEIZURE_RE.search(w)), 0)
+        start = max(0, idx - 4)
+        part = words[start:start + QUOTE_MAX_WORDS]
+        q = " ".join(part).strip(" ,;:-–—\"'“”‘’")
+        if start > 0:
+            q = "…" + q
+        if start + QUOTE_MAX_WORDS < len(words):
+            q += "…"
+        return q
+    return ""
+
+
+def set_summary(r):
+    if r.get("ai_summary"):
+        r["summary"], r["summary_source"] = r["ai_summary"], "Claude (article text)"
+    else:
+        r["summary"], r["summary_source"] = fact_summary(r), "rules (headline + article facts)"
+
+
 def enrich(store, rates, minutes):
     """Open the articles of records that lack a value or a quantity, newest first, within a time budget."""
     deadline = time.monotonic() + minutes * 60
-    todo = [r for r in store if str(r.get("method", "auto")).startswith("auto") and (not r.get("value_usd") or not r.get("quantity"))
-            and int(str(r.get("enriched") or "0").split(":")[0] or 0) < ENRICH_MAX_TRIES and r.get("url")]
+    want_ai = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    todo = [r for r in store if str(r.get("method", "auto")).startswith("auto") and r.get("url") and (
+            ((not r.get("value_usd") or not r.get("quantity")) and int(str(r.get("enriched") or "0").split(":")[0] or 0) < ENRICH_MAX_TRIES)
+            or (want_ai and not r.get("ai_summary") and int(r.get("ai_tries") or 0) < ENRICH_MAX_TRIES)
+            or (not r.get("key_quote") and int(r.get("quote_tries") or 0) < ENRICH_MAX_TRIES))]
     todo.sort(key=lambda r: r["date"], reverse=True)
-    stats = {"opened": 0, "value": 0, "quantity": 0, "failed": 0}
+    stats = {"opened": 0, "value": 0, "quantity": 0, "failed": 0, "summaries": 0, "quotes": 0}
     for i in range(0, len(todo), 10):
         if time.monotonic() > deadline:
             break
@@ -959,18 +1081,34 @@ def enrich(store, rates, minutes):
             got = []
             if url:
                 try:
-                    got = fill_from_text(r, article_lead(http_get(url)), rates)
+                    lead = article_lead(http_get(url))
+                    got = fill_from_text(r, lead, rates)
                     stats["opened"] += 1
+                    if not r.get("key_quote"):
+                        r["quote_tries"] = int(r.get("quote_tries") or 0) + 1
+                        r["key_quote"] = key_quote(lead)
+                        stats["quotes"] += bool(r["key_quote"])
+                    if want_ai and not r.get("ai_summary"):
+                        r["ai_tries"] = int(r.get("ai_tries") or 0) + 1
+                        r["ai_summary"] = ai_summary(r, lead)
+                        stats["summaries"] += bool(r["ai_summary"])
                 except Exception:
                     stats["failed"] += 1
+                    r["quote_tries"] = int(r.get("quote_tries") or 0) + 1
+                    if want_ai:
+                        r["ai_tries"] = int(r.get("ai_tries") or 0) + 1
             else:
                 stats["failed"] += 1
+                r["quote_tries"] = int(r.get("quote_tries") or 0) + 1
+                if want_ai:
+                    r["ai_tries"] = int(r.get("ai_tries") or 0) + 1
             for g in got:
                 stats[g] += 1
             # done when both are known or nothing more can be found; otherwise retry on a later run
             r["enriched"] = f"{ENRICH_MAX_TRIES if (got or url) else tries}:{'+'.join(got) or 'none'}"
             time.sleep(0.4)
-    log(f"Article reading: opened {stats['opened']} articles, filled {stats['value']} values and {stats['quantity']} quantities "
+    log(f"Article reading: opened {stats['opened']} articles, filled {stats['value']} values and {stats['quantity']} quantities, "
+        f"took {stats['quotes']} key quotes, wrote {stats['summaries']} AI summaries "
         f"({stats['failed']} could not be opened; {max(0, len(todo) - stats['opened'] - stats['failed'])} left for later runs)")
     return stats
 
