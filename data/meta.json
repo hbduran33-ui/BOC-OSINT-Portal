@@ -1,22 +1,22 @@
 {
- "last_updated": "2026-12-17T13:10+08:00",
+ "last_updated": "2026-12-17T13:50+08:00",
  "next_scheduled": "2026-12-18T00:00+08:00",
  "schedule": "Daily at 00:00 and 12:00 Philippine Time (UTC+8)",
  "records_total": 5157,
  "records_by_scope": {
-  "Philippines": 698,
+  "Philippines": 693,
   "From the Philippines": 9,
-  "World": 4450
+  "World": 4455
  },
- "records_added_last_run": 0,
+ "records_added_last_run": 18,
  "added_by_scope_last_run": {
   "Philippines": 0,
   "From the Philippines": 0,
-  "World": 0
+  "World": 18
  },
- "candidates_last_run": 0,
- "sources_total": 1568,
- "mode": "backfill",
+ "candidates_last_run": 5886,
+ "sources_total": 1570,
+ "mode": "live",
  "sources_removed": [
   "Drug Law Enforcement Unit (YKAN)"
  ],
@@ -26,7 +26,7 @@
  "backfill": {
   "months_total": 36,
   "months_done": 36,
-  "updated": "2026-12-17T12:48+08:00",
+  "updated": "2026-12-17T13:45+08:00",
   "extra_queries_done": {
    "_queries": [
     "\"destined for the Philippines\" seized",
