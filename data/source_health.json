@@ -4552,7 +4552,7 @@
   "ever_found": true
  },
  "WSRC-0270": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-0269": {
@@ -4629,7 +4629,7 @@
  },
  "TERR-AW-01": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "TERR-AW-02": {
   "refused": 0,
@@ -4712,7 +4712,7 @@
   "ever_found": false
  },
  "WSRC-0191": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-0189": {
@@ -4776,7 +4776,7 @@
   "ever_found": false
  },
  "WSRC-1293": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-1295": {
@@ -4912,7 +4912,7 @@
   "ever_found": true
  },
  "WSRC-1452": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-1453": {
