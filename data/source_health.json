@@ -4972,7 +4972,7 @@
   "ever_found": true
  },
  "WSRC-1170": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-1171": {
@@ -5092,7 +5092,7 @@
   "ever_found": true
  },
  "WSRC-1426": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-1427": {
@@ -5116,7 +5116,7 @@
   "ever_found": false
  },
  "WSRC-0662": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-0665": {
@@ -5156,7 +5156,7 @@
   "ever_found": false
  },
  "WSRC-1463": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "ADD-BI-01": {
@@ -5240,7 +5240,7 @@
   "ever_found": false
  },
  "WSRC-1478": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-1476": {
@@ -5596,7 +5596,7 @@
   "ever_found": false
  },
  "WSRC-0535": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-0536": {
@@ -5608,7 +5608,7 @@
   "domain": "police.gov.cy"
  },
  "WSRC-0537": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-0538": {
