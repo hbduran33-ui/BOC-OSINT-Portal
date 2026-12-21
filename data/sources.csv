@@ -191,7 +191,7 @@ WSRC-0109,Antigua Observer,Antigua and Barbuda,Central America & Caribbean,Engli
 WSRC-1135,ARCA,Argentina,South America,Spanish,Foreign government & international body,afip.gob.ar,RDIPP OSINT register,,Live,False,A · Official,11,0,2026-12-20T00:41+08:00
 WSRC-1136,Gendarmería Nacional,Argentina,South America,Spanish,Foreign government & international body,argentina.gob.ar,RDIPP OSINT register,,Live,False,A · Official,104,6,2026-12-20T00:41+08:00
 WSRC-1138,Clarín,Argentina,South America,Spanish,National media (other countries),clarin.com,RDIPP OSINT register,,Live,False,C · Established national media,308,1,2026-12-20T00:41+08:00
-WSRC-1139,Clarín / Infobae,Argentina,South America,English,National media (other countries),infobae.com,RDIPP OSINT register,,Live,False,C · Established national media,6,42,2026-12-20T00:41+08:00
+WSRC-1139,Clarín / Infobae,Argentina,South America,English,National media (other countries),infobae.com,RDIPP OSINT register,,Live,False,C · Established national media,6,41,2026-12-20T00:41+08:00
 WSRC-1140,La Nación,Argentina,South America,Spanish,National media (other countries),lanacion.com.ar,RDIPP OSINT register,,Live,False,C · Established national media,383,1,2026-12-20T00:41+08:00
 WSRC-0179,Armenpress,Armenia,Central Asia & Caucasus,"Armenian, Russian, English",Foreign government & international body,armenpress.am,RDIPP OSINT register,,Live,False,A · Official,108,1,2026-12-20T00:41+08:00
 WSRC-0180,National Security Service (NSS),Armenia,Central Asia & Caucasus,"Armenian, English, Russian",Foreign government & international body,sns.am,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-20T00:41+08:00
@@ -1018,7 +1018,7 @@ WSRC-0484,Koninklijke Marechaussee (KMar),Netherlands,Europe,Dutch,Foreign gover
 WSRC-0485,Openbaar Ministerie (Public Prosecution Service),Netherlands,Europe,Dutch,Foreign government & international body,om.nl,RDIPP OSINT register,,Live,False,A · Official,20,12,2026-12-18T00:46+08:00
 WSRC-0486,Algemeen Dagblad (AD),Netherlands,Europe,Dutch,National media (other countries),ad.nl,RDIPP OSINT register,,Live,False,C · Established national media,500,1,2026-12-18T00:46+08:00
 WSRC-0487,De Telegraaf,Netherlands,Europe,Dutch,National media (other countries),telegraaf.nl,RDIPP OSINT register,,Live,False,C · Established national media,236,3,2026-12-18T00:46+08:00
-WSRC-0489,NOS Nieuws,Netherlands,Europe,English,National media (other countries),nos.nl,RDIPP OSINT register,,Live,False,C · Established national media,0,5,2026-12-18T00:46+08:00
+WSRC-0489,NOS Nieuws,Netherlands,Europe,English,National media (other countries),nos.nl,RDIPP OSINT register,,Live,False,C · Established national media,0,4,2026-12-18T00:46+08:00
 WSRC-0490,NRC,Netherlands,Europe,English,National media (other countries),nrc.nl,RDIPP OSINT register,,Live,False,C · Established national media,0,1,2026-12-18T00:46+08:00
 WSRC-0491,Waterkant,Netherlands,Europe,English,National media (other countries),waterkant.net,RDIPP OSINT register,https://www.waterkant.net/feed/,Live,False,C · Established national media,32,8,2026-12-18T00:46+08:00
 TERR-NC-01,Direction Régionale des Douanes de Nouvelle-Calédonie,New Caledonia,Other / Territory,French,Foreign government & international body,douane.gouv.nc,RDIPP OSINT register,,Live,False,A · Official,1,0,2026-12-18T00:46+08:00
