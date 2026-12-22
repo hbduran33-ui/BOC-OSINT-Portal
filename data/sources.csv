@@ -69,7 +69,7 @@ W-EU-01,Deutsche Welle,Germany,Europe,English,International media,dw.com,RMO lis
 W-EU-02,Euronews,International,International,English,International media,euronews.com,RMO list,,Live,False,C · Established national media,240,9,2026-12-19T12:42+08:00
 W-EU-03,The Independent,United Kingdom,Europe,English,International media,independent.co.uk,RMO list,,Live,False,C · Established national media,631,32,2026-12-22T12:55+08:00
 W-EU-04,The Telegraph,United Kingdom,Europe,English,International media,telegraph.co.uk,RMO list,,Live,False,C · Established national media,482,3,2026-12-22T12:55+08:00
-W-EU-05,Sky News,United Kingdom,Europe,English,International media,news.sky.com,RMO list,,Live,False,C · Established national media,51,17,2026-12-21T13:04+08:00
+W-EU-05,Sky News,United Kingdom,Europe,English,International media,news.sky.com,RMO list,,Live,False,C · Established national media,51,16,2026-12-21T13:04+08:00
 W-EU-06,The Irish Times,Ireland,Europe,English,International media,irishtimes.com,RMO list,,Live,False,C · Established national media,440,11,2026-12-19T12:42+08:00
 W-EU-07,RTÉ,Ireland,Europe,English,International media,rte.ie,RMO list,,Live,False,C · Established national media,445,12,2026-12-19T12:42+08:00
 W-EU-08,NL Times,Netherlands,Europe,English,International media,nltimes.nl,RMO list,,Live,False,D · Regional / specialist,114,19,2026-12-19T12:42+08:00
@@ -688,7 +688,7 @@ WSRC-1212,Dinakaran (தினகரன்),India,South Asia & Indian Ocean,Tami
 WSRC-1213,Dinamalar (தினமலர்),India,South Asia & Indian Ocean,Tamil,National media (other countries),dinamalar.com,RDIPP OSINT register,,Live,False,C · Established national media,6,0,2026-12-21T13:04+08:00
 WSRC-1214,Dinamani (தினமணி),India,South Asia & Indian Ocean,Tamil,National media (other countries),dinamani.com,RDIPP OSINT register,https://www.dinamani.com/stories.rss,Live (RSS),False,C · Established national media,262,0,2026-12-21T13:04+08:00
 WSRC-1216,ETV Bharat Tamil,India,South Asia & Indian Ocean,English,National media (other countries),etvbharat.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,563,44,2026-12-22T12:55+08:00
-WSRC-1217,Free Press Journal,India,South Asia & Indian Ocean,English,National media (other countries),freepressjournal.in,RDIPP OSINT register,,Live,False,C · Established national media,768,77,2026-12-22T12:55+08:00
+WSRC-1217,Free Press Journal,India,South Asia & Indian Ocean,English,National media (other countries),freepressjournal.in,RDIPP OSINT register,,Live,False,C · Established national media,768,76,2026-12-22T12:55+08:00
 WSRC-1218,Hindu Tamil Thisai (இந்து தமிழ் திசை),India,South Asia & Indian Ocean,Tamil,National media (other countries),hindutamil.in,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-21T13:04+08:00
 WSRC-1221,Indian Express Tamil,India,South Asia & Indian Ocean,Tamil,National media (other countries),tamil.indianexpress.com,RDIPP OSINT register,https://tamil.indianexpress.com/rss,Live (RSS),False,C · Established national media,300,0,2026-12-21T13:04+08:00
 WSRC-1223,Maalai Malar (மாலை மலர்),India,South Asia & Indian Ocean,Tamil,National media (other countries),maalaimalar.com,RDIPP OSINT register,,Live,False,C · Established national media,0,0,2026-12-21T13:04+08:00
@@ -703,7 +703,7 @@ WSRC-1235,The Economic Times,India,South Asia & Indian Ocean,English,National me
 WSRC-1238,The New Indian Express,India,South Asia & Indian Ocean,English,National media (other countries),newindianexpress.com,RDIPP OSINT register,,Live,False,D · Regional / specialist,652,95,2026-12-22T00:53+08:00
 WSRC-1240,The Print,India,South Asia & Indian Ocean,English,National media (other countries),theprint.in,RDIPP OSINT register,,Live,False,C · Established national media,639,29,2026-12-22T12:55+08:00
 WSRC-1241,The Statesman,India,South Asia & Indian Ocean,English,National media (other countries),thestatesman.com,RDIPP OSINT register,,Live,False,C · Established national media,536,10,2026-12-21T13:04+08:00
-WSRC-1242,The Times of India,India,South Asia & Indian Ocean,English,National media (other countries),timesofindia.indiatimes.com,RDIPP OSINT register,,Live,False,C · Established national media,1310,210,2026-12-22T12:55+08:00
+WSRC-1242,The Times of India,India,South Asia & Indian Ocean,English,National media (other countries),timesofindia.indiatimes.com,RDIPP OSINT register,,Live,False,C · Established national media,1310,209,2026-12-22T12:55+08:00
 WSRC-1243,The Wire,India,South Asia & Indian Ocean,English,National media (other countries),thewire.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,100,0,2026-12-21T13:04+08:00
 WSRC-1206,ANI News,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",aninews.in,RDIPP OSINT register,,Live,False,B · Wire / outlet of record,670,79,2026-12-22T12:55+08:00
 WSRC-1220,India Today,India,South Asia & Indian Ocean,English,"Regional, investigative & specialist media",indiatoday.in,RDIPP OSINT register,,Live,False,D · Regional / specialist,655,67,2026-12-22T12:55+08:00
