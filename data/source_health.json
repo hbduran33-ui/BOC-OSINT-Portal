@@ -28,7 +28,7 @@
   "ever_found": true
  },
  "PH-GOV-09": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "PH-GOV-10": {
@@ -3940,7 +3940,7 @@
   "ever_found": true
  },
  "W-AM-01": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "W-AM-02": {
@@ -4616,7 +4616,7 @@
   "ever_found": false
  },
  "ADD-AM-01": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-0184": {
