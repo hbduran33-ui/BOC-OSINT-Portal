@@ -32,7 +32,7 @@
   "ever_found": true
  },
  "PH-GOV-10": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": false
  },
  "PH-GOV-11": {
@@ -153,7 +153,7 @@
  },
  "WSRC-0476": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0479": {
   "refused": 0,
@@ -5824,7 +5824,7 @@
   "ever_found": true
  },
  "WSRC-0882": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-0883": {
@@ -5869,7 +5869,7 @@
  },
  "WSRC-1517": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-1516": {
   "refused": 0,
@@ -5960,7 +5960,7 @@
   "ever_found": true
  },
  "WSRC-0246": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-0247": {
