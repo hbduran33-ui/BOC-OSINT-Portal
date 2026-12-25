@@ -92,7 +92,7 @@
   "ever_found": true
  },
  "PH-MED-12": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "PH-MED-13": {
@@ -920,11 +920,11 @@
   "ever_found": false
  },
  "WSRC-0388": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": false
  },
  "WSRC-0392": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-0393": {
@@ -1068,7 +1068,7 @@
   "ever_found": true
  },
  "WSRC-0830": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "WSRC-0831": {
@@ -1096,7 +1096,7 @@
   "ever_found": true
  },
  "WSRC-0165": {
-  "refused": 1,
+  "refused": 2,
   "ever_found": true
  },
  "WSRC-0163": {
@@ -1285,7 +1285,7 @@
  },
  "WSRC-0696": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0697": {
   "refused": 0,
@@ -1436,7 +1436,7 @@
   "ever_found": false
  },
  "WSRC-1246": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": false
  },
  "WSRC-1247": {
@@ -1545,7 +1545,7 @@
  },
  "WSRC-0953": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "ADD-MR-01": {
   "refused": 0,
