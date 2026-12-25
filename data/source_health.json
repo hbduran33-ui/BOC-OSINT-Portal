@@ -92,7 +92,7 @@
   "ever_found": true
  },
  "PH-MED-12": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": true
  },
  "PH-MED-13": {
@@ -841,7 +841,7 @@
  },
  "WSRC-0450": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0451": {
   "refused": 0,
@@ -888,7 +888,7 @@
   "ever_found": true
  },
  "WSRC-0082": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": false
  },
  "WSRC-0085": {
