@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-25T23:05+08:00",
- "next_scheduled": "2026-12-26T00:00+08:00",
+ "last_updated": "2026-12-26T00:02+08:00",
+ "next_scheduled": "2026-12-26T12:00+08:00",
  "schedule": "Daily at 00:00 and 12:00 Philippine Time (UTC+8)",
  "records_total": 5450,
  "records_by_scope": {
@@ -21,7 +21,7 @@
   "Drug Law Enforcement Unit (YKAN)"
  ],
  "retention_years": 3,
- "retention_from": "2023-12-25",
+ "retention_from": "2023-12-26",
  "records_deleted_last_run": 0,
  "backfill": {
   "months_total": 36,
