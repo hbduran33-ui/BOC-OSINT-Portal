@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T12:11+08:00",
+ "generated": "2026-12-26T12:47+08:00",
  "rows": [
   {
    "id": "PH-GOV-02",
@@ -16,7 +16,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-03",
@@ -31,9 +31,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 2113,
+   "articles_scanned": 2188,
    "records": 15,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-04",
@@ -50,7 +50,7 @@
    "reputation": "A · Official",
    "articles_scanned": 6,
    "records": 3,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-05",
@@ -67,7 +67,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-06",
@@ -82,9 +82,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 334,
+   "articles_scanned": 336,
    "records": 28,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-07",
@@ -99,9 +99,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 95,
+   "articles_scanned": 96,
    "records": 10,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-08",
@@ -118,7 +118,7 @@
    "reputation": "A · Official",
    "articles_scanned": 5,
    "records": 1,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-09",
@@ -135,7 +135,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 7,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-10",
@@ -152,7 +152,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-11",
@@ -167,9 +167,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 14,
+   "articles_scanned": 15,
    "records": 1,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-12",
@@ -186,7 +186,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-GOV-13",
@@ -203,7 +203,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-01",
@@ -217,12 +217,12 @@
    "feeds": [
     "https://newsinfo.inquirer.net/feed"
    ],
-   "status": "Live (RSS)",
+   "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 6652,
+   "articles_scanned": 6752,
    "records": 262,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-02",
@@ -239,9 +239,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 3269,
+   "articles_scanned": 3340,
    "records": 101,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-03",
@@ -256,9 +256,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 1388,
+   "articles_scanned": 1417,
    "records": 104,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-04",
@@ -275,9 +275,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 1848,
+   "articles_scanned": 1878,
    "records": 92,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-05",
@@ -292,9 +292,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 1976,
+   "articles_scanned": 2008,
    "records": 33,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-06",
@@ -311,9 +311,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 779,
+   "articles_scanned": 790,
    "records": 3,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-07",
@@ -330,9 +330,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 4234,
+   "articles_scanned": 4355,
    "records": 24,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-08",
@@ -347,9 +347,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 6095,
+   "articles_scanned": 6155,
    "records": 113,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-09",
@@ -366,7 +366,7 @@
    "reputation": "D · Regional / specialist",
    "articles_scanned": 1126,
    "records": 88,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-10",
@@ -383,9 +383,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 2444,
+   "articles_scanned": 2477,
    "records": 23,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-11",
@@ -402,9 +402,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 2883,
+   "articles_scanned": 2894,
    "records": 5,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-12",
@@ -419,9 +419,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 78,
+   "articles_scanned": 80,
    "records": 1,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-13",
@@ -435,12 +435,12 @@
    "feeds": [
     "https://www.mindanews.com/feed/"
    ],
-   "status": "Live (RSS)",
+   "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
    "articles_scanned": 2700,
    "records": 0,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "PH-MED-14",
@@ -454,12 +454,12 @@
    "feeds": [
     "https://portcalls.com/feed/"
    ],
-   "status": "Live (RSS)",
+   "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 877,
+   "articles_scanned": 881,
    "records": 23,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "INT-WIRE-01",
@@ -525,9 +525,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "B · Wire / outlet of record",
-   "articles_scanned": 118,
+   "articles_scanned": 119,
    "records": 10,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "INT-WIRE-05",
@@ -695,9 +695,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 1188,
+   "articles_scanned": 1191,
    "records": 68,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "INT-MED-08",
@@ -865,9 +865,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 508,
+   "articles_scanned": 509,
    "records": 31,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "INT-MED-18",
@@ -1052,9 +1052,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 501,
+   "articles_scanned": 503,
    "records": 182,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "INT-GOV-09",
@@ -1307,9 +1307,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 231,
-   "records": 20,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "articles_scanned": 234,
+   "records": 21,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "W-EU-11",
@@ -1375,9 +1375,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 33,
+   "articles_scanned": 34,
    "records": 3,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "W-EU-15",
@@ -1528,9 +1528,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 651,
+   "articles_scanned": 652,
    "records": 87,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "W-AM-05",
@@ -2242,9 +2242,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 696,
+   "articles_scanned": 697,
    "records": 26,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "W-AP-31",
@@ -2446,9 +2446,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 270,
+   "articles_scanned": 271,
    "records": 2,
-   "last_checked": "2026-12-25T00:54+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "W-AF-04",
@@ -2599,9 +2599,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 129,
+   "articles_scanned": 137,
    "records": 29,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "W-SP-04",
@@ -2951,9 +2951,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 532,
-   "records": 4,
-   "last_checked": "2026-12-24T12:58+08:00"
+   "articles_scanned": 533,
+   "records": 5,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0945",
@@ -4128,9 +4128,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 782,
+   "articles_scanned": 783,
    "records": 65,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1296",
@@ -4230,9 +4230,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 747,
+   "articles_scanned": 748,
    "records": 25,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1303",
@@ -4264,9 +4264,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 307,
-   "records": 4,
-   "last_checked": "2026-12-25T00:54+08:00"
+   "articles_scanned": 308,
+   "records": 5,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0095",
@@ -4506,9 +4506,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 239,
+   "articles_scanned": 240,
    "records": 0,
-   "last_checked": "2026-12-24T12:58+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0506",
@@ -5284,9 +5284,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 773,
-   "records": 29,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "articles_scanned": 774,
+   "records": 30,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1108",
@@ -5617,9 +5617,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 437,
+   "articles_scanned": 439,
    "records": 5,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0666",
@@ -8687,9 +8687,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 113,
+   "articles_scanned": 114,
    "records": 1,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0883",
@@ -8738,9 +8738,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 737,
+   "articles_scanned": 738,
    "records": 13,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0041",
@@ -12048,9 +12048,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 667,
+   "articles_scanned": 668,
    "records": 46,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1217",
@@ -12065,9 +12065,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 886,
-   "records": 80,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "articles_scanned": 888,
+   "records": 81,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1218",
@@ -12279,9 +12279,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 758,
+   "articles_scanned": 759,
    "records": 96,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1240",
@@ -12330,9 +12330,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 1486,
-   "records": 210,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "articles_scanned": 1500,
+   "records": 213,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1243",
@@ -12364,9 +12364,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "B · Wire / outlet of record",
-   "articles_scanned": 776,
+   "articles_scanned": 777,
    "records": 80,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1220",
@@ -12381,9 +12381,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 757,
+   "articles_scanned": 758,
    "records": 67,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1222",
@@ -12519,9 +12519,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 809,
+   "articles_scanned": 812,
    "records": 42,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1374",
@@ -12708,9 +12708,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 442,
+   "articles_scanned": 444,
    "records": 9,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0892",
@@ -13154,9 +13154,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 712,
+   "articles_scanned": 713,
    "records": 2,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0460",
@@ -13313,9 +13313,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 160,
+   "articles_scanned": 161,
    "records": 7,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0083",
@@ -13468,9 +13468,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 77,
+   "articles_scanned": 79,
    "records": 6,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0394",
@@ -13587,9 +13587,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 317,
+   "articles_scanned": 319,
    "records": 10,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0902",
@@ -14127,12 +14127,12 @@
    "feeds": [
     "https://timeskuwait.com/feed/"
    ],
-   "status": "Live (RSS)",
+   "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 182,
+   "articles_scanned": 183,
    "records": 13,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0160",
@@ -14217,9 +14217,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 44,
+   "articles_scanned": 45,
    "records": 2,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0164",
@@ -16564,12 +16564,12 @@
    "domain": "border.gov.md",
    "origin": "RDIPP OSINT register",
    "feeds": [],
-   "status": "Blocked (429)",
+   "status": "Live",
    "auto": false,
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0685",
@@ -16584,9 +16584,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 8,
+   "articles_scanned": 9,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0686",
@@ -16603,7 +16603,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0687",
@@ -16618,9 +16618,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 19,
+   "articles_scanned": 20,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0691",
@@ -16637,9 +16637,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 60,
+   "articles_scanned": 70,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0692",
@@ -16656,7 +16656,7 @@
    "reputation": "D · Regional / specialist",
    "articles_scanned": 3,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0689",
@@ -16673,9 +16673,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 418,
+   "articles_scanned": 475,
    "records": 2,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0690",
@@ -16690,9 +16690,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 297,
+   "articles_scanned": 370,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0688",
@@ -16707,9 +16707,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "B · Wire / outlet of record",
-   "articles_scanned": 69,
+   "articles_scanned": 90,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0774",
@@ -16726,9 +16726,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 50,
+   "articles_scanned": 61,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0775",
@@ -16745,9 +16745,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 200,
+   "articles_scanned": 240,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0776",
@@ -16764,9 +16764,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 51,
+   "articles_scanned": 61,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0777",
@@ -16783,7 +16783,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 1,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0779",
@@ -16800,7 +16800,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0780",
@@ -16817,7 +16817,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0778",
@@ -16834,7 +16834,7 @@
    "reputation": "D · Regional / specialist",
    "articles_scanned": 7,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0420",
@@ -16851,7 +16851,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0421",
@@ -16868,7 +16868,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0423",
@@ -16885,9 +16885,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 253,
+   "articles_scanned": 303,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0424",
@@ -16904,7 +16904,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0425",
@@ -16921,7 +16921,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0426",
@@ -16938,7 +16938,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 1,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0427",
@@ -16955,7 +16955,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0746",
@@ -16972,7 +16972,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0747",
@@ -16989,7 +16989,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0748",
@@ -17006,7 +17006,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0749",
@@ -17020,12 +17020,12 @@
    "feeds": [
     "https://www.vijesti.me/rss"
    ],
-   "status": "Live",
+   "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 548,
+   "articles_scanned": 608,
    "records": 22,
-   "last_checked": "2026-12-25T12:56+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0961",
@@ -17042,7 +17042,7 @@
    "reputation": "A · Official",
    "articles_scanned": 8,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0966",
@@ -17057,9 +17057,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 329,
+   "articles_scanned": 429,
    "records": 3,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0960",
@@ -17074,9 +17074,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 70,
+   "articles_scanned": 97,
    "records": 1,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0963",
@@ -17091,9 +17091,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 565,
-   "records": 30,
-   "last_checked": "2026-12-24T12:58+08:00"
+   "articles_scanned": 665,
+   "records": 31,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0964",
@@ -17108,9 +17108,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 48,
+   "articles_scanned": 52,
    "records": 2,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0965",
@@ -17125,9 +17125,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 282,
+   "articles_scanned": 369,
    "records": 6,
-   "last_checked": "2026-12-25T00:54+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0257",
@@ -17144,7 +17144,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0258",
@@ -17161,7 +17161,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0259",
@@ -17178,9 +17178,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 62,
+   "articles_scanned": 72,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0260",
@@ -17197,9 +17197,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 60,
+   "articles_scanned": 70,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0261",
@@ -17216,9 +17216,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 60,
+   "articles_scanned": 70,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0262",
@@ -17235,9 +17235,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 109,
+   "articles_scanned": 124,
    "records": 7,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0263",
@@ -17254,9 +17254,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 140,
+   "articles_scanned": 158,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0264",
@@ -17273,9 +17273,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 35,
+   "articles_scanned": 40,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1380",
@@ -17292,9 +17292,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 6,
+   "articles_scanned": 7,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1384",
@@ -17309,9 +17309,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 5,
+   "articles_scanned": 6,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1382",
@@ -17326,9 +17326,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 108,
+   "articles_scanned": 116,
    "records": 1,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1383",
@@ -17345,9 +17345,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 215,
+   "articles_scanned": 249,
    "records": 2,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0319",
@@ -17364,7 +17364,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0325",
@@ -17381,9 +17381,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 62,
+   "articles_scanned": 72,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0322",
@@ -17400,7 +17400,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0323",
@@ -17414,12 +17414,12 @@
    "feeds": [
     "https://neweralive.na/feed/"
    ],
-   "status": "Live (RSS)",
+   "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
    "articles_scanned": 82,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0324",
@@ -17436,9 +17436,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 167,
+   "articles_scanned": 184,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1093",
@@ -17455,7 +17455,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1277",
@@ -17472,7 +17472,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1278",
@@ -17489,7 +17489,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1279",
@@ -17506,7 +17506,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1280",
@@ -17523,7 +17523,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1291",
@@ -17540,7 +17540,7 @@
    "reputation": "D · Regional / specialist",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1285",
@@ -17557,9 +17557,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 120,
+   "articles_scanned": 140,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1281",
@@ -17574,9 +17574,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 16,
+   "articles_scanned": 20,
    "records": 1,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1284",
@@ -17593,9 +17593,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 72,
+   "articles_scanned": 84,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1287",
@@ -17612,9 +17612,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 430,
+   "articles_scanned": 480,
    "records": 5,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1288",
@@ -17629,9 +17629,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 54,
+   "articles_scanned": 62,
    "records": 1,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1289",
@@ -17646,9 +17646,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 35,
+   "articles_scanned": 38,
    "records": 4,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1283",
@@ -17662,12 +17662,12 @@
    "feeds": [
     "https://myrepublica.nagariknetwork.com/feeds"
    ],
-   "status": "Live",
+   "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 801,
+   "articles_scanned": 931,
    "records": 4,
-   "last_checked": "2026-12-25T12:56+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1282",
@@ -17682,9 +17682,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 54,
+   "articles_scanned": 65,
    "records": 0,
-   "last_checked": "2026-12-23T12:57+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1286",
@@ -17698,12 +17698,12 @@
    "feeds": [
     "https://english.onlinekhabar.com/feed"
    ],
-   "status": "Live",
+   "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 129,
+   "articles_scanned": 133,
    "records": 5,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0481",
@@ -17720,7 +17720,7 @@
    "reputation": "A · Official",
    "articles_scanned": 2,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0482",
@@ -17737,7 +17737,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0483",
@@ -17754,7 +17754,7 @@
    "reputation": "A · Official",
    "articles_scanned": 22,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0484",
@@ -17771,7 +17771,7 @@
    "reputation": "A · Official",
    "articles_scanned": 4,
    "records": 1,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0485",
@@ -17786,9 +17786,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 24,
+   "articles_scanned": 28,
    "records": 12,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0486",
@@ -17803,9 +17803,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 602,
+   "articles_scanned": 702,
    "records": 2,
-   "last_checked": "2026-12-23T12:57+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0487",
@@ -17820,9 +17820,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 269,
+   "articles_scanned": 299,
    "records": 3,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0489",
@@ -17839,7 +17839,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 4,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0490",
@@ -17856,7 +17856,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 1,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0491",
@@ -17875,7 +17875,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 32,
    "records": 8,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "TERR-NC-01",
@@ -17892,7 +17892,7 @@
    "reputation": "A · Official",
    "articles_scanned": 1,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "TERR-NC-03",
@@ -17907,9 +17907,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 30,
+   "articles_scanned": 53,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "TERR-NC-02",
@@ -17926,7 +17926,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "TERR-NC-04",
@@ -17941,9 +17941,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 47,
+   "articles_scanned": 63,
    "records": 2,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "TERR-NC-05",
@@ -17955,12 +17955,12 @@
    "domain": "la1ere.francetvinfo.fr",
    "origin": "RDIPP OSINT register",
    "feeds": [],
-   "status": "Blocked (429)",
+   "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "TERR-NC-06",
@@ -17975,9 +17975,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 6,
+   "articles_scanned": 18,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1026",
@@ -17992,9 +17992,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 0,
+   "articles_scanned": 1,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1027",
@@ -18009,9 +18009,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 18,
+   "articles_scanned": 20,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1029",
@@ -18026,9 +18026,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 87,
+   "articles_scanned": 93,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1030",
@@ -18043,9 +18043,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 362,
+   "articles_scanned": 462,
    "records": 21,
-   "last_checked": "2026-12-25T00:54+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0028",
@@ -18062,7 +18062,7 @@
    "reputation": "A · Official",
    "articles_scanned": 2,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0030",
@@ -18077,9 +18077,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 9,
+   "articles_scanned": 10,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0031",
@@ -18094,9 +18094,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 334,
+   "articles_scanned": 399,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0032",
@@ -18113,7 +18113,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1568",
@@ -18130,9 +18130,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 69,
+   "articles_scanned": 81,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1567",
@@ -18151,7 +18151,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 1,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1564",
@@ -18165,12 +18165,12 @@
    "feeds": [
     "https://anp.ne/feed/"
    ],
-   "status": "Live",
+   "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 157,
+   "articles_scanned": 228,
    "records": 2,
-   "last_checked": "2026-12-25T12:56+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1569",
@@ -18187,9 +18187,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 129,
+   "articles_scanned": 147,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1440",
@@ -18206,7 +18206,7 @@
    "reputation": "A · Official",
    "articles_scanned": 1,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1441",
@@ -18221,9 +18221,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 18,
+   "articles_scanned": 23,
    "records": 3,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1442",
@@ -18238,9 +18238,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 134,
+   "articles_scanned": 146,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1443",
@@ -18257,7 +18257,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1445",
@@ -18272,9 +18272,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 243,
+   "articles_scanned": 314,
    "records": 10,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1447",
@@ -18289,9 +18289,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 417,
+   "articles_scanned": 439,
    "records": 29,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0416",
@@ -18306,9 +18306,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 58,
+   "articles_scanned": 69,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0415",
@@ -18325,7 +18325,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0418",
@@ -18340,9 +18340,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 18,
+   "articles_scanned": 19,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0419",
@@ -18359,7 +18359,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0417",
@@ -18374,9 +18374,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 67,
+   "articles_scanned": 76,
    "records": 0,
-   "last_checked": "2026-12-25T12:56+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0750",
@@ -18393,7 +18393,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0751",
@@ -18410,9 +18410,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 300,
+   "articles_scanned": 350,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0752",
@@ -18427,9 +18427,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 111,
-   "records": 2,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "articles_scanned": 130,
+   "records": 3,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0753",
@@ -18446,9 +18446,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 60,
+   "articles_scanned": 70,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0754",
@@ -18465,9 +18465,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 60,
+   "articles_scanned": 70,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0755",
@@ -18482,9 +18482,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 187,
+   "articles_scanned": 215,
    "records": 3,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "TERR-MP-01",
@@ -18501,7 +18501,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "TERR-MP-02",
@@ -18518,7 +18518,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0576",
@@ -18535,7 +18535,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0577",
@@ -18552,7 +18552,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0578",
@@ -18567,9 +18567,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 13,
+   "articles_scanned": 14,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0579",
@@ -18586,7 +18586,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 1,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0580",
@@ -18603,7 +18603,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0581",
@@ -18620,7 +18620,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0582",
@@ -18637,7 +18637,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 3,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0583",
@@ -18654,7 +18654,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0845",
@@ -18669,9 +18669,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 67,
+   "articles_scanned": 72,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0846",
@@ -18688,7 +18688,7 @@
    "reputation": "A · Official",
    "articles_scanned": 56,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0847",
@@ -18705,7 +18705,7 @@
    "reputation": "A · Official",
    "articles_scanned": 1,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0850",
@@ -18720,9 +18720,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 74,
+   "articles_scanned": 82,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0848",
@@ -18739,9 +18739,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 604,
+   "articles_scanned": 704,
    "records": 1,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0849",
@@ -18756,9 +18756,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 57,
+   "articles_scanned": 67,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0851",
@@ -18773,9 +18773,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 47,
+   "articles_scanned": 51,
    "records": 4,
-   "last_checked": "2026-12-23T12:57+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0852",
@@ -18790,9 +18790,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 102,
+   "articles_scanned": 116,
    "records": 2,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0853",
@@ -18809,9 +18809,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 150,
+   "articles_scanned": 171,
    "records": 3,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1260",
@@ -18823,12 +18823,12 @@
    "domain": "anf.gov.pk",
    "origin": "RDIPP OSINT register",
    "feeds": [],
-   "status": "Live",
+   "status": "Blocked (429)",
    "auto": false,
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1261",
@@ -18847,7 +18847,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1262",
@@ -18862,9 +18862,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 28,
+   "articles_scanned": 31,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1272",
@@ -18879,9 +18879,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 233,
+   "articles_scanned": 246,
    "records": 13,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1266",
@@ -18898,9 +18898,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 300,
+   "articles_scanned": 350,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1267",
@@ -18915,9 +18915,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 33,
+   "articles_scanned": 45,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1269",
@@ -18932,9 +18932,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 135,
+   "articles_scanned": 155,
    "records": 1,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1270",
@@ -18951,7 +18951,7 @@
    "reputation": "D · Regional / specialist",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1271",
@@ -18966,9 +18966,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 88,
+   "articles_scanned": 119,
    "records": 4,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1274",
@@ -18983,9 +18983,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 466,
-   "records": 23,
-   "last_checked": "2026-12-24T00:53+08:00"
+   "articles_scanned": 535,
+   "records": 24,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1275",
@@ -19002,9 +19002,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 277,
+   "articles_scanned": 335,
    "records": 10,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1276",
@@ -19019,9 +19019,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 149,
+   "articles_scanned": 164,
    "records": 7,
-   "last_checked": "2026-12-24T12:58+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1265",
@@ -19036,9 +19036,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 520,
+   "articles_scanned": 538,
    "records": 7,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1273",
@@ -19053,9 +19053,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 396,
+   "articles_scanned": 421,
    "records": 10,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1090",
@@ -19069,12 +19069,12 @@
    "feeds": [
     "https://www.palaugov.pw/feed/"
    ],
-   "status": "Live (RSS)",
+   "status": "Live",
    "auto": false,
    "reputation": "A · Official",
    "articles_scanned": 60,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1091",
@@ -19091,9 +19091,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 146,
+   "articles_scanned": 171,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0933",
@@ -19108,9 +19108,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 584,
+   "articles_scanned": 684,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0936",
@@ -19125,9 +19125,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 58,
+   "articles_scanned": 63,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0937",
@@ -19142,9 +19142,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 207,
+   "articles_scanned": 252,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0938",
@@ -19161,7 +19161,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 1,
    "records": 1,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0939",
@@ -19178,7 +19178,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "ADD-PS-01",
@@ -19193,9 +19193,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 40,
+   "articles_scanned": 44,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0011",
@@ -19212,9 +19212,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 87,
+   "articles_scanned": 98,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0012",
@@ -19231,9 +19231,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 68,
+   "articles_scanned": 72,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0013",
@@ -19248,9 +19248,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 53,
+   "articles_scanned": 54,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0016",
@@ -19265,9 +19265,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 77,
+   "articles_scanned": 135,
    "records": 1,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0017",
@@ -19284,7 +19284,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 2,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0018",
@@ -19301,9 +19301,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 94,
+   "articles_scanned": 105,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0019",
@@ -19320,7 +19320,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 38,
    "records": 4,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1042",
@@ -19335,9 +19335,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 1,
+   "articles_scanned": 2,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1044",
@@ -19354,9 +19354,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 83,
+   "articles_scanned": 93,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1045",
@@ -19373,9 +19373,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 60,
+   "articles_scanned": 70,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1047",
@@ -19392,7 +19392,7 @@
    "reputation": "D · Regional / specialist",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1043",
@@ -19409,9 +19409,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 60,
+   "articles_scanned": 70,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1046",
@@ -19428,9 +19428,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 104,
+   "articles_scanned": 118,
    "records": 7,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1048",
@@ -19445,9 +19445,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 83,
+   "articles_scanned": 108,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1173",
@@ -19464,7 +19464,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1175",
@@ -19481,7 +19481,7 @@
    "reputation": "A · Official",
    "articles_scanned": 1,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1176",
@@ -19498,7 +19498,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1177",
@@ -19515,7 +19515,7 @@
    "reputation": "C · Established national media",
    "articles_scanned": 0,
    "records": 4,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1178",
@@ -19530,9 +19530,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 363,
-   "records": 4,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "articles_scanned": 399,
+   "records": 5,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1179",
@@ -19547,9 +19547,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 183,
+   "articles_scanned": 196,
    "records": 2,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1149",
@@ -19564,9 +19564,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 484,
+   "articles_scanned": 543,
    "records": 2,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1150",
@@ -19583,7 +19583,7 @@
    "reputation": "A · Official",
    "articles_scanned": 4,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1152",
@@ -19598,9 +19598,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 71,
+   "articles_scanned": 82,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1154",
@@ -19617,9 +19617,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 60,
+   "articles_scanned": 70,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1156",
@@ -19636,7 +19636,7 @@
    "reputation": "D · Regional / specialist",
    "articles_scanned": 1,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1153",
@@ -19653,9 +19653,9 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 612,
+   "articles_scanned": 712,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1155",
@@ -19670,9 +19670,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 132,
+   "articles_scanned": 136,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1395",
@@ -19689,7 +19689,7 @@
    "reputation": "D · Regional / specialist",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0492",
@@ -19706,7 +19706,7 @@
    "reputation": "A · Official",
    "articles_scanned": 0,
    "records": 0,
-   "last_checked": "2026-12-22T12:55+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0493",
@@ -20445,9 +20445,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "D · Regional / specialist",
-   "articles_scanned": 253,
+   "articles_scanned": 254,
    "records": 19,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1328",
@@ -22707,9 +22707,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 846,
+   "articles_scanned": 850,
    "records": 17,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-0240",
@@ -23246,9 +23246,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 483,
+   "articles_scanned": 484,
    "records": 10,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1311",
@@ -24291,9 +24291,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 318,
+   "articles_scanned": 319,
    "records": 14,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1351",
@@ -24380,9 +24380,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 229,
+   "articles_scanned": 230,
    "records": 3,
-   "last_checked": "2026-12-25T12:56+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1430",
@@ -26281,9 +26281,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 619,
+   "articles_scanned": 620,
    "records": 0,
-   "last_checked": "2026-12-24T00:53+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1402",
@@ -26336,9 +26336,9 @@
    "status": "Live",
    "auto": false,
    "reputation": "C · Established national media",
-   "articles_scanned": 594,
+   "articles_scanned": 595,
    "records": 2,
-   "last_checked": "2026-12-24T12:58+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "WSRC-1406",
@@ -26657,9 +26657,77 @@
    "status": "Live (RSS)",
    "auto": false,
    "reputation": "A · Official",
-   "articles_scanned": 17636,
+   "articles_scanned": 18404,
    "records": 73,
-   "last_checked": "2026-12-26T00:48+08:00"
+   "last_checked": "2026-12-26T12:47+08:00"
+  },
+  {
+   "id": "AUTO-ddnews.gov.in",
+   "name": "ddnews.gov.in",
+   "country": "India",
+   "region": "",
+   "language": "English",
+   "type": "Foreign government & international body",
+   "domain": "ddnews.gov.in",
+   "origin": "",
+   "feeds": [],
+   "status": "Live",
+   "auto": true,
+   "reputation": "A · Official",
+   "articles_scanned": 15,
+   "records": 2,
+   "last_checked": "2026-12-26T12:47+08:00"
+  },
+  {
+   "id": "AUTO-congan.cantho.gov.vn",
+   "name": "congan.cantho.gov.vn",
+   "country": "Vietnam",
+   "region": "",
+   "language": "English",
+   "type": "Foreign government & international body",
+   "domain": "congan.cantho.gov.vn",
+   "origin": "",
+   "feeds": [],
+   "status": "Live",
+   "auto": true,
+   "reputation": "A · Official",
+   "articles_scanned": 5,
+   "records": 0,
+   "last_checked": "2026-12-26T12:47+08:00"
+  },
+  {
+   "id": "AUTO-congan.tayninh.gov.vn",
+   "name": "congan.tayninh.gov.vn",
+   "country": "Vietnam",
+   "region": "",
+   "language": "English",
+   "type": "Foreign government & international body",
+   "domain": "congan.tayninh.gov.vn",
+   "origin": "",
+   "feeds": [],
+   "status": "Live",
+   "auto": true,
+   "reputation": "A · Official",
+   "articles_scanned": 3,
+   "records": 0,
+   "last_checked": "2026-12-26T12:47+08:00"
+  },
+  {
+   "id": "AUTO-finances.gov.ma",
+   "name": "finances.gov.ma",
+   "country": "Morocco",
+   "region": "",
+   "language": "English",
+   "type": "Foreign government & international body",
+   "domain": "finances.gov.ma",
+   "origin": "",
+   "feeds": [],
+   "status": "Live",
+   "auto": true,
+   "reputation": "A · Official",
+   "articles_scanned": 2,
+   "records": 0,
+   "last_checked": "2026-12-26T12:47+08:00"
   },
   {
    "id": "AUTO-rcmp.ca",
@@ -26711,57 +26779,6 @@
    "articles_scanned": 8,
    "records": 0,
    "last_checked": "2026-12-26T00:48+08:00"
-  },
-  {
-   "id": "AUTO-congan.tayninh.gov.vn",
-   "name": "congan.tayninh.gov.vn",
-   "country": "Vietnam",
-   "region": "",
-   "language": "English",
-   "type": "Foreign government & international body",
-   "domain": "congan.tayninh.gov.vn",
-   "origin": "",
-   "feeds": [],
-   "status": "Live",
-   "auto": true,
-   "reputation": "A · Official",
-   "articles_scanned": 2,
-   "records": 0,
-   "last_checked": "2026-12-26T00:48+08:00"
-  },
-  {
-   "id": "AUTO-finances.gov.ma",
-   "name": "finances.gov.ma",
-   "country": "Morocco",
-   "region": "",
-   "language": "English",
-   "type": "Foreign government & international body",
-   "domain": "finances.gov.ma",
-   "origin": "",
-   "feeds": [],
-   "status": "Live",
-   "auto": true,
-   "reputation": "A · Official",
-   "articles_scanned": 1,
-   "records": 0,
-   "last_checked": "2026-12-26T00:48+08:00"
-  },
-  {
-   "id": "AUTO-ddnews.gov.in",
-   "name": "ddnews.gov.in",
-   "country": "India",
-   "region": "",
-   "language": "English",
-   "type": "Foreign government & international body",
-   "domain": "ddnews.gov.in",
-   "origin": "",
-   "feeds": [],
-   "status": "Live",
-   "auto": true,
-   "reputation": "A · Official",
-   "articles_scanned": 13,
-   "records": 2,
-   "last_checked": "2026-12-25T12:56+08:00"
   },
   {
    "id": "AUTO-merseyside.police.uk",
@@ -26828,23 +26845,6 @@
    "auto": true,
    "reputation": "A · Official",
    "articles_scanned": 2,
-   "records": 0,
-   "last_checked": "2026-12-25T12:56+08:00"
-  },
-  {
-   "id": "AUTO-congan.cantho.gov.vn",
-   "name": "congan.cantho.gov.vn",
-   "country": "Vietnam",
-   "region": "",
-   "language": "English",
-   "type": "Foreign government & international body",
-   "domain": "congan.cantho.gov.vn",
-   "origin": "",
-   "feeds": [],
-   "status": "Live",
-   "auto": true,
-   "reputation": "A · Official",
-   "articles_scanned": 4,
    "records": 0,
    "last_checked": "2026-12-25T12:56+08:00"
   },
