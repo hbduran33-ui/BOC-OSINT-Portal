@@ -5336,7 +5336,7 @@
   "ever_found": true
  },
  "ADD-TD-01": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": false
  },
  "WSRC-1488": {
@@ -5345,7 +5345,7 @@
  },
  "WSRC-1489": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-1491": {
   "refused": 0,
@@ -5429,7 +5429,7 @@
  },
  "ADD-KM-01": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "ADD-KM-02": {
   "refused": 0,
@@ -5824,7 +5824,7 @@
   "ever_found": true
  },
  "WSRC-0882": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-0883": {
