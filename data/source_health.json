@@ -1068,7 +1068,7 @@
   "ever_found": true
  },
  "WSRC-0830": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-0831": {
@@ -1096,7 +1096,7 @@
   "ever_found": true
  },
  "WSRC-0165": {
-  "refused": 2,
+  "refused": 0,
   "ever_found": true
  },
  "WSRC-0163": {
@@ -1149,7 +1149,7 @@
  },
  "WSRC-0704": {
   "refused": 0,
-  "ever_found": false
+  "ever_found": true
  },
  "WSRC-0705": {
   "refused": 0,
