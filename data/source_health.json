@@ -2152,7 +2152,7 @@
   "ever_found": true
  },
  "WSRC-1260": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": false
  },
  "WSRC-1261": {
@@ -2424,7 +2424,7 @@
   "ever_found": false
  },
  "TERR-PR-01": {
-  "refused": 0,
+  "refused": 1,
   "ever_found": false
  },
  "TERR-PR-05": {
@@ -2616,7 +2616,7 @@
   "ever_found": true
  },
  "WSRC-0330": {
-  "refused": 1,
+  "refused": 0,
   "ever_found": false
  },
  "WSRC-0331": {
