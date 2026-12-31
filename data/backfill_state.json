@@ -1,5 +1,6 @@
 {
  "done": [
+  "2026-12",
   "2026-11",
   "2026-10",
   "2026-09",
@@ -39,7 +40,7 @@
  ],
  "months_total": 36,
  "months_done": 36,
- "updated": "2026-12-31T20:06+08:00",
+ "updated": "2027-01-01T05:57+08:00",
  "extra_queries_done": {
   "_queries": [
    "\"destined for the Philippines\" seized",
@@ -51,6 +52,7 @@
    "export \"to the Philippines\" customs seized"
   ],
   "months": [
+   "2026-12",
    "2026-11",
    "2026-10",
    "2026-09",
