@@ -12,7 +12,7 @@ PH-GOV-11,Philippine Ports Authority (PPA),Philippines,Southeast Asia,English,Ph
 PH-GOV-12,Bureau of Fisheries and Aquatic Resources (BFAR),Philippines,Southeast Asia,English,Philippine government agency,bfar.da.gov.ph,RMO list,,Live,False,A · Official,0,0,2026-12-31T20:06+08:00
 PH-GOV-13,Department of Environment and Natural Resources (DENR),Philippines,Southeast Asia,English,Philippine government agency,denr.gov.ph,RMO list,,Live,False,A · Official,0,0,2026-12-31T20:06+08:00
 PH-MED-01,Philippine Daily Inquirer,Philippines,Southeast Asia,English,Philippine national media,inquirer.net,RMO list,https://newsinfo.inquirer.net/feed,Live,False,C · Established national media,7764,268,2026-12-31T20:06+08:00
-PH-MED-02,The Philippine Star,Philippines,Southeast Asia,English,Philippine national media,philstar.com,RMO list,https://www.philstar.com/rss/nation,Live (RSS),False,C · Established national media,3994,105,2026-12-31T20:06+08:00
+PH-MED-02,The Philippine Star,Philippines,Southeast Asia,English,Philippine national media,philstar.com,RMO list,https://www.philstar.com/rss/nation,Live (RSS),False,C · Established national media,3994,104,2026-12-31T20:06+08:00
 PH-MED-03,Manila Bulletin,Philippines,Southeast Asia,English,Philippine national media,mb.com.ph,RMO list,,Live,False,C · Established national media,1666,105,2026-12-31T20:06+08:00
 PH-MED-04,GMA News,Philippines,Southeast Asia,English,Philippine national media,gmanetwork.com,RMO list,https://data.gmanetwork.com/gno/rss/news/nation/feed.xml,Live (RSS),False,C · Established national media,2122,93,2026-12-31T20:06+08:00
 PH-MED-05,ABS-CBN News,Philippines,Southeast Asia,English,Philippine national media,abs-cbn.com,RMO list,,Live,False,C · Established national media,2756,34,2026-12-31T20:06+08:00
@@ -109,7 +109,7 @@ W-AP-06,The Times of India,India,South Asia & Indian Ocean,English,International
 W-AP-07,Hindustan Times,India,South Asia & Indian Ocean,English,International media,hindustantimes.com,RMO list,,Live,False,C · Established national media,808,65,2026-12-31T20:06+08:00
 W-AP-08,The Hindu,India,South Asia & Indian Ocean,English,International media,thehindu.com,RMO list,,Live,False,C · Established national media,922,96,2026-12-31T20:06+08:00
 W-AP-09,The Indian Express,India,South Asia & Indian Ocean,English,International media,indianexpress.com,RMO list,,Live,False,C · Established national media,804,45,2026-12-28T13:12+08:00
-W-AP-10,NDTV,India,South Asia & Indian Ocean,English,International media,ndtv.com,RMO list,,Live,False,C · Established national media,818,37,2026-12-31T00:54+08:00
+W-AP-10,NDTV,India,South Asia & Indian Ocean,English,International media,ndtv.com,RMO list,,Live,False,C · Established national media,818,36,2026-12-31T00:54+08:00
 W-AP-11,Dawn,Pakistan,South Asia & Indian Ocean,English,International media,dawn.com,RMO list,,Live,False,C · Established national media,493,12,2026-12-29T00:58+08:00
 W-AP-12,The Daily Star,Bangladesh,South Asia & Indian Ocean,English,International media,thedailystar.net,RMO list,,Live,False,C · Established national media,807,9,2026-12-28T00:39+08:00
 W-AP-13,Daily Mirror,Sri Lanka,South Asia & Indian Ocean,English,International media,dailymirror.lk,RMO list,,Live,False,C · Established national media,369,11,2026-12-31T00:54+08:00

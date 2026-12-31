@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T20:06+08:00",
+ "generated": "2027-01-01T00:36+08:00",
  "rows": [
   {
    "id": "PH-GOV-02",
@@ -240,7 +240,7 @@
    "auto": false,
    "reputation": "C · Established national media",
    "articles_scanned": 3994,
-   "records": 105,
+   "records": 104,
    "last_checked": "2026-12-31T20:06+08:00"
   },
   {
@@ -1903,7 +1903,7 @@
    "auto": false,
    "reputation": "C · Established national media",
    "articles_scanned": 818,
-   "records": 37,
+   "records": 36,
    "last_checked": "2026-12-31T00:54+08:00"
   },
   {
