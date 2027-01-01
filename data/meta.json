@@ -1,5 +1,5 @@
 {
- "last_updated": "2027-01-01T20:18+08:00",
+ "last_updated": "2027-01-01T21:02+08:00",
  "next_scheduled": "2027-01-02T00:00+08:00",
  "schedule": "Daily at 00:00 and 12:00 Philippine Time (UTC+8)",
  "records_total": 5668,
@@ -8,15 +8,15 @@
   "From the Philippines": 10,
   "World": 4936
  },
- "records_added_last_run": 19,
+ "records_added_last_run": 0,
  "added_by_scope_last_run": {
-  "Philippines": 1,
+  "Philippines": 0,
   "From the Philippines": 0,
-  "World": 18
+  "World": 0
  },
- "candidates_last_run": 5312,
+ "candidates_last_run": 0,
  "sources_total": 1605,
- "mode": "live",
+ "mode": "backfill",
  "sources_removed": [
   "Drug Law Enforcement Unit (YKAN)"
  ],
