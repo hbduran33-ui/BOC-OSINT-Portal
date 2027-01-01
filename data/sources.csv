@@ -46,7 +46,7 @@ INT-MED-11,The Korea Herald,South Korea,East Asia,English,International media,ko
 INT-MED-12,ABC News (Australia),Australia,Oceania,English,International media,abc.net.au,RMO list,,Live,False,B · Wire / outlet of record,497,25,2027-01-01T05:58+08:00
 INT-MED-13,The Guardian,United Kingdom,Europe,English,International media,theguardian.com,RMO list,,Live,False,B · Wire / outlet of record,905,16,2027-01-01T05:58+08:00
 INT-MED-14,The New York Times,United States,North America,English,International media,nytimes.com,RMO list,,Live,False,B · Wire / outlet of record,935,1,2027-01-01T05:58+08:00
-INT-MED-15,Arab News,Saudi Arabia,Middle East & North Africa,English,International media,arabnews.com,RMO list,,Live,False,C · Established national media,929,16,2027-01-01T05:58+08:00
+INT-MED-15,Arab News,Saudi Arabia,Middle East & North Africa,English,International media,arabnews.com,RMO list,,Live,False,C · Established national media,929,15,2027-01-01T05:58+08:00
 INT-MED-16,Arab News Pakistan,Pakistan,South Asia & Indian Ocean,English,International media,arabnews.pk,RMO list,,Live,False,C · Established national media,205,13,2027-01-01T20:18+08:00
 INT-MED-17,Gulf News,United Arab Emirates,Middle East & North Africa,English,International media,gulfnews.com,RMO list,,Live,False,C · Established national media,646,32,2027-01-01T05:58+08:00
 INT-MED-18,Khaleej Times,United Arab Emirates,Middle East & North Africa,English,International media,khaleejtimes.com,RMO list,,Live,False,C · Established national media,660,14,2027-01-01T05:58+08:00
@@ -87,7 +87,7 @@ W-EU-19,Hürriyet Daily News,Turkey,Middle East & North Africa,English,Internati
 W-AM-01,CNN,United States,North America,English,International media,cnn.com,RMO list,,Live,False,C · Established national media,505,6,2027-01-01T05:58+08:00
 W-AM-02,The Washington Post,United States,North America,English,International media,washingtonpost.com,RMO list,,Live,False,B · Wire / outlet of record,833,4,2027-01-01T05:58+08:00
 W-AM-03,NBC News,United States,North America,English,International media,nbcnews.com,RMO list,,Live,False,C · Established national media,373,5,2027-01-01T05:58+08:00
-W-AM-04,CBS News,United States,North America,English,International media,cbsnews.com,RMO list,,Live,False,C · Established national media,854,87,2027-01-01T20:18+08:00
+W-AM-04,CBS News,United States,North America,English,International media,cbsnews.com,RMO list,,Live,False,C · Established national media,854,86,2027-01-01T20:18+08:00
 W-AM-05,NPR,United States,North America,English,International media,npr.org,RMO list,,Live,False,B · Wire / outlet of record,408,1,2027-01-01T05:58+08:00
 W-AM-06,Los Angeles Times,United States,North America,English,International media,latimes.com,RMO list,,Live,False,C · Established national media,718,3,2027-01-01T05:58+08:00
 W-AM-07,Bloomberg,United States,North America,English,International media,bloomberg.com,RMO list,,Live,False,B · Wire / outlet of record,823,2,2027-01-01T05:58+08:00
@@ -976,7 +976,7 @@ WSRC-0749,Vijesti,Montenegro,Europe,English,National media (other countries),vij
 WSRC-0961,DGSN,Morocco,Middle East & North Africa,"Arabic, French",Foreign government & international body,maroc.ma,RDIPP OSINT register,,Live,False,A · Official,8,0,2026-12-30T12:58+08:00
 WSRC-0966,TelQuel,Morocco,Middle East & North Africa,French,"Regional, investigative & specialist media",telquel.ma,RDIPP OSINT register,,Live,False,D · Regional / specialist,529,3,2026-12-30T12:58+08:00
 WSRC-0960,Agence Maghreb Arabe Presse (MAP),Morocco,Middle East & North Africa,French,National media (other countries),mapnews.ma,RDIPP OSINT register,,Live,False,C · Established national media,138,1,2026-12-30T12:58+08:00
-WSRC-0963,Hespress,Morocco,Middle East & North Africa,Arabic,National media (other countries),hespress.com,RDIPP OSINT register,,Live,False,C · Established national media,765,31,2026-12-30T12:58+08:00
+WSRC-0963,Hespress,Morocco,Middle East & North Africa,Arabic,National media (other countries),hespress.com,RDIPP OSINT register,,Live,False,C · Established national media,765,29,2026-12-30T12:58+08:00
 WSRC-0964,Le Matin,Morocco,Middle East & North Africa,French,National media (other countries),lematin.ma,RDIPP OSINT register,,Live,False,C · Established national media,58,2,2026-12-30T12:58+08:00
 WSRC-0965,Morocco World News,Morocco,Middle East & North Africa,English,National media (other countries),moroccoworldnews.com,RDIPP OSINT register,,Live,False,C · Established national media,409,6,2026-12-30T12:58+08:00
 WSRC-0257,Administração Nacional das Áreas de Conservação (ANAC),Mozambique,East & Southern Africa,Portuguese,Foreign government & international body,anac.gov.mz,RDIPP OSINT register,,Live,False,A · Official,0,0,2026-12-30T12:58+08:00

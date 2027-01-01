@@ -1,12 +1,12 @@
 {
- "last_updated": "2027-01-01T21:02+08:00",
- "next_scheduled": "2027-01-02T00:00+08:00",
+ "last_updated": "2027-01-02T04:57+08:00",
+ "next_scheduled": "2027-01-02T12:00+08:00",
  "schedule": "Daily at 00:00 and 12:00 Philippine Time (UTC+8)",
- "records_total": 5668,
+ "records_total": 5664,
  "records_by_scope": {
   "Philippines": 722,
   "From the Philippines": 10,
-  "World": 4936
+  "World": 4932
  },
  "records_added_last_run": 0,
  "added_by_scope_last_run": {
@@ -21,8 +21,8 @@
   "Drug Law Enforcement Unit (YKAN)"
  ],
  "retention_years": 3,
- "retention_from": "2024-01-01",
- "records_deleted_last_run": 0,
+ "retention_from": "2024-01-02",
+ "records_deleted_last_run": 4,
  "backfill": {
   "months_total": 36,
   "months_done": 36,
